@@ -1,37 +1,73 @@
 "use client";
 
+import { CircleCheck, KeyRound, Map as Mapa, MessageSquare, SprayCan, Tag } from "lucide-react";
 import { Revelar, RevelarLista } from "@/components/ui/Revelar";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 
-// Datos de la ficha de Airbnb (captura de Ivan). Actualizar a mano cuando
-// cambien. Barras: parte de reseñas con 5 y con 4 estrellas.
-const GENERAL = 4.92;
+// Datos de las fichas de Airbnb y Vrbo (capturas de Ivan). Actualizar a mano
+// cuando cambien. Vrbo puntúa sobre 10: se divide entre 2 para igualar a Airbnb.
+// El acumulado pondera por número de reseñas. ponytail: AIRBNB_N = 19 es el
+// último conteo conocido (el de la portada); corregirlo si ya son más.
+const AIRBNB_N = 19;
+const VRBO_N = 6;
+const AIRBNB_GENERAL = 4.92;
+const VRBO_GENERAL = 10 / 2;
+const acumulado = (a: number, v: number | null) =>
+  v === null ? a : (a * AIRBNB_N + v * VRBO_N) / (AIRBNB_N + VRBO_N);
+
+const GENERAL = acumulado(AIRBNB_GENERAL, VRBO_GENERAL);
+
+// Barras: parte de reseñas con 5 y con 4 estrellas. Airbnb, a ojo de la
+// captura (92 % / 8 %); las 6 de Vrbo son 10/10, o sea 5 estrellas.
+const P5 = (0.92 * AIRBNB_N + VRBO_N) / (AIRBNB_N + VRBO_N);
 const BARRAS = [
-  { n: 5, pct: 92 },
-  { n: 4, pct: 8 },
+  { n: 5, pct: P5 * 100 },
+  { n: 4, pct: (1 - P5) * 100 },
   { n: 3, pct: 0 },
   { n: 2, pct: 0 },
   { n: 1, pct: 0 },
 ];
+
+// Vrbo no puntúa exactitud ni precio: ahí vale solo Airbnb.
 const CATEGORIAS = [
-  { es: "Limpieza", en: "Cleanliness", v: 5.0 },
-  { es: "Exactitud", en: "Accuracy", v: 5.0 },
-  { es: "Check-in", en: "Check-in", v: 5.0 },
-  { es: "Comunicación", en: "Communication", v: 5.0 },
-  { es: "Ubicación", en: "Location", v: 4.8 },
-  { es: "Precio", en: "Value", v: 5.0 },
+  { es: "Limpieza", en: "Cleanliness", Icono: SprayCan, v: acumulado(5.0, 10 / 2) },
+  { es: "Exactitud", en: "Accuracy", Icono: CircleCheck, v: acumulado(5.0, null) },
+  { es: "Check-in", en: "Check-in", Icono: KeyRound, v: acumulado(5.0, 10 / 2) },
+  { es: "Comunicación", en: "Communication", Icono: MessageSquare, v: acumulado(5.0, 10 / 2) },
+  { es: "Ubicación", en: "Location", Icono: Mapa, v: acumulado(4.8, 9.4 / 2) },
+  { es: "Precio", en: "Value", Icono: Tag, v: acumulado(5.0, null) },
 ];
+
+/** Rama de laurel dibujada aquí (no se copian los laureles de Airbnb): hojas
+ *  alternas a ambos lados de un tallo curvo, calculadas sobre la curva. */
+const P = [[34, 6], [4, 36], [4, 80], [36, 106]] as const; // bézier cúbica
+const en = (t: number) => {
+  const u = 1 - t;
+  const f = (i: 0 | 1) => u ** 3 * P[0][i] + 3 * u * u * t * P[1][i] + 3 * u * t * t * P[2][i] + t ** 3 * P[3][i];
+  const d = (i: 0 | 1) => 3 * u * u * (P[1][i] - P[0][i]) + 6 * u * t * (P[2][i] - P[1][i]) + 3 * t * t * (P[3][i] - P[2][i]);
+  return { x: f(0), y: f(1), ang: (Math.atan2(d(1), d(0)) * 180) / Math.PI };
+};
+const HOJAS = [0.08, 0.2, 0.34, 0.48, 0.62, 0.76, 0.88].flatMap((t, i) => {
+  const { x, y, ang } = en(t);
+  return [-1, 1].map((lado) => ({ x, y, rot: ang + lado * 50, k: i, lado }));
+});
+
+function Laurel({ espejo = false }: { espejo?: boolean }) {
+  return (
+    <svg viewBox="-12 0 64 112" aria-hidden="true" className={`h-20 w-auto shrink-0 sm:h-28 lg:h-36 ${espejo ? "-scale-x-100" : ""}`}>
+      <path d={`M${P[0]} C ${P[1]} ${P[2]} ${P[3]}`} fill="none" stroke="var(--ink)" strokeWidth="1.5" strokeLinecap="round" />
+      {HOJAS.map((h) => (
+        <ellipse
+          key={`${h.k}${h.lado}`} cx="0" cy="-7" rx="4.2" ry="8.5" fill="var(--ink)" opacity={0.82}
+          transform={`translate(${h.x} ${h.y}) rotate(${h.rot + 90})`}
+        />
+      ))}
+    </svg>
+  );
+}
 
 // Temas que Airbnb agrupa en las reseñas (captura de Ivan), con el número de
 // menciones. Se omiten Wifi, TV y Aire acondicionado (2 menciones c/u).
-// Vrbo (captura de Ivan): 10/10 con 6 reseñas verificadas.
-const VRBO = [
-  { es: "Limpieza", en: "Cleanliness", v: "10" },
-  { es: "Check-in", en: "Check-in", v: "10" },
-  { es: "Comunicación", en: "Communication", v: "10" },
-  { es: "Ubicación", en: "Location", v: "9.4" },
-];
-
 const TEMAS = [
   { es: "Hospitalidad", en: "Hospitality", n: 13 },
   { es: "Comodidad", en: "Comfort", n: 8 },
@@ -101,31 +137,24 @@ export function Calificacion() {
     <section aria-labelledby="calificacion" className="bg-[var(--ground)]">
       <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
         <Revelar className="text-center">
-          <h2 id="calificacion" className="sr-only">
-            {es ? "Calificación en Airbnb" : "Airbnb rating"}
+          <div className="flex items-center justify-center gap-3 sm:gap-6">
+            <Laurel />
+            <p className="font-[family-name:var(--font-display)] text-[clamp(4.5rem,2.5rem+9vw,9rem)] leading-none tabular-nums">
+              {num(GENERAL, 2)}
+            </p>
+            <Laurel espejo />
+          </div>
+          <h2 id="calificacion" className="mt-4 text-xl font-semibold">
+            {es ? "Favorito entre huéspedes" : "Guest favorite"}
           </h2>
-          <p className="font-[family-name:var(--font-display)] text-[clamp(5rem,3rem+9vw,9rem)] leading-none tabular-nums">
-            {num(GENERAL, 2)}
-          </p>
-          <p className="mt-4 text-xl font-semibold">{es ? "Favorito entre huéspedes en Airbnb" : "Guest favorite on Airbnb"}</p>
-          <p className="mx-auto mt-2 max-w-[44ch] text-[var(--ink-2)]">
+          <p className="mx-auto mt-2 max-w-[48ch] text-[var(--ink-2)]">
             {es
-              ? "Airbnb lo otorga según valoraciones, reseñas y fiabilidad del anfitrión."
-              : "Airbnb awards it based on ratings, reviews and host reliability."}
-          </p>
-          <p className="mt-10 text-lg">
-            <span className="font-semibold">Vrbo</span>{" "}
-            <span className="font-[family-name:var(--font-display)] text-3xl tabular-nums">10/10</span>{" "}
-            <span className="text-[var(--ink-2)]">
-              {es ? "Excepcional · 6 reseñas verificadas" : "Exceptional · 6 verified reviews"}
-            </span>
-          </p>
-          <p className="mt-2 text-sm text-[var(--ink-2)] tabular-nums">
-            {VRBO.map((c) => `${es ? c.es : c.en} ${es ? c.v.replace(".", ",") : c.v}`).join(" · ")}
+              ? `Calificación acumulada de Airbnb (${num(AIRBNB_GENERAL, 2)} de 5) y Vrbo (10/10), ponderada por número de reseñas.`
+              : `Combined rating from Airbnb (${num(AIRBNB_GENERAL, 2)} out of 5) and Vrbo (10/10), weighted by number of reviews.`}
           </p>
         </Revelar>
 
-        <RevelarLista as="div" className="mt-16 grid gap-y-10 border-t border-[var(--ink)]/12 pt-10 sm:grid-cols-3 lg:grid-cols-7 lg:gap-0">
+        <RevelarLista as="div" className="mt-16 grid gap-y-10 border-t border-[var(--ink)]/12 pt-10 sm:grid-cols-3 lg:grid-cols-7 lg:gap-0 lg:border-t-0 lg:pt-0">
           <div className="lg:pr-6">
             <p className="font-semibold">{es ? "Valoración general" : "Overall rating"}</p>
             <ul className="mt-4 space-y-1.5" aria-label={es ? "Reseñas por estrellas" : "Reviews by stars"}>
@@ -139,26 +168,28 @@ export function Calificacion() {
               ))}
             </ul>
           </div>
-          {CATEGORIAS.map((c) => (
-            <div key={c.es} className="lg:border-l lg:border-[var(--ink)]/12 lg:pl-6">
-              <p className="font-semibold">{es ? c.es : c.en}</p>
-              <p className="mt-1 text-[var(--ink-2)] tabular-nums">{num(c.v, 1)}</p>
+          {CATEGORIAS.map(({ es: nombre, en, Icono, v }) => (
+            <div key={nombre} className="flex flex-col lg:border-l lg:border-[var(--ink)]/12 lg:pl-6">
+              <p className="font-semibold">{es ? nombre : en}</p>
+              <p className="mt-1 tabular-nums">{num(v, 1)}</p>
+              <Icono aria-hidden="true" strokeWidth={1.5} className="mt-6 size-7 text-[var(--ink)]" />
             </div>
           ))}
         </RevelarLista>
 
-        <Revelar className="mt-16">
-          <p className="font-semibold">{es ? "Lo que más mencionan los huéspedes" : "What guests mention most"}</p>
-          <ul className="mt-4 flex flex-wrap gap-2">
+        <Revelar className="mt-20">
+          <h3 className="font-[family-name:var(--font-display)] text-3xl">{es ? "Dicho por los huéspedes" : "Said by guests"}</h3>
+          <ul className="-mx-6 mt-6 flex snap-x gap-3 overflow-x-auto px-6 pb-6 [scrollbar-width:none]">
             {TEMAS.map((t) => (
-              <li key={t.es} className="rounded-full border border-[var(--ink)]/15 px-4 py-1.5 text-sm">
-                {es ? t.es : t.en} <span className="ml-1 text-[var(--ink-2)] tabular-nums">{t.n}</span>
+              <li key={t.es} className="shrink-0 snap-start rounded-2xl bg-[var(--ground)] px-5 py-3.5 shadow-[0_2px_14px_rgba(0,0,0,0.09)]">
+                <span className="font-semibold">{es ? t.es : t.en}</span>
+                <span className="ml-2 text-[var(--ink-2)] tabular-nums">{t.n}</span>
               </li>
             ))}
           </ul>
         </Revelar>
 
-        <ul className="mt-14 grid gap-x-14 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-10 grid gap-x-14 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
           {RESENAS.map((r) => (
             <li key={r.p + r.quien}>
               <Revelar as="figure">
