@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Revelar, RevelarLista } from "@/components/ui/Revelar";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 
@@ -167,6 +167,11 @@ export function Calificacion() {
   const { lang } = useLanguage();
   const es = lang === "es";
   const num = (n: number, d: number) => n.toFixed(d).replace(".", es ? "," : ".");
+  const carrusel = useRef<HTMLUListElement>(null);
+  const mover = (dir: 1 | -1) => {
+    const el = carrusel.current;
+    if (el) el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
+  };
 
   return (
     <section aria-labelledby="calificacion" className="bg-[var(--ground)]">
@@ -225,9 +230,25 @@ export function Calificacion() {
           </ul>
         </Revelar>
 
-        <ul className="-mx-6 mt-10 flex scroll-pl-6 snap-x snap-mandatory gap-6 overflow-x-auto px-6 pb-4 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-x-14 md:gap-y-12 md:overflow-visible md:scroll-pl-0 md:px-0 lg:grid-cols-3">
+        <div className="mt-10 flex items-center justify-between">
+          <h3 className="text-xl font-semibold">{es ? "Reseñas de huéspedes" : "Guest reviews"}</h3>
+          <div className="hidden gap-2 md:flex">
+            {([-1, 1] as const).map((dir) => (
+              <button
+                key={dir}
+                type="button"
+                onClick={() => mover(dir)}
+                aria-label={dir < 0 ? (es ? "Reseñas anteriores" : "Previous reviews") : (es ? "Más reseñas" : "More reviews")}
+                className="flex size-10 items-center justify-center rounded-full border border-[var(--ink)]/15 text-lg transition-transform duration-150 hover:bg-[var(--panel)] active:scale-95"
+              >
+                {dir < 0 ? "‹" : "›"}
+              </button>
+            ))}
+          </div>
+        </div>
+        <ul ref={carrusel} className="-mx-6 mt-6 flex scroll-pl-6 snap-x snap-mandatory gap-6 overflow-x-auto px-6 pb-4 [scrollbar-width:none] md:mx-0 md:scroll-pl-0 md:gap-10 md:px-0">
           {RESENAS.map((r) => (
-            <li key={r.p + r.quien} className="w-[82%] shrink-0 snap-start md:w-auto">
+            <li key={r.p + r.quien} className="w-[82%] shrink-0 snap-start md:w-[44%] lg:w-[31%]">
               <Revelar>
                 <TarjetaResena r={r} es={es} />
               </Revelar>
