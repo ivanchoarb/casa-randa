@@ -1,6 +1,6 @@
 "use client";
 
-import { CircleCheck, KeyRound, Map as Mapa, MessageSquare, SprayCan, Tag } from "lucide-react";
+import { useState } from "react";
 import { Revelar, RevelarLista } from "@/components/ui/Revelar";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 
@@ -30,12 +30,12 @@ const BARRAS = [
 
 // Vrbo no puntúa exactitud ni precio: ahí vale solo Airbnb.
 const CATEGORIAS = [
-  { es: "Limpieza", en: "Cleanliness", Icono: SprayCan, v: acumulado(5.0, 10 / 2) },
-  { es: "Exactitud", en: "Accuracy", Icono: CircleCheck, v: acumulado(5.0, null) },
-  { es: "Check-in", en: "Check-in", Icono: KeyRound, v: acumulado(5.0, 10 / 2) },
-  { es: "Comunicación", en: "Communication", Icono: MessageSquare, v: acumulado(5.0, 10 / 2) },
-  { es: "Ubicación", en: "Location", Icono: Mapa, v: acumulado(4.8, 9.4 / 2) },
-  { es: "Precio", en: "Value", Icono: Tag, v: acumulado(5.0, null) },
+  { es: "Limpieza", en: "Cleanliness", ic: "🧼", v: acumulado(5.0, 10 / 2) },
+  { es: "Exactitud", en: "Accuracy", ic: "✅", v: acumulado(5.0, null) },
+  { es: "Check-in", en: "Check-in", ic: "🔑", v: acumulado(5.0, 10 / 2) },
+  { es: "Comunicación", en: "Communication", ic: "💬", v: acumulado(5.0, 10 / 2) },
+  { es: "Ubicación", en: "Location", ic: "🗺️", v: acumulado(4.8, 9.4 / 2) },
+  { es: "Precio", en: "Value", ic: "🏷️", v: acumulado(5.0, null) },
 ];
 
 /** Rama de laurel dibujada aquí (no se copian los laureles de Airbnb): hojas
@@ -69,13 +69,13 @@ function Laurel({ espejo = false }: { espejo?: boolean }) {
 // Temas que Airbnb agrupa en las reseñas (captura de Ivan), con el número de
 // menciones. Se omiten Wifi, TV y Aire acondicionado (2 menciones c/u).
 const TEMAS = [
-  { es: "Hospitalidad", en: "Hospitality", n: 13 },
-  { es: "Comodidad", en: "Comfort", n: 8 },
-  { es: "Espacios interiores", en: "Interior spaces", n: 8 },
-  { es: "Limpieza", en: "Cleanliness", n: 6 },
-  { es: "Familiar", en: "Family-friendly", n: 6 },
-  { es: "Baño", en: "Bathroom", n: 5 },
-  { es: "En la cercanía", en: "Nearby", n: 4 },
+  { es: "Hospitalidad", ic: "🎁", en: "Hospitality", n: 13 },
+  { es: "Comodidad", ic: "🛋️", en: "Comfort", n: 8 },
+  { es: "Espacios interiores", ic: "🪑", en: "Interior spaces", n: 8 },
+  { es: "Limpieza", ic: "🧴", en: "Cleanliness", n: 6 },
+  { es: "Familiar", ic: "🧸", en: "Family-friendly", n: 6 },
+  { es: "Baño", ic: "🚿", en: "Bathroom", n: 5 },
+  { es: "En la cercanía", ic: "📍", en: "Nearby", n: 4 },
 ];
 
 // Reseñas de Airbnb y Vrbo, textuales y recortadas a oraciones completas.
@@ -128,6 +128,41 @@ const RESENAS = [
   },
 ];
 
+const COLORES = ["#dff3e4", "#f5e1f3", "#e0ecfb", "#fbecd3", "#fbe0dc"];
+
+function TarjetaResena({ r, es }: { r: (typeof RESENAS)[number]; es: boolean }) {
+  const [abierta, setAbierta] = useState(false);
+  const texto = es ? r.es : r.en;
+  const larga = texto.length > 130;
+  return (
+    <figure>
+      <figcaption className="flex items-center gap-3">
+        <span
+          aria-hidden="true"
+          className="flex size-11 shrink-0 items-center justify-center rounded-full font-semibold"
+          style={{ background: COLORES[r.quien.length % COLORES.length] }}
+        >
+          {r.quien[0]}
+        </span>
+        <span className="leading-tight">
+          <span className="block font-semibold">{r.quien}</span>
+          <span className="block text-sm text-[var(--ink-2)]">{r.lugar !== "Vrbo" ? (es ? r.lugar : (r.lugarEn ?? r.lugar)) : "Vrbo"}</span>
+        </span>
+      </figcaption>
+      <p className="mt-4 text-sm text-[var(--ink-2)]">
+        <span className="tracking-[0.15em] text-[var(--ink)]" role="img" aria-label={es ? "5 estrellas" : "5 stars"}>★★★★★</span>
+        {" · "}{es ? r.cuando[0] : r.cuando[1]} · {es ? r.tipo[0] : r.tipo[1]} · {r.p}
+      </p>
+      <blockquote className={`mt-3 leading-relaxed ${abierta ? "" : "line-clamp-4 md:line-clamp-none"}`}>{texto}</blockquote>
+      {larga && !abierta && (
+        <button type="button" onClick={() => setAbierta(true)} className="mt-2 font-semibold underline underline-offset-2 md:hidden">
+          {es ? "Muestra más" : "Show more"}
+        </button>
+      )}
+    </figure>
+  );
+}
+
 export function Calificacion() {
   const { lang } = useLanguage();
   const es = lang === "es";
@@ -154,7 +189,7 @@ export function Calificacion() {
           </p>
         </Revelar>
 
-        <RevelarLista as="div" className="mt-16 grid gap-y-10 border-t border-[var(--ink)]/12 pt-10 sm:grid-cols-3 lg:grid-cols-7 lg:gap-0 lg:border-t-0 lg:pt-0">
+        <RevelarLista as="div" className="mt-16 grid grid-cols-2 gap-x-6 gap-y-7 border-t border-[var(--ink)]/12 pt-10 sm:grid-cols-3 lg:grid-cols-7 lg:gap-0 lg:border-t-0 lg:pt-0">
           <div className="lg:pr-6">
             <p className="font-semibold">{es ? "Valoración general" : "Overall rating"}</p>
             <ul className="mt-4 space-y-1.5" aria-label={es ? "Reseñas por estrellas" : "Reviews by stars"}>
@@ -168,20 +203,23 @@ export function Calificacion() {
               ))}
             </ul>
           </div>
-          {CATEGORIAS.map(({ es: nombre, en, Icono, v }) => (
-            <div key={nombre} className="flex flex-col lg:border-l lg:border-[var(--ink)]/12 lg:pl-6">
-              <p className="font-semibold">{es ? nombre : en}</p>
-              <p className="mt-1 tabular-nums">{num(v, 1)}</p>
-              <Icono aria-hidden="true" strokeWidth={1.5} className="mt-6 size-7 text-[var(--ink)]" />
+          {CATEGORIAS.map(({ es: nombre, en, ic, v }) => (
+            <div key={nombre} className="flex flex-row-reverse items-center justify-end gap-3 lg:flex-col lg:items-start lg:gap-0 lg:border-l lg:border-[var(--ink)]/12 lg:pl-6">
+              <div>
+                <p className="font-semibold">{es ? nombre : en}</p>
+                <p className="mt-1 tabular-nums">{num(v, 1)}</p>
+              </div>
+              <span aria-hidden="true" className="text-3xl leading-none lg:mt-5">{ic}</span>
             </div>
           ))}
         </RevelarLista>
 
         <Revelar className="mt-20">
           <h3 className="font-[family-name:var(--font-display)] text-3xl">{es ? "Dicho por los huéspedes" : "Said by guests"}</h3>
-          <ul className="-mx-6 mt-6 flex snap-x gap-3 overflow-x-auto px-6 pb-6 [scrollbar-width:none]">
+          <ul className="-mx-6 mt-6 flex scroll-pl-6 snap-x gap-3 overflow-x-auto px-6 pb-6 [scrollbar-width:none]">
             {TEMAS.map((t) => (
-              <li key={t.es} className="shrink-0 snap-start rounded-2xl bg-[var(--ground)] px-5 py-3.5 shadow-[0_2px_14px_rgba(0,0,0,0.09)]">
+              <li key={t.es} className="flex shrink-0 snap-start items-center rounded-2xl bg-[var(--ground)] px-5 py-3.5 shadow-[0_2px_14px_rgba(0,0,0,0.09)]">
+                <span aria-hidden="true" className="mr-2.5 text-xl">{t.ic}</span>
                 <span className="font-semibold">{es ? t.es : t.en}</span>
                 <span className="ml-2 text-[var(--ink-2)] tabular-nums">{t.n}</span>
               </li>
@@ -189,18 +227,11 @@ export function Calificacion() {
           </ul>
         </Revelar>
 
-        <ul className="mt-10 grid gap-x-14 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="-mx-6 mt-10 flex scroll-pl-6 snap-x snap-mandatory gap-6 overflow-x-auto px-6 pb-4 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-x-14 md:gap-y-12 md:overflow-visible md:scroll-pl-0 md:px-0 lg:grid-cols-3">
           {RESENAS.map((r) => (
-            <li key={r.p + r.quien}>
-              <Revelar as="figure">
-                <p className="text-sm tracking-[0.2em]" role="img" aria-label={es ? "5 estrellas" : "5 stars"}>★★★★★</p>
-                <blockquote className="mt-3 leading-relaxed">{es ? r.es : r.en}</blockquote>
-                <figcaption className="mt-4 text-sm text-[var(--ink-2)]">
-                  <span className="font-semibold text-[var(--ink)]">{r.quien}</span>
-                  {r.lugar !== "Vrbo" && <>{" · "}{es ? r.lugar : (r.lugarEn ?? r.lugar)}</>}
-                  <br />
-                  {es ? r.cuando[0] : r.cuando[1]} · {es ? r.tipo[0] : r.tipo[1]} · {r.p}
-                </figcaption>
+            <li key={r.p + r.quien} className="w-[82%] shrink-0 snap-start md:w-auto">
+              <Revelar>
+                <TarjetaResena r={r} es={es} />
               </Revelar>
             </li>
           ))}
