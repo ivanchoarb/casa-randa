@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Revelar, RevelarLista } from "@/components/ui/Revelar";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 
@@ -127,6 +127,36 @@ const RESENAS = [
   },
 ];
 
+/** Cuenta de 0 al valor cuando entra en pantalla (una vez). Sin movimiento si
+ *  el usuario lo pidió; el valor final ya viene en el HTML del servidor. */
+function ContarHasta({ valor, formato, duracion = 1400 }: { valor: number; formato: (n: number) => string; duracion?: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [mostrado, setMostrado] = useState(valor);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    let seguro: ReturnType<typeof setTimeout>;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now();
+      const paso = (ahora: number) => {
+        const t = Math.min((ahora - t0) / duracion, 1);
+        setMostrado(valor * (1 - (1 - t) ** 4)); // ease-out fuerte
+        if (t < 1) raf = requestAnimationFrame(paso);
+      };
+      setMostrado(0);
+      raf = requestAnimationFrame(paso);
+      // Si la pestaña pausa los fotogramas, el valor final igual queda exacto.
+      seguro = setTimeout(() => setMostrado(valor), duracion + 80);
+    }, { threshold: 0.4 });
+    io.observe(el);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); clearTimeout(seguro); };
+  }, [valor, duracion]);
+  return <span ref={ref}>{formato(mostrado)}</span>;
+}
+
 const COLORES = ["#dff3e4", "#f5e1f3", "#e0ecfb", "#fbecd3", "#fbe0dc"];
 
 function TarjetaResena({ r, es }: { r: (typeof RESENAS)[number]; es: boolean }) {
@@ -179,7 +209,7 @@ export function Calificacion() {
           <div className="flex items-center justify-center gap-3 sm:gap-6">
             <Laurel />
             <p className="font-[family-name:var(--font-body)] text-[clamp(4.5rem,2.5rem+9vw,9rem)] font-bold leading-none tracking-[-0.03em] tabular-nums">
-              {num(GENERAL, 2)}
+              <ContarHasta valor={GENERAL} formato={(n) => num(n, 2)} duracion={1800} />
             </p>
             <Laurel espejo />
           </div>
@@ -193,7 +223,7 @@ export function Calificacion() {
           </p>
         </Revelar>
 
-        <RevelarLista as="div" className="-mx-6 mt-16 flex scroll-pl-6 snap-x gap-0 overflow-x-auto border-t border-[var(--ink)]/12 px-6 pt-10 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-7 lg:overflow-visible lg:border-t-0 lg:px-0 lg:pt-0">
+        <RevelarLista as="div" className="-mx-6 mt-16 flex scroll-pl-6 snap-x snap-mandatory gap-0 overflow-x-auto scroll-smooth overscroll-x-contain border-t border-[var(--ink)]/12 px-6 pt-10 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-7 lg:overflow-visible lg:border-t-0 lg:px-0 lg:pt-0">
           <div className="w-[56%] shrink-0 snap-start pr-6 sm:w-[34%] lg:w-auto">
             <p className="font-semibold">{es ? "Valoración general" : "Overall rating"}</p>
             <ul className="mt-4 space-y-1.5" aria-label={es ? "Reseñas por estrellas" : "Reviews by stars"}>
@@ -210,7 +240,7 @@ export function Calificacion() {
           {CATEGORIAS.map(({ es: nombre, en, ic, v }) => (
             <div key={nombre} className="w-[42%] shrink-0 snap-start border-l border-[var(--ink)]/12 pl-6 sm:w-[26%] lg:w-auto">
               <p className="font-semibold">{es ? nombre : en}</p>
-              <p className="mt-1 tabular-nums">{num(v * 2, 1)}</p>
+              <p className="mt-1 tabular-nums"><ContarHasta valor={v * 2} formato={(n) => num(n, 1)} duracion={1400} /></p>
               <span aria-hidden="true" className="mt-5 block text-3xl leading-none">{ic}</span>
             </div>
           ))}
@@ -221,7 +251,7 @@ export function Calificacion() {
 
         <Revelar className="mt-20">
           <h3 className="font-[family-name:var(--font-display)] text-3xl">{es ? "Dicho por los huéspedes" : "Said by guests"}</h3>
-          <ul className="-mx-6 mt-6 flex scroll-pl-6 snap-x gap-3 overflow-x-auto px-6 pb-6 [scrollbar-width:none]">
+          <ul className="-mx-6 mt-6 flex scroll-pl-6 snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth overscroll-x-contain px-6 pb-6 [scrollbar-width:none]">
             {TEMAS.map((t) => (
               <li key={t.es} className="flex shrink-0 snap-start items-center rounded-2xl bg-[var(--ground)] px-5 py-3.5 shadow-[0_2px_14px_rgba(0,0,0,0.09)]">
                 <span aria-hidden="true" className="mr-2.5 text-xl">{t.ic}</span>
@@ -248,7 +278,7 @@ export function Calificacion() {
             ))}
           </div>
         </div>
-        <ul ref={carrusel} className="-mx-6 mt-6 flex scroll-pl-6 snap-x snap-mandatory gap-6 overflow-x-auto px-6 pb-4 [scrollbar-width:none] md:mx-0 md:scroll-pl-0 md:gap-10 md:px-0">
+        <ul ref={carrusel} className="-mx-6 mt-6 flex scroll-pl-6 snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth overscroll-x-contain px-6 pb-4 [scrollbar-width:none] md:mx-0 md:scroll-pl-0 md:gap-10 md:px-0">
           {RESENAS.map((r) => (
             <li key={r.p + r.quien} className="w-[82%] shrink-0 snap-start md:w-[44%] lg:w-[31%]">
               <Revelar>
