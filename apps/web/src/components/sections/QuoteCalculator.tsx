@@ -11,9 +11,9 @@ import { openDatePickerOnClick, openDatePickerOnKey, tryOpenPicker } from "@/lib
 import { MagneticLink } from "@/components/ui/MagneticLink";
 import { Reveal } from "@/components/ui/Reveal";
 
-const fieldLabel = "font-[family-name:var(--font-display)] text-xs tracking-wide text-[var(--ink-2)]";
+const fieldLabel = "text-xs tracking-wide text-[var(--ink-2)]";
 const fieldInput =
-  "rounded-[1px] border border-[var(--ink)]/25 bg-[var(--ground)] px-3 py-2 font-[family-name:var(--font-display)] text-sm text-[var(--ink)] transition-[border-color,box-shadow] duration-200 outline-none focus:border-[var(--caoba)] focus:ring-2 focus:ring-[var(--caoba)]/20";
+  "rounded-[1px] border border-[var(--ink)]/25 bg-[var(--ground)] px-3 py-2 text-sm text-[var(--ink)] transition-[border-color,box-shadow] duration-200 outline-none focus:border-[var(--caoba)] focus:ring-2 focus:ring-[var(--caoba)]/20";
 
 export function QuoteCalculator() {
   const { lang, t, money } = useLanguage();
@@ -164,13 +164,13 @@ export function QuoteCalculator() {
   }
 
   return (
-    <div className="border-y border-[var(--ink)]/10 bg-[var(--panel)]">
-      <div className="mx-auto max-w-6xl px-6 py-20">
-        <Reveal className="grid gap-5 sm:grid-cols-2 sm:items-end">
-          <h2 className="text-fluid-h2 font-[family-name:var(--font-display)] font-bold">
-            {lang === "es" ? "Resérvela aquí, directamente sin intermediarios" : "Book it here, not through a platform"}
+    <div className="bg-[var(--ground)]">
+      <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
+        <Reveal className="grid gap-8 lg:grid-cols-12">
+          <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.25rem,1.4rem+3.6vw,4.25rem)] leading-[1.04] tracking-[-0.01em] lg:col-span-7">
+            {lang === "es" ? "Reserve directo, sin intermediarios." : "Book direct, no middlemen."}
           </h2>
-          <p className="text-[var(--ink-2)]">
+          <p className="max-w-[46ch] text-lg leading-relaxed text-[var(--ink-2)] lg:col-span-5 lg:pt-3">
             {lang === "es"
               ? "El mismo calendario de Airbnb y Vrbo, la misma casa, los mismos anfitriones. Reservar directo es lo que permite sostener la tarifa sin la comisión de la plataforma, partir el pago y responderle nosotros mismos."
               : "Same calendar as Airbnb and Vrbo, same house, same hosts. Booking direct is what lets us hold a rate without the platform's cut, split the payment, and answer you ourselves."}
@@ -270,22 +270,22 @@ export function QuoteCalculator() {
           <Reveal
             scale
             delayMs={150}
-            className="border-t-4 border-[var(--lamp-fill)] bg-[var(--night)] px-6 py-6 text-[var(--on-dark)] shadow-[0_18px_40px_-28px_rgba(20,33,26,0.55)]"
+            className="border border-[var(--ink)]/20 bg-[var(--panel)] px-6 py-6 text-[var(--ink)]"
           >
           <aside>
-            <h3 className="font-[family-name:var(--font-display)] text-lg font-semibold text-[var(--on-dark)]">
+            <h3 className="font-[family-name:var(--font-display)] text-lg font-semibold text-[var(--ink)]">
               {lang === "es" ? "Su cotización" : "Your quote"}
             </h3>
 
             {!quote ? (
-              <p className="mt-4 text-sm text-[var(--lamp-fill)]">
+              <p className="mt-4 text-sm text-[var(--caoba)]">
                 {lang === "es"
-                  ? `La estancia mínima es de ${MIN_NIGHTS} noches. Ajuste las fechas para ver el total.`
-                  : `The minimum stay is ${MIN_NIGHTS} nights. Adjust the dates to see a total.`}
+                  ? `La estancia mínima es de ${MIN_NIGHTS} ${MIN_NIGHTS === 1 ? "noche" : "noches"}. Ajuste las fechas para ver el total.`
+                  : `The minimum stay is ${MIN_NIGHTS} ${MIN_NIGHTS === 1 ? "night" : "nights"}. Adjust the dates to see a total.`}
               </p>
             ) : (
               <>
-                <p className="mt-4 text-sm text-[var(--on-dark-2)]">
+                <p className="mt-4 text-sm text-[var(--ink-2)]">
                   {lang === "es"
                     ? `${quote.nights} ${quote.nights === 1 ? "noche" : "noches"}, ${pax} huéspedes, a ${money(RATE)} la noche.`
                     : `${quote.nights} ${quote.nights === 1 ? "night" : "nights"}, ${pax} guests, at ${money(RATE)} a night.`}
@@ -297,7 +297,7 @@ export function QuoteCalculator() {
                     formulario inicial. */}
                 <div className="mt-4 grid grid-cols-2 gap-3">
                   <div className="flex flex-col gap-1">
-                    <label htmlFor="q-cancel" className="font-[family-name:var(--font-display)] text-xs text-[var(--on-dark-2)]">
+                    <label htmlFor="q-cancel" className="text-xs text-[var(--ink-2)]">
                       {lang === "es" ? "Cancelación" : "Cancellation"}
                     </label>
                     <select
@@ -311,7 +311,7 @@ export function QuoteCalculator() {
                     </select>
                   </div>
                   <div className="flex flex-col gap-1">
-                    <label htmlFor="q-plan" className="font-[family-name:var(--font-display)] text-xs text-[var(--on-dark-2)]">
+                    <label htmlFor="q-plan" className="text-xs text-[var(--ink-2)]">
                       {lang === "es" ? "Pago" : "Payment"}
                     </label>
                     <select
@@ -329,21 +329,21 @@ export function QuoteCalculator() {
                 <dl className="mt-4 grid grid-cols-[1fr_auto] gap-x-4 gap-y-2 text-sm">
                   {quote.lines.map((line, i) => (
                     <div key={i} className="contents">
-                      <dt className="text-[var(--on-dark-2)]">{t(line.label)}</dt>
+                      <dt className="text-[var(--ink-2)]">{t(line.label)}</dt>
                       <dd className="m-0 text-right font-[family-name:var(--font-display)] tabular-nums">
                         {line.amountUsd < 0 ? "−" : ""}
                         {money(Math.abs(line.amountUsd))}
                       </dd>
                     </div>
                   ))}
-                  <div className="col-span-2 my-1 h-px bg-[var(--on-dark-2)]/30" />
-                  <dt className="font-[family-name:var(--font-display)] text-xl font-bold text-[var(--lamp-fill)]">
+                  <div className="col-span-2 my-1 h-px bg-[var(--ink)]/20" />
+                  <dt className="font-[family-name:var(--font-display)] text-xl font-bold text-[var(--caoba)]">
                     {lang === "es" ? "Total" : "Total"}
                   </dt>
-                  <dd className="m-0 text-right font-[family-name:var(--font-display)] text-xl font-bold tabular-nums text-[var(--lamp-fill)]">
+                  <dd className="m-0 text-right font-[family-name:var(--font-display)] text-xl font-bold tabular-nums text-[var(--caoba)]">
                     {money(quote.totalUsd)}
                   </dd>
-                  <dt className="text-[var(--on-dark-2)]">
+                  <dt className="text-[var(--ink-2)]">
                     {plan === "30" ? (lang === "es" ? "Paga hoy, 30 %" : "Pay today, 30%") : lang === "es" ? "Paga hoy" : "Pay today"}
                   </dt>
                   <dd className="m-0 text-right font-[family-name:var(--font-display)] tabular-nums">{money(quote.dueTodayUsd)}</dd>
@@ -363,13 +363,13 @@ export function QuoteCalculator() {
                     <button
                       type="button"
                       onClick={() => void aplicarCodigo(codigoTexto, true)}
-                      className="rounded-lg border border-[var(--on-dark-2)]/50 px-4 text-sm font-semibold text-[var(--on-dark)] hover:bg-[var(--on-dark)]/10"
+                      className="rounded-[1px] border border-[var(--ink)]/40 px-4 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--ink)]/5"
                     >
                       {lang === "es" ? "Aplicar" : "Apply"}
                     </button>
                   </div>
                   {descuento && (
-                    <p className="text-xs text-[var(--lamp-fill)]">
+                    <p className="text-xs text-[var(--caoba)]">
                       {lang === "es" ? `Código aplicado: −${descuento.pct} %` : `Code applied: −${descuento.pct}%`}
                     </p>
                   )}
@@ -380,7 +380,7 @@ export function QuoteCalculator() {
                   )}
                 </div>
 
-                <p className="mt-4 text-sm leading-relaxed text-[var(--on-dark-2)]">
+                <p className="mt-4 text-sm leading-relaxed text-[var(--ink-2)]">
                   {lang === "es"
                     ? "Tarifa de ejemplo. La tarifa de sus fechas la calcula el motor de precios y se confirma por escrito antes de cobrar nada."
                     : "Example rate. The rate for your dates comes from the pricing engine and is confirmed in writing before anything is charged."}
@@ -389,13 +389,13 @@ export function QuoteCalculator() {
             )}
 
             {enviado ? (
-              <p className="mt-5 rounded-[1px] border border-[var(--lamp-fill)]/40 bg-[var(--lamp-fill)]/10 px-4 py-3 text-sm text-[var(--on-dark)]">
+              <p className="mt-5 rounded-[1px] border border-[var(--salvia)]/50 bg-[var(--salvia)]/10 px-4 py-3 text-sm text-[var(--ink)]">
                 {lang === "es"
                   ? "Recibimos su solicitud. Le responderemos desde booking@randahome.com en las próximas horas."
                   : "We received your request. We'll reply from booking@randahome.com within a few hours."}
               </p>
             ) : ocupado ? (
-              <p className="mt-5 rounded-[1px] border border-[var(--caoba)]/40 bg-[var(--caoba)]/10 px-4 py-3 text-sm text-[var(--on-dark)]">
+              <p className="mt-5 rounded-[1px] border border-[var(--caoba)]/40 bg-[var(--caoba)]/10 px-4 py-3 text-sm text-[var(--ink)]">
                 {lang === "es"
                   ? "Esas fechas ya no están disponibles — parte de su estadía se cruza con una reserva existente. Elija otras fechas."
                   : "Those dates aren't available anymore — part of the stay overlaps an existing booking. Pick different dates."}
@@ -467,7 +467,7 @@ export function QuoteCalculator() {
                   </div>
                 </div>
 
-                <label className="mt-1 flex items-start gap-2 text-xs text-[var(--on-dark-2)]">
+                <label className="mt-1 flex items-start gap-2 text-xs text-[var(--ink-2)]">
                   <input
                     type="checkbox"
                     required
@@ -479,7 +479,7 @@ export function QuoteCalculator() {
                     ? "Autorizo a Casa Randa a contactarme sobre esta solicitud."
                     : "I allow Casa Randa to contact me about this request."}
                 </label>
-                <label className="flex items-start gap-2 text-xs text-[var(--on-dark-2)]">
+                <label className="flex items-start gap-2 text-xs text-[var(--ink-2)]">
                   <input
                     type="checkbox"
                     required
@@ -497,7 +497,7 @@ export function QuoteCalculator() {
                 <button
                   type="submit"
                   disabled={enviando}
-                  className="mt-1 inline-flex w-full items-center justify-center rounded-[1px] bg-[var(--lamp-fill)] px-5 py-2.5 font-[family-name:var(--font-display)] text-sm font-semibold text-[#20140a] transition-colors hover:bg-[var(--lamp-fill-hover)] disabled:opacity-60"
+                  className="mt-1 inline-flex w-full items-center justify-center rounded-[1px] bg-[var(--caoba)] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#6a261c] disabled:opacity-60"
                 >
                   {enviando
                     ? lang === "es"
@@ -516,7 +516,7 @@ export function QuoteCalculator() {
                   setMostrarFormulario(true);
                 }}
                 aria-disabled={!quote}
-                className={`mt-5 inline-flex w-full items-center justify-center rounded-[1px] bg-[var(--lamp-fill)] px-5 py-2.5 font-[family-name:var(--font-display)] text-sm font-semibold text-[#20140a] transition-colors hover:bg-[var(--lamp-fill-hover)] ${!quote ? "pointer-events-none opacity-50" : ""}`}
+                className={`mt-5 inline-flex w-full items-center justify-center rounded-[1px] bg-[var(--caoba)] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#6a261c] ${!quote ? "pointer-events-none opacity-50" : ""}`}
               >
                 {lang === "es" ? "Solicitar estas fechas" : "Request these dates"}
               </MagneticLink>

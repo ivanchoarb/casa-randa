@@ -32,7 +32,7 @@ export function BarraCotizar({ lang }: { lang: Idioma }) {
       <Link
         href={`${rutaHome(lang)}#reservar`}
         tabIndex={visible ? 0 : -1}
-        className="block rounded-sm bg-[var(--lamp-fill)] py-3 text-center font-[family-name:var(--font-display)] text-sm font-bold text-[var(--night)]"
+        className="block rounded-sm bg-[var(--lamp-fill)] py-3 text-center text-sm font-bold text-[var(--night)]"
       >
         {TEXTOS[lang].cotizar}
       </Link>

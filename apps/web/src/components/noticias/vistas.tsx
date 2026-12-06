@@ -38,7 +38,7 @@ export async function VistaIndice({ lang }: { lang: Idioma }) {
             <p className="mt-4 max-w-2xl text-[var(--on-dark-2)]">{intro}</p>
             <Link
               href={rutaAgenda(lang)}
-              className="mt-6 inline-block rounded-sm border border-[var(--lamp-fill)] px-5 py-2.5 font-[family-name:var(--font-display)] text-sm font-bold text-[var(--lamp-fill)] transition-colors duration-200 hover:bg-[var(--lamp-fill)] hover:text-[var(--night)]"
+              className="mt-6 inline-block rounded-sm border border-[var(--lamp-fill)] px-5 py-2.5 text-sm font-bold text-[var(--lamp-fill)] transition-colors duration-200 hover:bg-[var(--lamp-fill)] hover:text-[var(--night)]"
             >
               {t.verAgenda} →
             </Link>

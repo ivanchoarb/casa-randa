@@ -44,7 +44,7 @@ export function TarjetaNoticia({ noticia, lang, destacada = false }: { noticia: 
             {noticia.lugar ? <span className="font-normal text-[var(--ink-2)]"> · {noticia.lugar}</span> : null}
           </p>
         )}
-        <span className="nav-link mt-4 inline-block font-[family-name:var(--font-display)] text-sm font-semibold text-[var(--caoba)]">{t.leerMas}</span>
+        <span className="nav-link mt-4 inline-block text-sm font-semibold text-[var(--caoba)]">{t.leerMas}</span>
       </div>
     </Link>
   );

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Lato } from "next/font/google";
-import localFont from "next/font/local";
+import { Hanken_Grotesk, Young_Serif } from "next/font/google";
 import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
 import { SmoothScrollProvider } from "@/lib/scroll/SmoothScrollProvider";
 import { PopupDescuento } from "@/components/ui/PopupDescuento";
@@ -8,35 +7,22 @@ import { Analytics } from "@/components/ui/Analytics";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import "./globals.css";
 
-// 2026-09-29: Fraunces (serif, display/headings) + Inter (sans, body/UI).
-// 2026-09-30, at Ivan's request ("usa sans-serif como Open Sans, Roboto o
-// Lato en párrafos, botones y menús"): body/UI swapped from Inter to Lato
-// — he picked it after a live comparison of the three. Headings stay on
-// Fraunces, unchanged (his own explicit choice when asked). Every
-// component reads the semantic --font-display/--font-body tokens (see
-// globals.css), never these two directly, so this is the only file besides
-// globals.css that needed to change.
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+// 2026-12-06, rediseño (Ivan: "se ve muy IA"): Young Serif para titulares
+// (serif cálida de principios de siglo XX, una sola grosor) y Hanken Grotesk
+// para texto y UI. Reemplazan a Dream Orphans/Fraunces + Lato. Todo el
+// sitio lee los tokens --font-display/--font-body (globals.css), nunca
+// estas variables directamente.
+const youngSerif = Young_Serif({
+  variable: "--font-young",
   subsets: ["latin"],
-  axes: ["opsz"],
-});
-
-const dreamOrphans = localFont({
-  src: [
-    { path: "../fonts/Dream Orphans.otf",       weight: "400", style: "normal"  },
-    { path: "../fonts/Dream Orphans It.otf",    weight: "400", style: "italic"  },
-    { path: "../fonts/Dream Orphans Bd.otf",    weight: "700", style: "normal"  },
-    { path: "../fonts/Dream Orphans Bd It.otf", weight: "700", style: "italic"  },
-  ],
-  variable: "--font-dream",
+  weight: "400",
   display: "swap",
 });
 
-const lato = Lato({
-  variable: "--font-lato",
+const hanken = Hanken_Grotesk({
+  variable: "--font-hanken",
   subsets: ["latin"],
-  weight: ["400", "700"],
+  display: "swap",
 });
 
 const SITE_URL = "https://randahome.com";
@@ -77,7 +63,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${fraunces.variable} ${lato.variable} ${dreamOrphans.variable} h-full antialiased`}>
+    <html lang="es" className={`${youngSerif.variable} ${hanken.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <SmoothScrollProvider>
           <LanguageProvider>

@@ -54,13 +54,13 @@ export function Neighborhood() {
   const { lang, t } = useLanguage();
 
   return (
-    <div className="mx-auto max-w-6xl px-6 py-20">
+    <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
       <div className="grid items-center gap-11 lg:grid-cols-2 lg:gap-14">
         <Reveal>
-          <h2 className="text-fluid-h2 font-[family-name:var(--font-display)] font-bold">
-            {lang === "es" ? "Diablo Heights, la antigua Zona del Canal" : "Diablo Heights, the old Canal Zone"}
+          <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.25rem,1.4rem+3.6vw,4.25rem)] leading-[1.04] tracking-[-0.01em]">
+            {lang === "es" ? "Entre el Canal y la ciudad vieja." : "Between the Canal and the old city."}
           </h2>
-          <p className="mt-4 text-[var(--ink-2)]">
+          <p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-[var(--ink-2)]">
             {lang === "es"
               ? "Una de las quintas de madera que el Canal levantó sobre las esclusas: entablado verde, pisos de caoba. Un barrio residencial entre el Canal y la ciudad vieja."
               : "One of the wooden quarters the Canal built above the locks: sage siding, mahogany floors. A residential neighborhood between the Canal and the old city."}
@@ -85,26 +85,26 @@ export function Neighborhood() {
 
         <Reveal scale delayMs={150} className="relative aspect-[4/3] overflow-hidden">
           <Image
-            src="/images/fachada-diablo-heights.jpg"
-            alt="Fachada de madera de Casa Randa en Diablo Heights, con entablado verde y cerca de caoba"
+            src="/images/balcon-hamaca.jpg"
+            alt="Balcón de madera del segundo piso con dos sillones de cuerda, frente a un bambú"
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"
-            className="scroll-scale-img object-cover"
+            className="object-cover"
           />
         </Reveal>
       </div>
 
       <div className="mt-16 border-t border-[var(--ink)]/10 pt-12">
         <Reveal>
-          <h3 className="font-[family-name:var(--font-display)] text-xl font-bold sm:text-2xl">
+          <h3 className="font-[family-name:var(--font-display)] text-3xl sm:text-4xl">
             {lang === "es" ? "De la Zona del Canal a un barrio de la ciudad" : "From the Canal Zone to a city neighborhood"}
           </h3>
         </Reveal>
 
         <div className="mt-9 grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-3 lg:grid-cols-6">
           {HISTORY.map((h) => (
-            <div key={h.yearEn} className="border-t-[3px] border-[var(--caoba)] pt-3">
-              <b className="block font-[family-name:var(--font-display)] text-xl font-bold tabular-nums text-[var(--caoba)] sm:text-2xl">
+            <div key={h.yearEn} className="border-t border-[var(--ink)]/30 pt-3">
+              <b className="block font-[family-name:var(--font-display)] text-2xl font-normal tabular-nums text-[var(--caoba)]">
                 {lang === "es" ? h.yearEs : h.yearEn}
               </b>
               <p className="mt-2 text-sm leading-relaxed text-[var(--ink-2)]">{lang === "es" ? h.es : h.en}</p>
