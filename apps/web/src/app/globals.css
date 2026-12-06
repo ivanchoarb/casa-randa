@@ -179,7 +179,7 @@ html.lenis.lenis-stopped {
   --on-dark-2: #aeb9a8;
 
   --font-display: var(--font-bodoni);
-  --font-body: var(--font-hanken);
+  --font-body: var(--font-figtree);
 }
 
 @theme inline {
