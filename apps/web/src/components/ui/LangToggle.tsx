@@ -2,6 +2,7 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { idiomaDeRuta, rutaPar } from "@/lib/rutas-blog";
 
 export function LangToggle() {
   const { lang, setLang } = useLanguage();
@@ -17,6 +18,11 @@ export function LangToggle() {
     setLang(next);
     if (pathname === "/" && next === "en") router.push("/en");
     else if (pathname === "/en" && next === "es") router.push("/");
+    else {
+      // Blog y agenda: cada idioma tiene su URL (/noticias ↔ /en/news).
+      const par = rutaPar(pathname);
+      if (par && idiomaDeRuta(pathname) !== next) router.push(par);
+    }
   };
 
   const btn = (active: boolean) =>

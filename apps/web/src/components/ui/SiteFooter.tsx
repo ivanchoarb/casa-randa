@@ -93,6 +93,18 @@ export function SiteFooter() {
             >
               PQRS
             </a>
+            <a
+              href={lang === "es" ? "/noticias" : "/en/news"}
+              className="text-[var(--on-dark-2)] underline decoration-[var(--on-dark-2)]/40 underline-offset-2 transition-colors duration-200 hover:text-[var(--on-dark)]"
+            >
+              {lang === "es" ? "Noticias" : "News"}
+            </a>
+            <a
+              href={lang === "es" ? "/eventos-panama" : "/en/events"}
+              className="text-[var(--on-dark-2)] underline decoration-[var(--on-dark-2)]/40 underline-offset-2 transition-colors duration-200 hover:text-[var(--on-dark)]"
+            >
+              {lang === "es" ? "Eventos 2027" : "2027 Events"}
+            </a>
           </span>
           <span>
             {lang === "es"
