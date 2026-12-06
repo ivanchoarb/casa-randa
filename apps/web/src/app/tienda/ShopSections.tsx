@@ -186,7 +186,7 @@ export function ShopSections({ productos }: { productos: Producto[] }) {
       ) : (
         <div className="grid gap-10 lg:grid-cols-[200px_1fr]">
           <aside>
-            <h2 className="font-[family-name:var(--font-display)] text-xs font-semibold tracking-wide text-[var(--ink-2)] uppercase">
+            <h2 className="text-xs font-semibold tracking-wide text-[var(--ink-2)] uppercase">
               {lang === "es" ? "Categorías" : "Categories"}
             </h2>
             <nav className="mt-3 flex flex-wrap gap-2 lg:flex-col lg:items-start lg:gap-1">
@@ -262,7 +262,7 @@ export function ShopSections({ productos }: { productos: Producto[] }) {
                       )}
                       <div className="p-5">
                         <div className="flex items-baseline justify-between gap-3">
-                          <h3 className="font-[family-name:var(--font-display)] text-base font-semibold">{p.nombre}</h3>
+                          <h3 className="text-base font-semibold">{p.nombre}</h3>
                           <span className="font-[family-name:var(--font-body)] font-semibold tabular-nums text-[var(--caoba)]">
                             {money(p.precio)}
                           </span>

@@ -32,7 +32,7 @@ function Confirmacion() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-[var(--ground)] px-6">
       <div className="w-full max-w-sm rounded-[1px] border border-[var(--ink)]/10 bg-[var(--panel)] p-8 text-center shadow-sm">
-        <p className="font-[family-name:var(--font-display)] text-xs font-semibold tracking-wide text-[var(--caoba)] uppercase">
+        <p className="text-xs font-semibold tracking-wide text-[var(--caoba)] uppercase">
           Casa Randa
         </p>
         {estado === "procesando" && (

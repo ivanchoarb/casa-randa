@@ -603,3 +603,11 @@ Cierre de implementación 024 (Codex): migración 0045 con 15 eventos en borrado
 - Verificado: `next build` y `next start` contra la base real con artículos y eventos de prueba (`zz-prueba`, ya borrados): códigos 200/307/404, `hreflang`/`canonical`, JSON-LD (`NewsArticle`, `FAQPage`, `BreadcrumbList`, un `Event` por evento), orden de la agenda y comportamiento de la barra móvil. 25 pruebas aprobadas.
 - No verificado: Lighthouse, la imagen social renderizada (solo su código 200) y la vista de una portada real (no hay imagen subida aún).
 - Pendiente de Iván para publicar el primer artículo: distancia en auto casa → Amador y foto de portada.
+
+## 2026-12-06 — Claude: rediseño de la página de inicio (a pedido de Iván: "se ve muy IA")
+
+- Dirección acordada: hotel boutique editorial; primero el inicio y luego el resto del sitio; se conservan solo las fotos reales (logo, colores y tipografía libres).
+- Base visual (todo el sitio, vía tokens): paleta sacada de la casa — blanco de ventanas `#f2f3ee`, tinta verde-negra `#1b221d`, caoba de los portones `#7c2e22` (reemplaza la terracota `#d1502a`), salvia del revestimiento `#5e7355`, ámbar de las luces de noche `#d9a441` (reemplaza el turquesa), noche `#111a14`. Tipografía: Young Serif (titulares, un solo grosor) + Hanken Grotesk (texto y UI) en lugar de Dream Orphans/Fraunces + Lato. `font-synthesis: none` para evitar negritas falsas.
+- Páginas: "La casa" reescrita como página de revista (texto, fotos con pie de foto debajo, listas simples en vez de tarjetas), reseñas con una cita grande en vez de barras y tarjetas, cotización como recibo claro, barrio con la tabla de distancias. `Reveal` ya no anima la entrada (fade-in en cada bloque era el patrón de plantilla). Logo en minúsculas tipo "Casa Randa" en vez de mayúsculas espaciadas; menú más corto y a hamburguesa bajo 1280 px; encabezado sólido fuera de la portada.
+- Se mantiene el hero con el video que avanza con el scroll.
+- Pendiente: Hero (tipografía fina), pie de página, tienda, guía, check-in, noticias y agenda con el mismo lenguaje; revisar el modo oscuro; Lighthouse.

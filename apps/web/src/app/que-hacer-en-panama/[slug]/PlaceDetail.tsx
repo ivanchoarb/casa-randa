@@ -7,7 +7,7 @@ import { MagneticLink } from "@/components/ui/MagneticLink";
 import { CATEGORIES, type Place } from "../places";
 import { ImageCarousel } from "../ImageCarousel";
 
-const fieldLabel = "font-[family-name:var(--font-display)] text-xs font-semibold tracking-[0.1em] text-[var(--caoba)] uppercase";
+const fieldLabel = "text-xs font-semibold tracking-[0.1em] text-[var(--caoba)] uppercase";
 
 export function PlaceDetail({ place }: { place: Place }) {
   const { lang, t } = useLanguage();
@@ -28,7 +28,7 @@ export function PlaceDetail({ place }: { place: Place }) {
 
   return (
     <div className="mx-auto max-w-4xl px-6 py-16 sm:py-20">
-      <Link href="/que-hacer-en-panama" className="nav-link font-[family-name:var(--font-display)] text-sm">
+      <Link href="/que-hacer-en-panama" className="nav-link text-sm">
         {lang === "es" ? "← Volver a la guía" : "← Back to the guide"}
       </Link>
 
@@ -37,12 +37,12 @@ export function PlaceDetail({ place }: { place: Place }) {
       </Reveal>
 
       <Reveal delayMs={60}>
-        <p className="mt-6 font-[family-name:var(--font-display)] text-xs font-semibold tracking-[0.14em] text-[var(--caoba)] uppercase">
+        <p className="mt-6 text-xs font-semibold tracking-[0.14em] text-[var(--caoba)] uppercase">
           {lang === "es" ? category.es : category.en}
         </p>
         <h1 className="text-fluid-h2 mt-2 font-[family-name:var(--font-display)] font-bold">{place.name}</h1>
         <p className="mt-4 max-w-2xl text-[var(--ink-2)]">{t(place.teaser)}</p>
-        <p className="mt-3 text-sm font-[family-name:var(--font-display)] font-semibold text-[var(--ink-2)]">
+        <p className="mt-3 text-sm font-semibold text-[var(--ink-2)]">
           {"$".repeat(place.priceLevel)}
         </p>
       </Reveal>
@@ -84,7 +84,7 @@ export function PlaceDetail({ place }: { place: Place }) {
         <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
           <MagneticLink
             href={requestHref}
-            className="inline-flex items-center justify-center rounded-[1px] bg-[var(--lamp-fill)] px-5 py-2.5 font-[family-name:var(--font-display)] text-sm font-semibold text-[#20140a] transition-colors hover:bg-[var(--lamp-fill-hover)]"
+            className="inline-flex items-center justify-center rounded-[1px] bg-[var(--lamp-fill)] px-5 py-2.5 text-sm font-semibold text-[#20140a] transition-colors hover:bg-[var(--lamp-fill-hover)]"
           >
             {lang === "es" ? "Solicitar experiencia" : "Request experience"}
           </MagneticLink>

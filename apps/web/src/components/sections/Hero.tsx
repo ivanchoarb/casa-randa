@@ -150,7 +150,7 @@ export function Hero() {
             ))}
           </h1>
           <p className="mt-4 text-lg text-[var(--on-dark)] sm:text-xl">{sub}</p>
-          <p className="mt-2 font-[family-name:var(--font-display)] text-sm font-semibold tracking-wide text-[var(--lamp-fill)]">
+          <p className="mt-2 text-sm font-semibold tracking-wide text-[var(--lamp-fill)]">
             {proof}
           </p>
         </div>

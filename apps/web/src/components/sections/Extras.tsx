@@ -18,14 +18,14 @@ export function Extras({ productos }: { productos: Producto[] }) {
   }
 
   return (
-    <div className="bg-white">
-      <div className="mx-auto max-w-6xl px-6 py-20">
+    <div className="border-t border-[var(--ink)]/12 bg-[var(--panel)]">
+      <div className="mx-auto max-w-6xl px-6 py-24 sm:py-28">
         <div className="grid items-center gap-6 sm:grid-cols-[1fr_auto] sm:gap-10">
           <Reveal>
-            <h2 className="text-fluid-h2-sm font-[family-name:var(--font-display)] font-bold">
+            <h2 className="font-[family-name:var(--font-display)] text-[clamp(1.875rem,1.2rem+2.6vw,3rem)] leading-[1.08]">
               {lang === "es" ? "Llegue a una casa ya surtida" : "Arrive to a house already stocked"}
             </h2>
-            <p className="mt-3 text-[var(--ink-2)]">
+            <p className="mt-4 max-w-[52ch] text-lg leading-relaxed text-[var(--ink-2)]">
               {lang === "es"
                 ? "Elija el vino, el café y el desayuno antes de viajar — estarán en la cocina al llegar. La guía de Panamá va incluida con la reserva."
                 : "Pick the wine, coffee and breakfast before you travel — they'll be waiting in the kitchen. Our Panama guide comes with the booking."}
@@ -34,13 +34,13 @@ export function Extras({ productos }: { productos: Producto[] }) {
           <Reveal delayMs={120} className="flex flex-wrap gap-3">
             <Link
               href="/tienda"
-              className="btn-sweep inline-flex items-center justify-center rounded-full border border-[var(--ink)] px-5 py-2.5 font-[family-name:var(--font-display)] text-sm font-semibold"
+              className="btn-sweep inline-flex items-center justify-center rounded-[1px] border border-[var(--ink)] px-5 py-3 text-sm font-semibold"
             >
               {lang === "es" ? "Ver la tienda" : "Open the shop"}
             </Link>
             <Link
               href="/que-hacer-en-panama"
-              className="btn-sweep inline-flex items-center justify-center rounded-full border border-[var(--ink)] px-5 py-2.5 font-[family-name:var(--font-display)] text-sm font-semibold"
+              className="btn-sweep inline-flex items-center justify-center rounded-[1px] border border-[var(--ink)] px-5 py-3 text-sm font-semibold"
             >
               {lang === "es" ? "Ver la guía de Panamá" : "Open the Panama guide"}
             </Link>
@@ -65,7 +65,7 @@ export function Extras({ productos }: { productos: Producto[] }) {
                     )}
                   </div>
                   <div className="p-3">
-                    <p className="line-clamp-2 min-h-[2.5rem] font-[family-name:var(--font-display)] text-sm font-semibold">
+                    <p className="line-clamp-2 min-h-[2.5rem] text-sm font-semibold">
                       {p.nombre}
                     </p>
                     <p className="mt-1 text-sm text-[var(--caoba)]">{money(p.precio)}</p>

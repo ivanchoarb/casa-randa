@@ -2,116 +2,85 @@
 
 import { SCORES } from "@casa-randa/data";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
-import { useInView } from "@/lib/useInView";
-import { useCountUp } from "@/lib/useCountUp";
-import { Reveal } from "@/components/ui/Reveal";
 
 interface Testimonial {
   name: string;
   place: string;
-  rating: number;
   es: string;
   en: string;
 }
 
-// Citas reales de Airbnb, traducidas/recortadas para la tarjeta — no se
-// inventa contenido, solo se acorta. Actualizar a mano cuando Ivan mande
-// capturas nuevas (ver docs/coordinacion-agentes.md).
+// Citas reales de Airbnb, traducidas/recortadas — no se inventa contenido,
+// solo se acorta. Actualizar a mano cuando Ivan mande capturas nuevas (ver
+// docs/coordinacion-agentes.md). La primera es la que se muestra grande.
 const TESTIMONIALS: Testimonial[] = [
   {
-    name: "Nestor",
-    place: "Waldwick, Nueva Jersey",
-    rating: 5,
-    es: "Diana fue muy amable, servicial y fácil de tratar. El alojamiento estaba limpio, cómodo, y me sentí como en casa. Sin duda me hospedaría aquí de nuevo.",
-    en: "Diana was very kind, helpful and easy to deal with. The place was clean, comfortable, and I felt right at home. I'd definitely stay here again.",
+    name: "Naia",
+    place: "España",
+    es: "Fue increíble venir a compartir en esta casa. La pasamos increíble y pudimos disfrutar y descansar cómodamente. ¡Volveremos el próximo año si nos lo permiten!",
+    en: "It was amazing to come share this house. We had an incredible time and could enjoy and rest comfortably. We'll be back next year if they let us!",
   },
   {
     name: "Tonisha",
     place: "Bloomfield, Connecticut",
-    rating: 4,
     es: "La casa era preciosa, espaciosa y cómoda, y la zona tranquila y apacible. La anfitriona fue extremadamente complaciente y fácil de contactar durante toda la estadía. Cada habitación tenía baño privado.",
     en: "The house was beautiful, spacious and comfortable, and the area was quiet and peaceful. The host was extremely accommodating and easy to reach throughout our stay. Every room had its own bathroom.",
   },
   {
-    name: "Naia",
-    place: "España",
-    rating: 5,
-    es: "Fue increíble venir a compartir en esta casa. La pasamos increíble y pudimos disfrutar y descansar cómodamente. ¡100/100, volveremos el próximo año si nos lo permiten!",
-    en: "It was amazing to come share this house. We had an incredible time and could enjoy and rest comfortably. 100/100, we'll be back next year if they let us!",
+    name: "Nestor",
+    place: "Waldwick, Nueva Jersey",
+    es: "Diana fue muy amable, servicial y fácil de tratar. El alojamiento estaba limpio, cómodo, y me sentí como en casa. Sin duda me hospedaría aquí de nuevo.",
+    en: "Diana was very kind, helpful and easy to deal with. The place was clean, comfortable, and I felt right at home. I'd definitely stay here again.",
   },
 ];
 
-function Stars({ rating }: { rating: number }) {
-  return (
-    <div aria-hidden="true" className="font-[family-name:var(--font-display)] text-sm tracking-wide">
-      {Array.from({ length: 5 }, (_, i) => (
-        <span key={i} className={i < rating ? "text-[var(--lamp-fill)]" : "text-[var(--on-dark-2)]/30"}>
-          ★
-        </span>
-      ))}
-    </div>
-  );
-}
-
 export function Reviews() {
   const { lang, t } = useLanguage();
-  const { ref: barsRef, inView: filled } = useInView<HTMLDivElement>(0.35);
-  const score = useCountUp(4.89, filled, 1300);
+  const es = lang === "es";
+  const num = (n: number, d = 1) => n.toFixed(d).replace(".", es ? "," : ".");
+  const [principal, ...otras] = TESTIMONIALS;
+  const perfectas = SCORES.filter((s) => s.v === 5).map((s) => t(s).toLowerCase());
+  const ubicacion = SCORES.find((s) => s.v < 5);
 
   return (
-    <div className="bg-[var(--night)] text-[var(--on-dark)]">
-      <div className="mx-auto max-w-6xl px-6 py-20">
-        <Reveal className="grid gap-5 sm:grid-cols-2 sm:items-end">
-          <h2 className="text-fluid-h2 font-[family-name:var(--font-display)] font-bold">
-            {lang === "es" ? "Lo que dijeron diecinueve grupos" : "What nineteen groups said"}
-          </h2>
-          <p className="text-[var(--on-dark-2)]">
-            {lang === "es"
-              ? "Calificaciones de Airbnb, donde Diana es Superanfitriona hace tres años. Marquelda recibe en la puerta."
-              : "Ratings from Airbnb, where Diana has been a Superhost for three years. Marquelda meets guests at the door."}
+    <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
+      <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <blockquote className="lg:col-span-8">
+          <p className="font-[family-name:var(--font-display)] text-[clamp(1.5rem,1rem+2vw,2.5rem)] leading-[1.2] tracking-[-0.01em]">
+            «{es ? principal.es : principal.en}»
           </p>
-        </Reveal>
+          <footer className="mt-6 text-[var(--ink-2)]">
+            {principal.name}, {principal.place}
+          </footer>
+        </blockquote>
 
-        <div className="mt-10 flex flex-wrap items-end gap-10 sm:gap-13">
-          <div className="font-[family-name:var(--font-display)] text-7xl leading-none font-bold tabular-nums text-[var(--lamp-fill)] sm:text-8xl">
-            {score.toFixed(2).replace(".", lang === "es" ? "," : ".")}
-            <small className="mt-3 block font-[family-name:var(--font-display)] text-sm font-medium tracking-wide text-[var(--on-dark-2)]">
-              {lang === "es" ? "19 reseñas en Airbnb" : "19 reviews on Airbnb"}
-            </small>
-          </div>
-
-          <div ref={barsRef} className="grid min-w-[260px] flex-1 gap-2">
-            {SCORES.map((s, i) => (
-              <div key={s.es} className="grid grid-cols-[9.5rem_1fr_2.4rem] items-center gap-3 text-sm">
-                <b className="font-normal text-[var(--on-dark-2)]">{t(s)}</b>
-                <span className="relative h-[5px] overflow-hidden bg-[var(--on-dark-2)]/25">
-                  <span
-                    className={`score-bar-fill absolute inset-y-0 left-0 ${s.v === 5 ? "bg-[var(--lamp-fill)]" : "bg-[var(--on-dark-2)]"} ${filled ? "is-filled" : ""}`}
-                    style={{ width: `${((s.v - 4.5) / 0.5) * 100}%`, transitionDelay: `${i * 90}ms` }}
-                  />
-                </span>
-                <span className="text-right font-[family-name:var(--font-display)] tabular-nums">
-                  {s.v.toFixed(1).replace(".", lang === "es" ? "," : ".")}
-                </span>
-              </div>
-            ))}
-          </div>
+        <div className="space-y-4 text-[var(--ink-2)] lg:col-span-4 lg:pt-4">
+          <p className="font-[family-name:var(--font-display)] text-5xl leading-none text-[var(--ink)] tabular-nums">
+            {num(4.89, 2)}
+            <span className="ml-2 text-xl text-[var(--ink-2)]">{es ? "de 5" : "out of 5"}</span>
+          </p>
+          <p>
+            {es
+              ? `En 19 reseñas de Airbnb. ${perfectas.slice(0, -1).join(", ")} y ${perfectas.at(-1)} sacaron ${num(5)} en todas; ${ubicacion ? t(ubicacion).toLowerCase() : "ubicación"}, ${num(ubicacion?.v ?? 4.9)}.`
+              : `Across 19 Airbnb reviews. ${perfectas.slice(0, -1).join(", ")} and ${perfectas.at(-1)} scored ${num(5)} in every one; ${ubicacion ? t(ubicacion).toLowerCase() : "location"}, ${num(ubicacion?.v ?? 4.9)}.`}
+          </p>
+          <p className="text-sm">
+            {es
+              ? "Diana es Superanfitriona en Airbnb desde hace tres años. Marquelda recibe a cada grupo en la puerta."
+              : "Diana has been an Airbnb Superhost for three years. Marquelda meets every group at the door."}
+          </p>
         </div>
+      </div>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-3">
-          {TESTIMONIALS.map((item) => (
-            <div key={item.name} className="rounded-[1px] border border-[var(--on-dark-2)]/20 bg-[var(--night-2)] p-5">
-              <Stars rating={item.rating} />
-              <p className="mt-3 text-sm leading-relaxed text-[var(--on-dark-2)]">
-                {lang === "es" ? item.es : item.en}
-              </p>
-              <p className="mt-4 font-[family-name:var(--font-display)] text-sm font-semibold text-[var(--on-dark)]">
-                {item.name}
-                <span className="font-normal text-[var(--on-dark-2)]"> · {item.place}</span>
-              </p>
-            </div>
-          ))}
-        </div>
+      <div className="mt-16 grid gap-10 border-t border-[var(--ink)]/12 pt-10 sm:grid-cols-2 sm:gap-14">
+        {otras.map((item) => (
+          <blockquote key={item.name}>
+            <p className="leading-relaxed">«{es ? item.es : item.en}»</p>
+            <footer className="mt-3 text-sm text-[var(--ink-2)]">
+              {item.name}, {item.place}
+            </footer>
+          </blockquote>
+        ))}
       </div>
     </div>
   );

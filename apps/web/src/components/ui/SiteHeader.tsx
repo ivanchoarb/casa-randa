@@ -11,16 +11,12 @@ import { MagneticLink } from "@/components/ui/MagneticLink";
 // through homeHref() below; a plain path is a real page and is used as-is.
 const NAV: { href: string; hrefEn?: string; es: string; en: string }[] = [
   { href: "#casa", es: "La casa", en: "The house" },
-  { href: "#reservar", es: "Reserva directa", en: "Direct booking" },
-  { href: "#barrio", es: "Diablo Heights", en: "Diablo Heights" },
+  { href: "#reservar", es: "Reservar", en: "Book" },
+  { href: "#barrio", es: "El barrio", en: "The area" },
   { href: "#resenas", es: "Reseñas", en: "Reviews" },
-  {
-    href: "/que-hacer-en-panama",
-    es: "Qué hacer en Panamá",
-    en: "What to do in Panama",
-  },
+  { href: "/que-hacer-en-panama", es: "Guía de Panamá", en: "Panama guide" },
   { href: "/noticias", hrefEn: "/en/news", es: "Noticias", en: "News" },
-  { href: "/eventos-panama", hrefEn: "/en/events", es: "Eventos 2027", en: "2027 Events" },
+  { href: "/eventos-panama", hrefEn: "/en/events", es: "Eventos", en: "Events" },
   { href: "/tienda", es: "Tienda", en: "Shop" },
   { href: "/check-in", es: "Check-in", en: "Check-in" },
 ];
@@ -70,7 +66,7 @@ export function SiteHeader() {
       menuButtonRef.current?.focus();
     };
 
-    const desktopQuery = window.matchMedia("(min-width: 1024px)");
+    const desktopQuery = window.matchMedia("(min-width: 1280px)");
     const closeAtDesktop = (event: MediaQueryListEvent) => {
       if (event.matches) setMenuOpen(false);
     };
@@ -94,22 +90,22 @@ export function SiteHeader() {
 
   return (
     <header className={`fixed inset-x-0 top-0 z-40 w-full text-[var(--on-dark)] transition-[background-color,backdrop-filter,border-color] duration-300 ${
-      scrolled
+      // El vidrio solo funciona sobre el video de la portada; en las demás
+      // páginas queda sobre el fondo claro y el logo se lava: ahí va sólido.
+      scrolled || !isHome
         ? "border-b border-[var(--on-dark-2)]/25 bg-[var(--night)]"
         : "bg-[var(--night)]/20 backdrop-blur-2xl saturate-150"
     }`}>
       <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-3 md:gap-4 md:px-6 md:py-4">
         <a
           href={homeHref("#top")}
-          className="font-[family-name:var(--font-display)] text-sm font-bold tracking-[0.14em] whitespace-nowrap transition-[letter-spacing] duration-300 hover:tracking-[0.19em]"
+          className="font-[family-name:var(--font-display)] text-xl leading-none whitespace-nowrap"
         >
-          CASA RANDA{" "}
-          <span className="hidden font-normal text-[var(--on-dark-2)] sm:inline">
-            PANAMÁ
-          </span>
+          Casa Randa
+          <span className="ml-2 hidden font-[family-name:var(--font-body)] text-sm text-[var(--on-dark-2)] md:inline">Diablo Heights</span>
         </a>
 
-        <nav className="ml-auto hidden gap-5 font-[family-name:var(--font-display)] text-sm lg:flex">
+        <nav className="ml-auto hidden gap-6 text-sm font-medium whitespace-nowrap xl:flex">
           {NAV.map((item) =>
             item.href.startsWith("#") ? (
               <a
@@ -131,7 +127,7 @@ export function SiteHeader() {
           )}
         </nav>
 
-        <div className="ml-auto flex items-center gap-2 lg:ml-0 md:gap-4">
+        <div className="ml-auto flex items-center gap-2 xl:ml-0 md:gap-4">
           <LangToggle />
 
           <button
@@ -149,7 +145,7 @@ export function SiteHeader() {
             aria-expanded={menuOpen}
             aria-controls="mobile-site-menu"
             onClick={() => setMenuOpen((open) => !open)}
-            className="inline-flex size-9 shrink-0 items-center justify-center rounded-[2px] border border-[var(--on-dark-2)]/40 text-[var(--on-dark)] lg:hidden"
+            className="inline-flex size-9 shrink-0 items-center justify-center rounded-[2px] border border-[var(--on-dark-2)]/40 text-[var(--on-dark)] xl:hidden"
           >
             <span aria-hidden="true" className="flex w-4 flex-col gap-1">
               <span className="h-px w-full bg-[var(--on-dark)]" />
@@ -160,7 +156,7 @@ export function SiteHeader() {
 
           <MagneticLink
             href={homeHref("#reservar")}
-            className="inline-flex shrink-0 items-center justify-center rounded-[1px] bg-[var(--lamp-fill)] px-3 py-2 font-[family-name:var(--font-display)] text-xs whitespace-nowrap sm:px-4 sm:text-sm font-semibold text-[#20140a] transition-colors hover:bg-[var(--lamp-fill-hover)]"
+            className="inline-flex shrink-0 items-center justify-center rounded-[1px] bg-[var(--lamp-fill)] px-3 py-2 text-xs whitespace-nowrap sm:px-4 sm:text-sm font-semibold text-[#20140a] transition-colors hover:bg-[var(--lamp-fill-hover)]"
           >
             {lang === "es" ? "Ver fechas" : "Check dates"}
           </MagneticLink>
@@ -172,7 +168,7 @@ export function SiteHeader() {
         id="mobile-site-menu"
         aria-hidden={!menuOpen}
         inert={!menuOpen}
-        className={`absolute inset-x-0 top-full border-b border-[var(--on-dark-2)]/25 bg-[var(--night)] px-4 py-3 font-[family-name:var(--font-display)] text-sm lg:hidden transition-opacity duration-200 ${
+        className={`absolute inset-x-0 top-full border-b border-[var(--on-dark-2)]/25 bg-[var(--night)] px-4 py-3 font-[family-name:var(--font-display)] text-sm xl:hidden transition-opacity duration-200 ${
           menuOpen ? "visible opacity-100" : "invisible pointer-events-none opacity-0"
         }`}
       >
