@@ -3,6 +3,7 @@ import { SiteHeader } from "@/components/ui/SiteHeader";
 import { SiteFooter } from "@/components/ui/SiteFooter";
 import { BookingProvider } from "@/lib/booking/BookingProvider";
 import { Hero } from "@/components/sections/Hero";
+import { Calificacion } from "@/components/sections/Calificacion";
 
 /**
  * The homepage's body, shared by `/` (Spanish, default) and `/en` (English)
@@ -19,6 +20,7 @@ export function HomeContent() {
 
       <main id="top" className="flex-1">
         <Hero />
+        <Calificacion />
       </main>
 
       <SiteFooter />
