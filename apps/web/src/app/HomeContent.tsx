@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/ui/SiteFooter";
 import { BookingProvider } from "@/lib/booking/BookingProvider";
 import { Hero } from "@/components/sections/Hero";
 import { Calificacion } from "@/components/sections/Calificacion";
+import { Casa } from "@/components/sections/Casa";
 
 /**
  * The homepage's body, shared by `/` (Spanish, default) and `/en` (English)
@@ -21,6 +22,7 @@ export function HomeContent() {
       <main id="top" className="flex-1">
         <Hero />
         <Calificacion />
+        <Casa />
       </main>
 
       <SiteFooter />
