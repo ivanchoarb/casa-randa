@@ -194,6 +194,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@awesome-reveal/react':
+        specifier: ^1.0.0
+        version: 1.0.0(react@19.2.8)
       '@casa-randa/data':
         specifier: workspace:*
         version: link:../../packages/data
@@ -268,6 +271,16 @@ packages:
   '@alloc/quick-lru@5.3.0':
     resolution: {integrity: sha512-U4+70Pc5ZS9osnCBCE5Jha/ciHM+Yp+CNMNC/7HvYbNRk1Ldd+f7qO65W5qfhu/TCv+/ozljlXXe9Nj8419DMA==}
     engines: {node: '>=10'}
+
+  '@awesome-reveal/core@1.0.0':
+    resolution: {integrity: sha512-t1H1L5KYy2hEA+MHE7r9P7Wbvfe0vY07ydMh6S3nppBIxBaRDimzrJg3DjkgjBbh4Z4z8Vi9SJF2BkXLwSmdwg==}
+    engines: {node: '>=20.19.0'}
+
+  '@awesome-reveal/react@1.0.0':
+    resolution: {integrity: sha512-iF+Kz/nWbbe6GOF9UXXfYeOOSrwBaDrShfC+9dD86xFzH2g2St7kZTou0HEJE9n59u5kvJXQXV11UQqIXHALrA==}
+    engines: {node: '>=20.19.0'}
+    peerDependencies:
+      react: ^18.0.0 || ^19.0.0
 
   '@babel/code-frame@7.29.7':
     resolution: {integrity: sha512-Aup7aUOfpbAUg2ROOJN6Iw5f9DMBlzu0mIkm/malLQFN/YQgO48wCj0Kxa3sEHJvPVFg7siR+qRInwXd2qhQKw==}
@@ -3082,6 +3095,13 @@ packages:
 snapshots:
 
   '@alloc/quick-lru@5.3.0': {}
+
+  '@awesome-reveal/core@1.0.0': {}
+
+  '@awesome-reveal/react@1.0.0(react@19.2.8)':
+    dependencies:
+      '@awesome-reveal/core': 1.0.0
+      react: 19.2.8
 
   '@babel/code-frame@7.29.7':
     dependencies:

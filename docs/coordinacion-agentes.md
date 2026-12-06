@@ -611,3 +611,10 @@ Cierre de implementación 024 (Codex): migración 0045 con 15 eventos en borrado
 - Páginas: "La casa" reescrita como página de revista (texto, fotos con pie de foto debajo, listas simples en vez de tarjetas), reseñas con una cita grande en vez de barras y tarjetas, cotización como recibo claro, barrio con la tabla de distancias. `Reveal` ya no anima la entrada (fade-in en cada bloque era el patrón de plantilla). Logo en minúsculas tipo "Casa Randa" en vez de mayúsculas espaciadas; menú más corto y a hamburguesa bajo 1280 px; encabezado sólido fuera de la portada.
 - Se mantiene el hero con el video que avanza con el scroll.
 - Pendiente: Hero (tipografía fina), pie de página, tienda, guía, check-in, noticias y agenda con el mismo lenguaje; revisar el modo oscuro; Lighthouse.
+
+## 2026-12-06 — Claude: animaciones de "La casa" con @awesome-reveal/react (sección por sección)
+
+- Iván compartió https://github.com/awesome-reveal/awesome-reveal (MIT, IntersectionObserver + Web Animations API, respeta reduced-motion). Se agrega `@awesome-reveal/react` y `components/ui/Revelar.tsx` con tres usos deliberados, no un fade en cada bloque (criterio de la guía de Emil Kowalski): `Revelar` (texto: opacidad + 12 px, 450 ms, ease-out `cubic-bezier(.23,1,.32,1)`), `RevelarFoto` (la fachada se descubre con `clip-path`, 900 ms; una sola foto protagonista por sección) y `RevelarLista` (filas con 45 ms de desfase).
+- `Reveal` (sin animación) se mantiene para el resto del sitio y las páginas internas (el `h1` de `PageHero` no debe quedar oculto hasta hidratar). Solo "La casa" usa `Revelar` por ahora.
+- Verificado en local: la cortina de la fachada corre a mitad de scroll, al terminar no queda nada oculto en pantalla ni animaciones activas, `clip-path` vuelve a `none`.
+- Pendiente: aplicar sección por sección (reserva, barrio, reseñas, tienda), estados `:active` de botones, revisar el efecto de ocultar contenido SSR sobre LCP/SEO con Lighthouse.
