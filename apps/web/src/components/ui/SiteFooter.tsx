@@ -106,11 +106,6 @@ export function SiteFooter() {
               {lang === "es" ? "Eventos 2027" : "2027 Events"}
             </a>
           </span>
-          <span>
-            {lang === "es"
-              ? "Prototipo — la reserva directa es por solicitud y cotización"
-              : "Prototype — direct booking is by request and quote"}
-          </span>
         </div>
       </div>
     </footer>
