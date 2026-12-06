@@ -59,22 +59,7 @@ export function House() {
         </Revelar>
       </div>
 
-      <Foto
-        src="/images/fachada-diablo-heights.jpg"
-        alt="Fachada de madera verde de Casa Randa con balcón de caoba y hamaca"
-        pie={
-          es
-            ? "La fachada sobre Calle Hecker: revestimiento de madera, portones de caoba y el balcón con hamaca del segundo piso."
-            : "The front on Calle Hecker: wood siding, mahogany gates and the second-floor balcony with its hammock."
-        }
-        ratio="aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]"
-        sizes="(max-width: 1152px) 100vw, 1152px"
-        className="mt-16 sm:mt-20"
-        priority
-        cortina
-      />
-
-      <div className="mt-20 grid gap-12 sm:mt-28 lg:grid-cols-12 lg:gap-16">
+      <div className="mt-16 grid gap-12 sm:mt-20 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <h3 className="font-[family-name:var(--font-display)] text-3xl sm:text-4xl">{es ? "Por dentro" : "Inside"}</h3>
           <RevelarLista className="mt-8 divide-y divide-[var(--ink)]/12 border-y border-[var(--ink)]/12">

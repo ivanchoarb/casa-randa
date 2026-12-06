@@ -4,7 +4,7 @@ import { SiteFooter } from "@/components/ui/SiteFooter";
 import { BookingProvider } from "@/lib/booking/BookingProvider";
 import { obtenerProductosDisponibles } from "@/lib/tienda";
 import { Hero } from "@/components/sections/Hero";
-import { AvailabilityBar } from "@/components/sections/AvailabilityBar";
+import { Recorrido } from "@/components/sections/Recorrido";
 import { House } from "@/components/sections/House";
 import { QuoteCalculator } from "@/components/sections/QuoteCalculator";
 import { Neighborhood } from "@/components/sections/Neighborhood";
@@ -32,7 +32,7 @@ export async function HomeContent() {
 
       <main id="top" className="flex-1">
         <Hero />
-        <AvailabilityBar />
+        <Recorrido />
 
         <div id="casa">
           <House />
