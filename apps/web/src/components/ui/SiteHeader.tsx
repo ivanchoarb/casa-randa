@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { LangToggle } from "@/components/ui/LangToggle";
-import { MagneticLink } from "@/components/ui/MagneticLink";
 
 // Anchors (href starting with "#") point at homepage sections and go
 // through homeHref() below; a plain path is a real page and is used as-is.
