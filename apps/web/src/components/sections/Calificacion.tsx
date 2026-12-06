@@ -210,11 +210,14 @@ export function Calificacion() {
           {CATEGORIAS.map(({ es: nombre, en, ic, v }) => (
             <div key={nombre} className="w-[42%] shrink-0 snap-start border-l border-[var(--ink)]/12 pl-6 sm:w-[26%] lg:w-auto">
               <p className="font-semibold">{es ? nombre : en}</p>
-              <p className="mt-1 tabular-nums">{num(v, 1)}</p>
+              <p className="mt-1 tabular-nums">{num(v * 2, 1)}</p>
               <span aria-hidden="true" className="mt-5 block text-3xl leading-none">{ic}</span>
             </div>
           ))}
         </RevelarLista>
+        <p className="mt-4 text-sm text-[var(--ink-2)]">
+          {es ? "Puntajes por categoría sobre 10 (Airbnb sobre 5 × 2, Vrbo sobre 10)." : "Category scores out of 10 (Airbnb out of 5 × 2, Vrbo out of 10)."}
+        </p>
 
         <Revelar className="mt-20">
           <h3 className="font-[family-name:var(--font-display)] text-3xl">{es ? "Dicho por los huéspedes" : "Said by guests"}</h3>
