@@ -595,3 +595,11 @@ Cierre de implementación 021 (Codex): migración 0044 con semilla en borrador, 
 Alcance: migración 0045 y semilla, lectura y pruebas de eventos, permiso de ruta y documentación; archivos según `.ai/tasks/024-agenda-eventos-datos.md`. Sin UI ni acceso a base real.
 
 Cierre de implementación 024 (Codex): migración 0045 con 15 eventos en borrador, RLS y trigger; lectura pública, agrupación, filtro, permiso y pruebas. Archivos: `supabase/migrations/0045_eventos_panama.sql`, `apps/web/src/lib/eventos.ts`, `apps/web/tests/eventos.test.mjs`, `apps/intranet/src/lib/permisos.ts`, `CLAUDE.md`, tarea 024 y este registro. Pruebas web 17/17, ESLint dirigido y `git diff --check` limpios. TypeScript mantiene el error previo `LayoutProps` en `apps/web/src/app/layout.tsx:78`. Migración y RLS no ejecutadas; siguiente paso: Claude las verifica en transacción revertida antes de la tarea 025.
+
+## 2026-12-06 — Claude: páginas públicas del blog y la agenda (tareas 022 y 025, parte web)
+
+- Alcance: `/noticias` y `/en/news` (índice + artículo), `/eventos-panama` y `/en/events` (agenda por meses), feeds RSS, imagen social por artículo, sitemap con `hreflang`, enlaces en menú/pie y `llms.txt`. Datos en `noticias` y `eventos_panama` (migraciones 0044/0045, ya aplicadas; todo en borrador).
+- Decisiones: cada idioma tiene su URL renderizada en el servidor (el interruptor navega al par con `rutaPar`); un artículo sin texto en un idioma redirige al que sí tiene y no entra al sitemap de ese idioma; `{{casa}}` parte el cuerpo (`partirCuerpo`); `react-markdown` es la única dependencia nueva, sin HTML crudo; el menú pasa a hamburguesa por debajo de 1024 px porque con 9 enlaces se desbordaba entre 768 y ~880.
+- Verificado: `next build` y `next start` contra la base real con artículos y eventos de prueba (`zz-prueba`, ya borrados): códigos 200/307/404, `hreflang`/`canonical`, JSON-LD (`NewsArticle`, `FAQPage`, `BreadcrumbList`, un `Event` por evento), orden de la agenda y comportamiento de la barra móvil. 25 pruebas aprobadas.
+- No verificado: Lighthouse, la imagen social renderizada (solo su código 200) y la vista de una portada real (no hay imagen subida aún).
+- Pendiente de Iván para publicar el primer artículo: distancia en auto casa → Amador y foto de portada.

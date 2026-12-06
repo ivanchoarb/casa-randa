@@ -9,7 +9,7 @@ import { MagneticLink } from "@/components/ui/MagneticLink";
 
 // Anchors (href starting with "#") point at homepage sections and go
 // through homeHref() below; a plain path is a real page and is used as-is.
-const NAV = [
+const NAV: { href: string; hrefEn?: string; es: string; en: string }[] = [
   { href: "#casa", es: "La casa", en: "The house" },
   { href: "#reservar", es: "Reserva directa", en: "Direct booking" },
   { href: "#barrio", es: "Diablo Heights", en: "Diablo Heights" },
@@ -19,6 +19,8 @@ const NAV = [
     es: "Qué hacer en Panamá",
     en: "What to do in Panama",
   },
+  { href: "/noticias", hrefEn: "/en/news", es: "Noticias", en: "News" },
+  { href: "/eventos-panama", hrefEn: "/en/events", es: "Eventos 2027", en: "2027 Events" },
   { href: "/tienda", es: "Tienda", en: "Shop" },
   { href: "/check-in", es: "Check-in", en: "Check-in" },
 ];
@@ -68,7 +70,7 @@ export function SiteHeader() {
       menuButtonRef.current?.focus();
     };
 
-    const desktopQuery = window.matchMedia("(min-width: 768px)");
+    const desktopQuery = window.matchMedia("(min-width: 1024px)");
     const closeAtDesktop = (event: MediaQueryListEvent) => {
       if (event.matches) setMenuOpen(false);
     };
@@ -107,7 +109,7 @@ export function SiteHeader() {
           </span>
         </a>
 
-        <nav className="ml-auto hidden gap-5 font-[family-name:var(--font-display)] text-sm md:flex">
+        <nav className="ml-auto hidden gap-5 font-[family-name:var(--font-display)] text-sm lg:flex">
           {NAV.map((item) =>
             item.href.startsWith("#") ? (
               <a
@@ -120,7 +122,7 @@ export function SiteHeader() {
             ) : (
               <Link
                 key={item.href}
-                href={item.href}
+                href={lang === "en" && item.hrefEn ? item.hrefEn : item.href}
                 className="nav-link py-1.5"
               >
                 {lang === "es" ? item.es : item.en}
@@ -129,7 +131,7 @@ export function SiteHeader() {
           )}
         </nav>
 
-        <div className="ml-auto flex items-center gap-2 md:ml-0 md:gap-4">
+        <div className="ml-auto flex items-center gap-2 lg:ml-0 md:gap-4">
           <LangToggle />
 
           <button
@@ -147,7 +149,7 @@ export function SiteHeader() {
             aria-expanded={menuOpen}
             aria-controls="mobile-site-menu"
             onClick={() => setMenuOpen((open) => !open)}
-            className="inline-flex size-9 shrink-0 items-center justify-center rounded-[2px] border border-[var(--on-dark-2)]/40 text-[var(--on-dark)] md:hidden"
+            className="inline-flex size-9 shrink-0 items-center justify-center rounded-[2px] border border-[var(--on-dark-2)]/40 text-[var(--on-dark)] lg:hidden"
           >
             <span aria-hidden="true" className="flex w-4 flex-col gap-1">
               <span className="h-px w-full bg-[var(--on-dark)]" />
@@ -170,7 +172,7 @@ export function SiteHeader() {
         id="mobile-site-menu"
         aria-hidden={!menuOpen}
         inert={!menuOpen}
-        className={`absolute inset-x-0 top-full border-b border-[var(--on-dark-2)]/25 bg-[var(--night)] px-4 py-3 font-[family-name:var(--font-display)] text-sm md:hidden transition-opacity duration-200 ${
+        className={`absolute inset-x-0 top-full border-b border-[var(--on-dark-2)]/25 bg-[var(--night)] px-4 py-3 font-[family-name:var(--font-display)] text-sm lg:hidden transition-opacity duration-200 ${
           menuOpen ? "visible opacity-100" : "invisible pointer-events-none opacity-0"
         }`}
       >
@@ -188,7 +190,7 @@ export function SiteHeader() {
             ) : (
               <Link
                 key={item.href}
-                href={item.href}
+                href={lang === "en" && item.hrefEn ? item.hrefEn : item.href}
                 onClick={closeMenu}
                 className="nav-link border-b border-[var(--on-dark-2)]/25 px-2 py-3 last:border-b-0"
               >

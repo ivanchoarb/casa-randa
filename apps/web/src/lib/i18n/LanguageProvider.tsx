@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import type { Bilingual } from "@casa-randa/data";
+import { idiomaDeRuta } from "@/lib/rutas-blog";
 
 export type Lang = "es" | "en";
 
@@ -24,7 +25,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   // tiene una ruta /en propia todavía, así que arranca en español salvo
   // que estemos justo en "/en". El toggle sigue siendo puramente de
   // cliente en esas otras páginas (ver LangToggle.tsx).
-  const [lang, setLang] = useState<Lang>(() => (pathname === "/en" ? "en" : "es"));
+  const [lang, setLang] = useState<Lang>(() => idiomaDeRuta(pathname) ?? "es");
+
+  // Las rutas del blog y la agenda tienen un idioma por URL (/noticias vs
+  // /en/news): al navegar entre ellas el idioma sigue a la ruta.
+  useEffect(() => {
+    const deRuta = idiomaDeRuta(pathname);
+    if (deRuta) setLang(deRuta);
+  }, [pathname]);
 
   // El HTML servido por / y /en siempre dice lang="es" (viene fijo en
   // layout.tsx — cambiarlo por página exigiría leer la URL en el layout
