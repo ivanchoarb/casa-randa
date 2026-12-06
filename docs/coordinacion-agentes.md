@@ -618,3 +618,9 @@ Cierre de implementación 024 (Codex): migración 0045 con 15 eventos en borrado
 - `Reveal` (sin animación) se mantiene para el resto del sitio y las páginas internas (el `h1` de `PageHero` no debe quedar oculto hasta hidratar). Solo "La casa" usa `Revelar` por ahora.
 - Verificado en local: la cortina de la fachada corre a mitad de scroll, al terminar no queda nada oculto en pantalla ni animaciones activas, `clip-path` vuelve a `none`.
 - Pendiente: aplicar sección por sección (reserva, barrio, reseñas, tienda), estados `:active` de botones, revisar el efecto de ocultar contenido SSR sobre LCP/SEO con Lighthouse.
+
+## 2026-12-06 — Claude: tipografía de titulares → Bodoni Moda
+
+- Iván compartió la Delmon Delicate (ZIP de 1001fonts): es **demo solo para uso personal** y no trae á é í ó ú ñ ü ¿, así que no se usó (quedó descartada y sin archivos en el repo). Eligió la opción A de una comparación: **Bodoni Moda** (Google Fonts, con tildes y ñ), serif moderna de alto contraste. Reemplaza a Young Serif para `--font-display`; Hanken Grotesk sigue en texto y UI.
+- Los titulares van siempre en peso 400 (`font-weight: 400 !important` para `[class*="font-display"]`): los hilos finos son el carácter de la fuente y los `font-bold` existentes la volverían pesada.
+- Pendiente: la firma manuscrita (Script de Delmon) no se agregó; si se quiere, opciones libres: Mrs Saint Delafield o Allura. Si Iván compra la licencia completa de Delmon Delicate, cambiar por los archivos con tildes.
