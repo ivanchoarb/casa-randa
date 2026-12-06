@@ -6,9 +6,8 @@ import { useLanguage } from "@/lib/i18n/LanguageProvider";
 
 // Datos de las fichas de Airbnb y Vrbo (capturas de Ivan). Actualizar a mano
 // cuando cambien. Vrbo puntúa sobre 10: se divide entre 2 para igualar a Airbnb.
-// El acumulado pondera por número de reseñas. ponytail: AIRBNB_N = 19 es el
-// último conteo conocido (el de la portada); corregirlo si ya son más.
-const AIRBNB_N = 19;
+// El acumulado pondera por número de reseñas (Airbnb: 24 según su ficha).
+const AIRBNB_N = 24;
 const VRBO_N = 6;
 const AIRBNB_GENERAL = 4.92;
 const VRBO_GENERAL = 10 / 2;
@@ -17,9 +16,9 @@ const acumulado = (a: number, v: number | null) =>
 
 const GENERAL = acumulado(AIRBNB_GENERAL, VRBO_GENERAL);
 
-// Barras: parte de reseñas con 5 y con 4 estrellas. Airbnb, a ojo de la
-// captura (92 % / 8 %); las 6 de Vrbo son 10/10, o sea 5 estrellas.
-const P5 = (0.92 * AIRBNB_N + VRBO_N) / (AIRBNB_N + VRBO_N);
+// Barras: parte de reseñas con 5 y con 4 estrellas. Airbnb: 4,92 con 24
+// reseñas = 2 de 4 estrellas y 22 de 5; las 6 de Vrbo son 10/10 (5 estrellas).
+const P5 = (22 + VRBO_N) / (AIRBNB_N + VRBO_N);
 const BARRAS = [
   { n: 5, pct: P5 * 100 },
   { n: 4, pct: (1 - P5) * 100 },
