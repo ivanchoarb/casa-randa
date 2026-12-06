@@ -20,8 +20,11 @@ export function JsonLd() {
     petsAllowed: false,
     aggregateRating: {
       "@type": "AggregateRating",
-      ratingValue: "4.89",
-      reviewCount: "19",
+      // Acumulado Airbnb (4,92 · 24 reseñas) + Vrbo (10/10 · 6 reseñas),
+      // ponderado: igual que la sección Calificación del inicio.
+      ratingValue: "4.94",
+      bestRating: "5",
+      reviewCount: "30",
     },
   };
 
