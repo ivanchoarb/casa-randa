@@ -178,8 +178,8 @@ html.lenis.lenis-stopped {
   --on-dark: #eceee6;
   --on-dark-2: #aeb9a8;
 
-  --font-display: var(--font-bodoni);
-  --font-body: var(--font-hanken);
+  --font-display: var(--font-figtree);
+  --font-body: var(--font-figtree);
 }
 
 @theme inline {
@@ -526,10 +526,9 @@ input, select, textarea, button {
 
 .tst-act:focus-visible, .tst-x:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--signal, #2231dd); }
 
-/* Bodoni Moda de titulares va siempre en peso 400: los hilos finos son el
-   carácter de la tipografía y los font-bold/semibold que ya traen los
-   componentes la volverían pesada. */
+/* Titulares en Figtree semibold (los componentes no fijan peso). */
 [class*="font-display"],
 .font-display {
-  font-weight: 400 !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em;
 }

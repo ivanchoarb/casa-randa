@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bodoni_Moda, Hanken_Grotesk } from "next/font/google";
+import { Figtree } from "next/font/google";
 import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
 import { SmoothScrollProvider } from "@/lib/scroll/SmoothScrollProvider";
 import { PopupDescuento } from "@/components/ui/PopupDescuento";
@@ -7,22 +7,13 @@ import { Analytics } from "@/components/ui/Analytics";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import "./globals.css";
 
-// 2026-12-06, rediseño (Ivan: "se ve muy IA"): Bodoni Moda para titulares
-// (serif moderna de alto contraste, parecida a la Delmon Delicate que Iván
-// eligió pero con tildes y ñ; la Delmon del ZIP es demo y no las trae) y
-// Hanken Grotesk
-// para texto y UI. Reemplazan a Dream Orphans/Fraunces + Lato. Todo el
+// 2026-12-06, rediseño (Ivan: "se ve muy IA"): Figtree (parecida a la Airbnb
+// Cereal, que es propietaria) para todo, titulares incluidos. Antes: Bodoni
+// Moda + Hanken Grotesk. Todo el
 // sitio lee los tokens --font-display/--font-body (globals.css), nunca
 // estas variables directamente.
-const bodoni = Bodoni_Moda({
-  variable: "--font-bodoni",
-  subsets: ["latin"],
-  axes: ["opsz"],
-  display: "swap",
-});
-
-const hanken = Hanken_Grotesk({
-  variable: "--font-hanken",
+const figtree = Figtree({
+  variable: "--font-figtree",
   subsets: ["latin"],
   display: "swap",
 });
@@ -65,7 +56,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${bodoni.variable} ${hanken.variable} h-full antialiased`}>
+    <html lang="es" className={`${figtree.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <SmoothScrollProvider>
           <LanguageProvider>

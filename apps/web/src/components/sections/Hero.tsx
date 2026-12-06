@@ -121,7 +121,7 @@ export function Hero() {
     lang === "es"
       ? "Seis habitaciones, seis baños privados."
       : "Six bedrooms, six private bathrooms.";
-  const proof = lang === "es" ? "4,89 · 19 reseñas en Airbnb" : "4.89 · 19 reviews on Airbnb";
+  const proof = lang === "es" ? "4,94 · Airbnb y Vrbo" : "4.94 · Airbnb and Vrbo";
 
   return (
     <section ref={wrapperRef} className="relative" style={{ height: `${SCROLL_LENGTH_VH}vh` }}>

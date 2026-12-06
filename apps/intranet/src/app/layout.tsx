@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Lato } from "next/font/google";
+import { Figtree } from "next/font/google";
 import { Suspense } from "react";
 import { Providers } from "./providers";
 import "./globals.css";
@@ -9,10 +9,10 @@ import "./globals.css";
 // Lato en párrafos, botones y menús" — he picked Lato after a live
 // comparison): Inter -> Lato. See globals.css for the wdth-axis note
 // (neither Inter nor Lato has a width axis, unlike Archivo).
-const lato = Lato({
-  variable: "--font-lato",
+// 2026-12-06, Ivan: misma tipografía que la web pública (Figtree).
+const figtree = Figtree({
+  variable: "--font-figtree",
   subsets: ["latin"],
-  weight: ["400", "700"],
 });
 
 export const metadata: Metadata = {
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${lato.variable} h-full antialiased`}>
+    <html lang="es" className={`${figtree.variable} h-full antialiased`}>
       <body className="min-h-full">
         {/*
           @refinedev/nextjs-router's RouteChangeHandler calls useSearchParams()

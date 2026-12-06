@@ -5,15 +5,10 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { LangToggle } from "@/components/ui/LangToggle";
-import { MagneticLink } from "@/components/ui/MagneticLink";
 
 // Anchors (href starting with "#") point at homepage sections and go
 // through homeHref() below; a plain path is a real page and is used as-is.
 const NAV: { href: string; hrefEn?: string; es: string; en: string }[] = [
-  { href: "#casa", es: "La casa", en: "The house" },
-  { href: "#reservar", es: "Reservar", en: "Book" },
-  { href: "#barrio", es: "El barrio", en: "The area" },
-  { href: "#resenas", es: "Reseñas", en: "Reviews" },
   { href: "/que-hacer-en-panama", es: "Guía de Panamá", en: "Panama guide" },
   { href: "/noticias", hrefEn: "/en/news", es: "Noticias", en: "News" },
   { href: "/eventos-panama", hrefEn: "/en/events", es: "Eventos", en: "Events" },
@@ -153,13 +148,6 @@ export function SiteHeader() {
               <span className="h-px w-full bg-[var(--on-dark)]" />
             </span>
           </button>
-
-          <MagneticLink
-            href={homeHref("#reservar")}
-            className="inline-flex shrink-0 items-center justify-center rounded-[1px] bg-[var(--lamp-fill)] px-3 py-2 text-xs whitespace-nowrap sm:px-4 sm:text-sm font-semibold text-[#20140a] transition-colors hover:bg-[var(--lamp-fill-hover)]"
-          >
-            {lang === "es" ? "Ver fechas" : "Check dates"}
-          </MagneticLink>
         </div>
       </div>
 
