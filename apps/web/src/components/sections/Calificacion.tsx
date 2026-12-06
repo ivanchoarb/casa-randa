@@ -189,8 +189,8 @@ export function Calificacion() {
           </p>
         </Revelar>
 
-        <RevelarLista as="div" className="mt-16 grid grid-cols-2 gap-x-6 gap-y-7 border-t border-[var(--ink)]/12 pt-10 sm:grid-cols-3 lg:grid-cols-7 lg:gap-0 lg:border-t-0 lg:pt-0">
-          <div className="lg:pr-6">
+        <RevelarLista as="div" className="-mx-6 mt-16 flex scroll-pl-6 snap-x gap-0 overflow-x-auto border-t border-[var(--ink)]/12 px-6 pt-10 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-7 lg:overflow-visible lg:border-t-0 lg:px-0 lg:pt-0">
+          <div className="w-[56%] shrink-0 snap-start pr-6 sm:w-[34%] lg:w-auto">
             <p className="font-semibold">{es ? "Valoración general" : "Overall rating"}</p>
             <ul className="mt-4 space-y-1.5" aria-label={es ? "Reseñas por estrellas" : "Reviews by stars"}>
               {BARRAS.map((b) => (
@@ -204,12 +204,10 @@ export function Calificacion() {
             </ul>
           </div>
           {CATEGORIAS.map(({ es: nombre, en, ic, v }) => (
-            <div key={nombre} className="flex flex-row-reverse items-center justify-end gap-3 lg:flex-col lg:items-start lg:gap-0 lg:border-l lg:border-[var(--ink)]/12 lg:pl-6">
-              <div>
-                <p className="font-semibold">{es ? nombre : en}</p>
-                <p className="mt-1 tabular-nums">{num(v, 1)}</p>
-              </div>
-              <span aria-hidden="true" className="text-3xl leading-none lg:mt-5">{ic}</span>
+            <div key={nombre} className="w-[42%] shrink-0 snap-start border-l border-[var(--ink)]/12 pl-6 sm:w-[26%] lg:w-auto">
+              <p className="font-semibold">{es ? nombre : en}</p>
+              <p className="mt-1 tabular-nums">{num(v, 1)}</p>
+              <span aria-hidden="true" className="mt-5 block text-3xl leading-none">{ic}</span>
             </div>
           ))}
         </RevelarLista>
@@ -236,6 +234,15 @@ export function Calificacion() {
             </li>
           ))}
         </ul>
+
+        <a
+          href="https://www.airbnb.com.co/rooms/1006046649002816318"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-10 block rounded-xl bg-[var(--panel)] px-6 py-4 text-center font-semibold transition-transform duration-150 active:scale-[0.98]"
+        >
+          {es ? "Ver todas las reseñas en Airbnb" : "See all reviews on Airbnb"}
+        </a>
       </div>
     </section>
   );
