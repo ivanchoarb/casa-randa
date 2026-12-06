@@ -29,6 +29,8 @@ function conCotizaciones<T extends { key: string }>(menuItems: T[]) {
     { key: "/tienda", route: "/tienda", label: "Tienda" } as unknown as T,
     { key: "/check-in", route: "/check-in", label: "Check-in" } as unknown as T,
     { key: "/que-hacer", route: "/que-hacer", label: "Qué hacer" } as unknown as T,
+    { key: "/noticias", route: "/noticias", label: "Noticias" } as unknown as T,
+    { key: "/eventos", route: "/eventos", label: "Eventos" } as unknown as T,
     { key: "/configuracion", route: "/configuracion", label: "Configuración" } as unknown as T,
     ...menuItems.slice(idx),
   ];
@@ -70,6 +72,10 @@ function NavIcon({ route }: { route: string }) {
       return <svg {...common}><circle cx="9" cy="9" r="6.5" /><path d="m11.8 6.2-1.6 4-4 1.6 1.6-4z" /></svg>;
     case "/configuracion":
       return <svg {...common}><circle cx="9" cy="9" r="2.5" /><path d="M9 2.5v1.8M9 13.7v1.8M2.5 9h1.8M13.7 9h1.8M4.5 4.5l1.3 1.3M12.2 12.2l1.3 1.3M4.5 13.5l1.3-1.3M12.2 5.8l1.3-1.3" /></svg>;
+    case "/noticias":
+      return <svg {...common}><path d="M3.5 3.5h9v11h-9z" /><path d="M12.5 6.5h2v6.5a1.5 1.5 0 0 1-1.5 1.5" /><path d="M6 6.5h4M6 9h4M6 11.5h2.5" /></svg>;
+    case "/eventos":
+      return <svg {...common}><rect x="2.5" y="3.5" width="13" height="11" rx="1" /><path d="M2.5 7h13" /><path d="M6 2v3M12 2v3" /><path d="m9 8.8.7 1.5 1.6.2-1.2 1.1.3 1.6L9 12.4l-1.4.8.3-1.6-1.2-1.1 1.6-.2z" /></svg>;
     default:
       return <svg {...common}><circle cx="9" cy="9" r="5.5" /></svg>;
   }

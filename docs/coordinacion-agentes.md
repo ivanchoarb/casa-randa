@@ -575,3 +575,23 @@ siguiente paso sensato es Cloudflare Turnstile. (3) El campo señuelo se llama
 en silencio. (4) No hay vista de PQRS en la intranet todavía (tarea aparte): los
 casos llegan por correo y están en la tabla `pqrs`. (5) No se afirma ningún plazo
 de respuesta; falta que Iván decida si quiere publicar uno.
+
+## 2026-12-05 — Codex: tarea 021 (bloqueada)
+
+Alcance y archivos: migración 0044, lectura pública de noticias, administración y menú de intranet, permisos, prueba de slug y documentación según `.ai/tasks/021-noticias-datos-e-intranet.md`. No se aplicará la migración a producción.
+
+Bloqueo: la tarea asigna página y menú de intranet a Codex, pero AGENTS.md reserva UI y páginas a Antigravity bajo delegación de Claude. No se modificó código ni se ejecutaron comprobaciones; pendiente resolver la asignación.
+
+Reanudación (Codex): alcance actualizado de 021 limitado a migración 0044, lectura pública, permiso de ruta, slug compartido, prueba y documentación. UI y menú quedan para 022/023; no se aplicará la migración a producción.
+
+Bloqueo de reanudación: instalación congelada sin acceso DNS a registry.npmjs.org; no hay guía de Next instalada ni Docker activo para probar RLS en base aislada. Sin código funcional modificado. Siguiente paso: habilitar dependencias y base local, y reanudar 021.
+
+Reanudación de 021: dependencias instaladas, contrato ampliado con SEO, cifras y preguntas. Codex implementa migración, lectura, slug, permiso y pruebas; Claude verificará el rol anon. Sin UI ni acceso a producción.
+
+Cierre de implementación 021 (Codex): migración 0044 con semilla en borrador, SEO, cifras, FAQ y RLS; lectura pública, slug compartido y permiso de ruta. Archivos: `supabase/migrations/0044_noticias.sql`, `apps/web/src/lib/noticias.ts`, `apps/intranet/src/lib/permisos.ts`, `packages/data/src/{slug,index}.ts`, `apps/web/tests/noticias.test.mjs`, `CLAUDE.md` y este registro. Pruebas web: 15/15; `git diff --check` limpio. TypeScript reporta `LayoutProps` ausente en `apps/web/src/app/layout.tsx:78`. No se ejecutó la migración ni se comprobó RLS: Claude verificará migración, límites y rol anon; después continúan 022 y 023.
+
+## 2026-12-05 — Codex: tarea 024 (en curso)
+
+Alcance: migración 0045 y semilla, lectura y pruebas de eventos, permiso de ruta y documentación; archivos según `.ai/tasks/024-agenda-eventos-datos.md`. Sin UI ni acceso a base real.
+
+Cierre de implementación 024 (Codex): migración 0045 con 15 eventos en borrador, RLS y trigger; lectura pública, agrupación, filtro, permiso y pruebas. Archivos: `supabase/migrations/0045_eventos_panama.sql`, `apps/web/src/lib/eventos.ts`, `apps/web/tests/eventos.test.mjs`, `apps/intranet/src/lib/permisos.ts`, `CLAUDE.md`, tarea 024 y este registro. Pruebas web 17/17, ESLint dirigido y `git diff --check` limpios. TypeScript mantiene el error previo `LayoutProps` en `apps/web/src/app/layout.tsx:78`. Migración y RLS no ejecutadas; siguiente paso: Claude las verifica en transacción revertida antes de la tarea 025.
