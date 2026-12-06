@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Casa Randa · Casa completa de 6 habitaciones en Ciudad de Panamá",
     description:
-      "Seis habitaciones, seis baños, una sola llave. Alquiler directo de la casa entera en Diablo Heights, Ancón.",
+      "Casa completa de seis habitaciones y seis baños en Diablo Heights, Ancón. Alquiler directo, sin comisión de plataforma.",
     url: SITE_URL,
     siteName: "Casa Randa",
     locale: "es_PA",
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Casa Randa · Casa completa de 6 habitaciones en Ciudad de Panamá",
-    description: "Seis habitaciones, seis baños, una sola llave. Reserva directa en Diablo Heights, Ancón.",
+    description: "Casa completa de seis habitaciones y seis baños en Diablo Heights, Ancón. Reserva directa.",
     images: ["/images/sala-principal.jpg"],
   },
 };

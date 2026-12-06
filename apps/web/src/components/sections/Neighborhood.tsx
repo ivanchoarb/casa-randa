@@ -58,7 +58,7 @@ export function Neighborhood() {
       <div className="grid items-center gap-11 lg:grid-cols-2 lg:gap-14">
         <Reveal>
           <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.25rem,1.4rem+3.6vw,4.25rem)] leading-[1.04] tracking-[-0.01em]">
-            {lang === "es" ? "Entre el Canal y la ciudad vieja." : "Between the Canal and the old city."}
+            {lang === "es" ? "Dónde está la casa" : "Where the house is"}
           </h2>
           <p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-[var(--ink-2)]">
             {lang === "es"

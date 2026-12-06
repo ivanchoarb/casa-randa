@@ -168,7 +168,7 @@ export function QuoteCalculator() {
       <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
         <Reveal className="grid gap-8 lg:grid-cols-12">
           <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.25rem,1.4rem+3.6vw,4.25rem)] leading-[1.04] tracking-[-0.01em] lg:col-span-7">
-            {lang === "es" ? "Reserve directo, sin intermediarios." : "Book direct, no middlemen."}
+            {lang === "es" ? "Reserva directa" : "Book direct"}
           </h2>
           <p className="max-w-[46ch] text-lg leading-relaxed text-[var(--ink-2)] lg:col-span-5 lg:pt-3">
             {lang === "es"

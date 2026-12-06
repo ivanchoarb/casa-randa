@@ -43,7 +43,7 @@ export function House() {
     <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
       <div className="grid gap-10 lg:grid-cols-12">
         <Revelar as="h2" className="font-[family-name:var(--font-display)] text-[clamp(2.25rem,1.4rem+3.6vw,4.25rem)] leading-[1.04] tracking-[-0.01em] lg:col-span-8">
-          {es ? "Seis habitaciones, una sola llave." : "Six bedrooms, one key."}
+          {es ? "Cómo es la casa" : "What the house is like"}
         </Revelar>
         <Revelar delay={90} className="max-w-[44ch] space-y-4 text-lg leading-relaxed text-[var(--ink-2)] lg:col-span-4 lg:pt-3">
           <p>
@@ -59,22 +59,7 @@ export function House() {
         </Revelar>
       </div>
 
-      <Foto
-        src="/images/fachada-diablo-heights.jpg"
-        alt="Fachada de madera verde de Casa Randa con balcón de caoba y hamaca"
-        pie={
-          es
-            ? "La fachada sobre Calle Hecker: revestimiento de madera, portones de caoba y el balcón con hamaca del segundo piso."
-            : "The front on Calle Hecker: wood siding, mahogany gates and the second-floor balcony with its hammock."
-        }
-        ratio="aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]"
-        sizes="(max-width: 1152px) 100vw, 1152px"
-        className="mt-16 sm:mt-20"
-        priority
-        cortina
-      />
-
-      <div className="mt-20 grid gap-12 sm:mt-28 lg:grid-cols-12 lg:gap-16">
+      <div className="mt-16 grid gap-12 sm:mt-20 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <h3 className="font-[family-name:var(--font-display)] text-3xl sm:text-4xl">{es ? "Por dentro" : "Inside"}</h3>
           <RevelarLista className="mt-8 divide-y divide-[var(--ink)]/12 border-y border-[var(--ink)]/12">
