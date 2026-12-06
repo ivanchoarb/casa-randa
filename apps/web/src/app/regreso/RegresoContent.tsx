@@ -80,7 +80,7 @@ export function RegresoContent() {
                     {es ? "Ver fechas y reservar" : "See dates and book"}
                   </a>
                   <p className="text-sm text-[var(--on-dark-2)]">
-                    ★ 4.89 · {es ? "Favorito entre huéspedes en Airbnb" : "Airbnb Guest Favorite"}
+                    ★ 4.92 · {es ? "Favorito entre huéspedes en Airbnb" : "Airbnb Guest Favorite"}
                   </p>
                 </div>
               </div>
