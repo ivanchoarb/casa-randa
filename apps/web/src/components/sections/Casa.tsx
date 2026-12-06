@@ -26,6 +26,8 @@ const HABITACIONES: Foto[] = [
   { src: "habitacion-individuales-1", es: "Habitación con dos camas individuales", en: "Bedroom with two twin beds", altEs: "Habitación con dos camas individuales y ventanales", altEn: "Bedroom with two twin beds and tall windows" },
   { src: "habitacion-individuales-2", es: "Camas individuales, con escritorio y aire acondicionado", en: "Twin beds, with a desk and air conditioning", altEs: "Habitación con camas individuales azules y escritorio", altEn: "Bedroom with blue twin beds and a desk" },
   { src: "habitacion-individuales-3", es: "Habitación con camas individuales y TV", en: "Bedroom with twin beds and a TV", altEs: "Habitación con camas individuales, escritorio y televisor", altEn: "Bedroom with twin beds, a desk and a TV" },
+  { src: "habitacion-individuales-4", es: "Habitación con camas individuales y cabecera de madera", en: "Bedroom with twin beds and a wood headboard", altEs: "Habitación con dos camas individuales, cabecera de madera y piso de caoba", altEn: "Bedroom with two twin beds, a wood headboard and mahogany floors" },
+  { src: "habitacion-individuales-5", es: "Habitación luminosa con ventanales y TV", en: "Bright bedroom with tall windows and a TV", altEs: "Habitación con camas individuales, ventanales y televisor", altEn: "Bedroom with twin beds, tall windows and a TV" },
 ];
 
 function camas(room: (typeof ROOMS)[number], es: boolean) {
