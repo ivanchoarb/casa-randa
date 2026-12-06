@@ -139,7 +139,7 @@ export function Calificacion() {
         <Revelar className="text-center">
           <div className="flex items-center justify-center gap-3 sm:gap-6">
             <Laurel />
-            <p className="font-[family-name:var(--font-display)] text-[clamp(4.5rem,2.5rem+9vw,9rem)] leading-none tabular-nums">
+            <p className="font-[family-name:var(--font-body)] text-[clamp(4.5rem,2.5rem+9vw,9rem)] font-bold leading-none tracking-[-0.03em] tabular-nums">
               {num(GENERAL, 2)}
             </p>
             <Laurel espejo />
