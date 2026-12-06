@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Casa Randa · Whole 6-bedroom house in Panama City",
-    description: "Six bedrooms, six bathrooms, one key. Book the whole house directly in Diablo Heights, Ancón.",
+    description: "Whole house with six bedrooms and six bathrooms in Diablo Heights, Ancón. Book direct, no platform commission.",
     url: `${SITE_URL}/en`,
     siteName: "Casa Randa",
     locale: "en_US",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Casa Randa · Whole 6-bedroom house in Panama City",
-    description: "Six bedrooms, six bathrooms, one key. Book direct in Diablo Heights, Ancón.",
+    description: "Whole house with six bedrooms and six bathrooms in Diablo Heights, Ancón. Book direct.",
     images: ["/images/sala-principal.jpg"],
   },
 };

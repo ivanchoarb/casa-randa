@@ -631,3 +631,8 @@ Cierre de implementación 024 (Codex): migración 0045 con 15 eventos en borrado
 - `components/sections/Recorrido.tsx`: pantalla 1 = fachada enmarcada, titular "La casa completa, solo para ustedes.", cifras reales (6 habitaciones, 6 baños, 12 camas, 14 cómodos, 4 autos), miniatura de la sala y barra de vidrio (entrada/salida/huéspedes, comparte estado con la cotización vía `useBooking`); pantalla 2 = "Espacios para estar juntos." con sala, patio y balcón. En ≥1024 px y sin "reducir movimiento" la sección se ancla (270 vh) y el scroll cruza de una a otra (opacidad + 14 px + desenfoque de 4 px, tarjetas con 70 px y desfase); en el resto, las dos pantallas van apiladas. Todo el contenido está siempre en el HTML.
 - Reemplaza la franja oscura `AvailabilityBar` (eliminada) para no duplicar la barra de fechas; "La casa" pierde su foto grande de la fachada (ahora vive en Recorrido).
 - Verificado en local (1440 y 390 px): pantalla 1, cruce y pantalla 2; sin desborde horizontal en celular; tsc y eslint limpios.
+
+## 2026-12-06 — Claude: títulos sin eslóganes
+
+- Iván: "Seis habitaciones, una sola llave." no le gusta, ni que se repitan frases así (dos tiempos con coma, tipo eslogan; es un vicio de redacción que suena a plantilla). Regla para el copy del sitio: títulos que digan lo que hay, en lenguaje llano.
+- Cambios: La casa → "Cómo es la casa"; Barrio → "Dónde está la casa"; Recorrido → "Casa completa en Diablo Heights" y "Sala, patio y balcón"; Reserva → "Reserva directa"; descripciones SEO (layout y /en) sin la frase. El subtítulo de la portada ("Seis habitaciones, seis baños privados.") es descriptivo y no se tocó (Iván dijo que la portada está bien).

@@ -136,7 +136,7 @@ export function Recorrido() {
             <div className="relative flex h-full min-h-[inherit] flex-col justify-between p-5 pb-28 text-white sm:p-8 sm:pb-36 lg:p-10 lg:pb-36">
               <div>
                 <h2 className="max-w-[9.5em] font-[family-name:var(--font-display)] text-[clamp(2.4rem,1.2rem+4.6vw,5rem)] leading-[1.02] tracking-[-0.01em]">
-                  {es ? "La casa completa, solo para ustedes." : "The whole house, just for you."}
+                  {es ? "Casa completa en Diablo Heights" : "Whole house in Diablo Heights"}
                 </h2>
                 <p className="mt-5 max-w-[34ch] text-base leading-relaxed text-white/90 sm:text-lg">
                   {es
@@ -217,7 +217,7 @@ export function Recorrido() {
             <div className="grid h-full gap-10 p-6 sm:p-10 lg:grid-cols-[minmax(0,26rem)_1fr] lg:gap-14 lg:p-14">
               <div className="flex flex-col justify-center gap-6">
                 <h2 className="font-[family-name:var(--font-display)] text-[clamp(2rem,1.2rem+3vw,3.5rem)] leading-[1.05] tracking-[-0.01em]">
-                  {es ? "Espacios para estar juntos." : "Spaces to be together."}
+                  {es ? "Sala, patio y balcón" : "Living room, patio and balcony"}
                 </h2>
                 <p className="max-w-[40ch] text-lg leading-relaxed text-[var(--ink-2)]">
                   {es

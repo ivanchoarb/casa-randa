@@ -43,7 +43,7 @@ export function House() {
     <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
       <div className="grid gap-10 lg:grid-cols-12">
         <Revelar as="h2" className="font-[family-name:var(--font-display)] text-[clamp(2.25rem,1.4rem+3.6vw,4.25rem)] leading-[1.04] tracking-[-0.01em] lg:col-span-8">
-          {es ? "Seis habitaciones, una sola llave." : "Six bedrooms, one key."}
+          {es ? "Cómo es la casa" : "What the house is like"}
         </Revelar>
         <Revelar delay={90} className="max-w-[44ch] space-y-4 text-lg leading-relaxed text-[var(--ink-2)] lg:col-span-4 lg:pt-3">
           <p>
