@@ -178,7 +178,7 @@ html.lenis.lenis-stopped {
   --on-dark: #eceee6;
   --on-dark-2: #aeb9a8;
 
-  --font-display: var(--font-young);
+  --font-display: var(--font-bodoni);
   --font-body: var(--font-hanken);
 }
 
@@ -526,9 +526,10 @@ input, select, textarea, button {
 
 .tst-act:focus-visible, .tst-x:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--signal, #2231dd); }
 
-/* Young Serif solo tiene un grosor: sin esto, los font-bold/semibold que
-   ya están en los componentes se sintetizarían en negrita falsa. */
+/* Bodoni Moda de titulares va siempre en peso 400: los hilos finos son el
+   carácter de la tipografía y los font-bold/semibold que ya traen los
+   componentes la volverían pesada. */
 [class*="font-display"],
 .font-display {
-  font-synthesis: none;
+  font-weight: 400 !important;
 }
