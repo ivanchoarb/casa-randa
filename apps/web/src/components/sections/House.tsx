@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { COMMON_EN, COMMON_ES, ROOMS } from "@casa-randa/data";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { Revelar, RevelarFoto, RevelarLista } from "@/components/ui/Revelar";
 
 function camas(room: (typeof ROOMS)[number], lang: "es" | "en") {
   return room.beds
@@ -16,17 +17,20 @@ function camas(room: (typeof ROOMS)[number], lang: "es" | "en") {
 // Pie de foto bajo la imagen, no encima: la foto se ve limpia y el texto
 // dice algo que la foto no dice.
 function Foto({
-  src, alt, pie, ratio, sizes, className = "", priority = false,
+  src, alt, pie, ratio, sizes, className = "", priority = false, cortina = false,
 }: {
-  src: string; alt: string; pie: string; ratio: string; sizes: string; className?: string; priority?: boolean;
+  src: string; alt: string; pie: string; ratio: string; sizes: string; className?: string; priority?: boolean; cortina?: boolean;
 }) {
+  const imagen = (
+    <div className={`relative w-full overflow-hidden bg-[var(--ink)]/8 ${ratio}`}>
+      <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
+    </div>
+  );
   return (
-    <figure className={className}>
-      <div className={`relative w-full overflow-hidden bg-[var(--ink)]/8 ${ratio}`}>
-        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
-      </div>
+    <Revelar as="figure" className={className} px={10}>
+      {cortina ? <RevelarFoto>{imagen}</RevelarFoto> : imagen}
       <figcaption className="mt-2.5 max-w-[48ch] text-sm leading-snug text-[var(--ink-2)]">{pie}</figcaption>
-    </figure>
+    </Revelar>
   );
 }
 
@@ -38,10 +42,10 @@ export function House() {
   return (
     <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
       <div className="grid gap-10 lg:grid-cols-12">
-        <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.25rem,1.4rem+3.6vw,4.25rem)] leading-[1.04] tracking-[-0.01em] lg:col-span-8">
+        <Revelar as="h2" className="font-[family-name:var(--font-display)] text-[clamp(2.25rem,1.4rem+3.6vw,4.25rem)] leading-[1.04] tracking-[-0.01em] lg:col-span-8">
           {es ? "Seis habitaciones, una sola llave." : "Six bedrooms, one key."}
-        </h2>
-        <div className="max-w-[44ch] space-y-4 text-lg leading-relaxed text-[var(--ink-2)] lg:col-span-4 lg:pt-3">
+        </Revelar>
+        <Revelar delay={90} className="max-w-[44ch] space-y-4 text-lg leading-relaxed text-[var(--ink-2)] lg:col-span-4 lg:pt-3">
           <p>
             {es
               ? "La casa entera es de su grupo: nadie más se hospeda aquí y cada habitación tiene su propio baño."
@@ -52,7 +56,7 @@ export function House() {
               ? "Catorce duermen cómodos. El huésped 15 y el 16 usan camas adicionales, con un cargo de 40 USD por persona y noche."
               : "Fourteen sleep comfortably. Guests 15 and 16 use extra beds, at $40 per person per night."}
           </p>
-        </div>
+        </Revelar>
       </div>
 
       <Foto
@@ -67,18 +71,19 @@ export function House() {
         sizes="(max-width: 1152px) 100vw, 1152px"
         className="mt-16 sm:mt-20"
         priority
+        cortina
       />
 
       <div className="mt-20 grid gap-12 sm:mt-28 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <h3 className="font-[family-name:var(--font-display)] text-3xl sm:text-4xl">{es ? "Por dentro" : "Inside"}</h3>
-          <ul className="mt-8 divide-y divide-[var(--ink)]/12 border-y border-[var(--ink)]/12">
+          <RevelarLista className="mt-8 divide-y divide-[var(--ink)]/12 border-y border-[var(--ink)]/12">
             {comunes.map((texto) => (
               <li key={texto} className="py-3.5 text-[0.95rem] leading-snug">
                 {texto}
               </li>
             ))}
-          </ul>
+          </RevelarLista>
         </div>
         <Foto
           src="/images/sala-principal.jpg"
@@ -97,7 +102,7 @@ export function House() {
       <div className="mt-24 sm:mt-32">
         <h3 className="font-[family-name:var(--font-display)] text-3xl sm:text-4xl">{es ? "Dónde duerme cada uno" : "Who sleeps where"}</h3>
         <div className="mt-8 grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <ul className="divide-y divide-[var(--ink)]/12 self-start border-y border-[var(--ink)]/12 lg:col-span-5">
+          <RevelarLista className="divide-y divide-[var(--ink)]/12 self-start border-y border-[var(--ink)]/12 lg:col-span-5">
             {ROOMS.map((r) => (
               <li key={r.n} className="flex items-baseline justify-between gap-4 py-3.5">
                 <span>
@@ -107,7 +112,7 @@ export function House() {
                 <span className="shrink-0 text-sm text-[var(--ink-2)]">{es ? `${r.sleeps} personas` : `${r.sleeps} guests`}</span>
               </li>
             ))}
-          </ul>
+          </RevelarLista>
           <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:col-span-7">
             <Foto
               src="/images/habitacion-1-king.jpg"
