@@ -103,8 +103,8 @@ export function Hero() {
   // of restating what's already visible.
   const heading =
     lang === "es"
-      ? ["Una casa de la antigua", "Zona del Canal."]
-      : ["A house from the old", "Canal Zone."];
+      ? ["Una casa de la antigua", "Zona del Canal"]
+      : ["A house from the old", "Canal Zone"];
 
   // 2026-09-27, /copywriter-rentas-cortas audit: the headline named the
   // place but the Hero had no subheadline or proof at all — the rubric's
@@ -121,7 +121,7 @@ export function Hero() {
     lang === "es"
       ? "Seis habitaciones, seis baños privados."
       : "Six bedrooms, six private bathrooms.";
-  const proof = lang === "es" ? "4,94 · Airbnb y Vrbo" : "4.94 · Airbnb and Vrbo";
+  const proof = lang === "es" ? "★ 4,94 en Airbnb y Vrbo" : "★ 4.94 on Airbnb and Vrbo";
 
   return (
     <section ref={wrapperRef} className="relative" style={{ height: `${SCROLL_LENGTH_VH}vh` }}>
