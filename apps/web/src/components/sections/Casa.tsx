@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { ROOMS } from "@casa-randa/data";
-import { Revelar } from "@/components/ui/Revelar";
+import { RevelarFoto } from "@/components/ui/Revelar";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 
 type Foto = { src: string; es: string; en: string; altEs: string; altEn: string };
@@ -85,10 +85,10 @@ export function Casa() {
     <section id="casa" aria-labelledby="la-casa" className="bg-[var(--ground)]">
       <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
         <div className="grid gap-8 lg:grid-cols-12">
-          <Revelar as="h2" className="font-[family-name:var(--font-display)] text-[clamp(2.5rem,1.5rem+4vw,4.5rem)] leading-[1.02] lg:col-span-6">
+          <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.5rem,1.5rem+4vw,4.5rem)] leading-[1.02] lg:col-span-6">
             <span id="la-casa">{es ? "La casa" : "The house"}</span>
-          </Revelar>
-          <Revelar className="max-w-[46ch] space-y-3 text-lg leading-relaxed text-[var(--ink-2)] lg:col-span-6 lg:pt-3">
+          </h2>
+          <div className="max-w-[46ch] space-y-3 text-lg leading-relaxed text-[var(--ink-2)] lg:col-span-6 lg:pt-3">
             <p>
               {es
                 ? "Seis habitaciones, cada una con su baño privado. La casa entera es de su grupo: nadie más se hospeda aquí."
@@ -99,17 +99,19 @@ export function Casa() {
                 ? "Catorce duermen cómodos. El huésped 15 y el 16 usan camas adicionales, con un cargo de 40 USD por persona y noche."
                 : "Fourteen sleep comfortably. Guests 15 and 16 use extra beds, at $40 per person per night."}
             </p>
-          </Revelar>
+          </div>
         </div>
 
         <div className="mt-16 sm:mt-20">
           <h3 className="text-2xl font-semibold tracking-[-0.02em]">{es ? "Áreas de la casa" : "Around the house"}</h3>
-          <Carrusel fotos={AREAS} es={es} etiqueta="Áreas" />
+          <RevelarFoto>
+            <Carrusel fotos={AREAS} es={es} etiqueta="Áreas" />
+          </RevelarFoto>
         </div>
 
         <div className="mt-20 grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
-            <h3 className="text-2xl font-semibold tracking-[-0.02em]">{es ? "Habitaciones" : "Bedrooms"}</h3>
+            <h3 className="text-2xl font-semibold tracking-[-0.02em]">{es ? "Una con cama king, cinco con camas individuales" : "One king room, five with twin beds"}</h3>
             <ul className="mt-6 divide-y divide-[var(--ink)]/12 border-y border-[var(--ink)]/12">
               {ROOMS.map((r) => (
                 <li key={r.n} className="flex items-baseline justify-between gap-4 py-3.5">

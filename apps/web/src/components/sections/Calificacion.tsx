@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Revelar, RevelarLista } from "@/components/ui/Revelar";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 
 // Datos de las fichas de Airbnb y Vrbo (capturas de Ivan). Actualizar a mano
@@ -29,12 +28,12 @@ const BARRAS = [
 
 // Vrbo no puntúa exactitud ni precio: ahí vale solo Airbnb.
 const CATEGORIAS = [
-  { es: "Limpieza", en: "Cleanliness", ic: "🧼", v: acumulado(5.0, 10 / 2) },
-  { es: "Exactitud", en: "Accuracy", ic: "✅", v: acumulado(5.0, null) },
-  { es: "Check-in", en: "Check-in", ic: "🔑", v: acumulado(5.0, 10 / 2) },
-  { es: "Comunicación", en: "Communication", ic: "💬", v: acumulado(5.0, 10 / 2) },
-  { es: "Ubicación", en: "Location", ic: "🗺️", v: acumulado(4.8, 9.4 / 2) },
-  { es: "Precio", en: "Value", ic: "🏷️", v: acumulado(5.0, null) },
+  { es: "Limpieza", en: "Cleanliness", v: acumulado(5.0, 10 / 2) },
+  { es: "Exactitud", en: "Accuracy", v: acumulado(5.0, null) },
+  { es: "Check-in", en: "Check-in", v: acumulado(5.0, 10 / 2) },
+  { es: "Comunicación", en: "Communication", v: acumulado(5.0, 10 / 2) },
+  { es: "Ubicación", en: "Location", v: acumulado(4.8, 9.4 / 2) },
+  { es: "Precio", en: "Value", v: acumulado(5.0, null) },
 ];
 
 /** Rama de laurel dibujada aquí (no se copian los laureles de Airbnb): hojas
@@ -65,16 +64,34 @@ function Laurel({ espejo = false }: { espejo?: boolean }) {
   );
 }
 
+
+// Iconos de trazo propios (en lugar de emojis, que cambian según el sistema).
+const ICONOS: Record<string, ReactNode> = {
+  Limpieza: <path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" />,
+  Exactitud: <><circle cx="12" cy="12" r="9" /><path d="M8 12.5l2.7 2.7L16 9.5" /></>,
+  "Check-in": <><circle cx="7.5" cy="16.5" r="3.5" /><path d="M10 14l10-10M16 8l3 3M13.5 10.5l2 2" /></>,
+  Comunicación: <path d="M4 5h16v11H9l-5 4z" />,
+  Ubicación: <><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></>,
+  Precio: <><path d="M3 12V4h8l10 10-8 8z" /><circle cx="7.5" cy="8.5" r="1.2" /></>,
+};
+function Icono({ nombre }: { nombre: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="mt-5 size-8" fill="none" stroke="var(--ink)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      {ICONOS[nombre]}
+    </svg>
+  );
+}
+
 // Temas que Airbnb agrupa en las reseñas (captura de Ivan), con el número de
 // menciones. Se omiten Wifi, TV y Aire acondicionado (2 menciones c/u).
 const TEMAS = [
-  { es: "Hospitalidad", ic: "🎁", en: "Hospitality", n: 13 },
-  { es: "Comodidad", ic: "🛋️", en: "Comfort", n: 8 },
-  { es: "Espacios interiores", ic: "🪑", en: "Interior spaces", n: 8 },
-  { es: "Limpieza", ic: "🧴", en: "Cleanliness", n: 6 },
-  { es: "Familiar", ic: "🧸", en: "Family-friendly", n: 6 },
-  { es: "Baño", ic: "🚿", en: "Bathroom", n: 5 },
-  { es: "En la cercanía", ic: "📍", en: "Nearby", n: 4 },
+  { es: "Hospitalidad", en: "Hospitality", n: 13 },
+  { es: "Comodidad", en: "Comfort", n: 8 },
+  { es: "Espacios interiores", en: "Interior spaces", n: 8 },
+  { es: "Limpieza", en: "Cleanliness", n: 6 },
+  { es: "Familiar", en: "Family-friendly", n: 6 },
+  { es: "Baño", en: "Bathroom", n: 5 },
+  { es: "En la cercanía", en: "Nearby", n: 4 },
 ];
 
 // Reseñas de Airbnb y Vrbo, textuales y recortadas a oraciones completas.
@@ -205,7 +222,7 @@ export function Calificacion() {
   return (
     <section aria-labelledby="calificacion" className="bg-[var(--ground)]">
       <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
-        <Revelar className="text-center">
+        <div className="text-center">
           <div className="flex items-center justify-center gap-3 sm:gap-6">
             <Laurel />
             <p className="font-[family-name:var(--font-body)] text-[clamp(4.5rem,2.5rem+9vw,9rem)] font-bold leading-none tracking-[-0.03em] tabular-nums">
@@ -221,9 +238,9 @@ export function Calificacion() {
               ? `Calificación acumulada de Airbnb (${num(AIRBNB_GENERAL, 2)} de 5) y Vrbo (10/10), ponderada por número de reseñas.`
               : `Combined rating from Airbnb (${num(AIRBNB_GENERAL, 2)} out of 5) and Vrbo (10/10), weighted by number of reviews.`}
           </p>
-        </Revelar>
+        </div>
 
-        <RevelarLista as="div" className="-mx-6 mt-16 flex scroll-pl-6 snap-x snap-mandatory gap-0 overflow-x-auto scroll-smooth overscroll-x-contain border-t border-[var(--ink)]/12 px-6 pt-10 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-7 lg:overflow-visible lg:border-t-0 lg:px-0 lg:pt-0">
+        <div className="-mx-6 mt-16 flex scroll-pl-6 snap-x snap-mandatory gap-0 overflow-x-auto scroll-smooth overscroll-x-contain border-t border-[var(--ink)]/12 px-6 pt-10 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-7 lg:overflow-visible lg:border-t-0 lg:px-0 lg:pt-0">
           <div className="w-[56%] shrink-0 snap-start pr-6 sm:w-[34%] lg:w-auto">
             <p className="font-semibold">{es ? "Valoración general" : "Overall rating"}</p>
             <ul className="mt-4 space-y-1.5" aria-label={es ? "Reseñas por estrellas" : "Reviews by stars"}>
@@ -237,33 +254,32 @@ export function Calificacion() {
               ))}
             </ul>
           </div>
-          {CATEGORIAS.map(({ es: nombre, en, ic, v }) => (
+          {CATEGORIAS.map(({ es: nombre, en, v }) => (
             <div key={nombre} className="w-[42%] shrink-0 snap-start border-l border-[var(--ink)]/12 pl-6 sm:w-[26%] lg:w-auto">
               <p className="font-semibold">{es ? nombre : en}</p>
               <p className="mt-1 tabular-nums"><ContarHasta valor={v * 2} formato={(n) => num(n, 1)} duracion={1400} /></p>
-              <span aria-hidden="true" className="mt-5 block text-3xl leading-none">{ic}</span>
+              <Icono nombre={nombre} />
             </div>
           ))}
-        </RevelarLista>
+        </div>
         <p className="mt-4 text-sm text-[var(--ink-2)]">
           {es ? "Puntajes por categoría sobre 10 (Airbnb sobre 5 × 2, Vrbo sobre 10)." : "Category scores out of 10 (Airbnb out of 5 × 2, Vrbo out of 10)."}
         </p>
 
-        <Revelar className="mt-20">
+        <div className="mt-20">
           <h3 className="font-[family-name:var(--font-display)] text-3xl">{es ? "Dicho por los huéspedes" : "Said by guests"}</h3>
           <ul className="-mx-6 mt-6 flex scroll-pl-6 snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth overscroll-x-contain px-6 pb-6 [scrollbar-width:none]">
             {TEMAS.map((t) => (
-              <li key={t.es} className="flex shrink-0 snap-start items-center rounded-2xl bg-[var(--ground)] px-5 py-3.5 shadow-[0_2px_14px_rgba(0,0,0,0.09)]">
-                <span aria-hidden="true" className="mr-2.5 text-xl">{t.ic}</span>
+              <li key={t.es} className="flex shrink-0 snap-start items-center rounded-2xl border border-[var(--ink)]/12 px-5 py-3.5">
                 <span className="font-semibold">{es ? t.es : t.en}</span>
                 <span className="ml-2 text-[var(--ink-2)] tabular-nums">{t.n}</span>
               </li>
             ))}
           </ul>
-        </Revelar>
+        </div>
 
         <div className="mt-10 flex items-center justify-between">
-          <h3 className="text-xl font-semibold">{es ? "Reseñas de huéspedes" : "Guest reviews"}</h3>
+          <h3 className="text-xl font-semibold">{es ? `${22 + VRBO_N} de ${AIRBNB_N + VRBO_N} reseñas son de cinco estrellas` : `${22 + VRBO_N} of ${AIRBNB_N + VRBO_N} reviews are five stars`}</h3>
           <div className="hidden gap-2 md:flex">
             {([-1, 1] as const).map((dir) => (
               <button
@@ -281,9 +297,7 @@ export function Calificacion() {
         <ul ref={carrusel} className="-mx-6 mt-6 flex scroll-pl-6 snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth overscroll-x-contain px-6 pb-4 [scrollbar-width:none] md:mx-0 md:scroll-pl-0 md:gap-10 md:px-0">
           {RESENAS.map((r) => (
             <li key={r.p + r.quien} className="w-[82%] shrink-0 snap-start md:w-[44%] lg:w-[31%]">
-              <Revelar>
-                <TarjetaResena r={r} es={es} />
-              </Revelar>
+              <TarjetaResena r={r} es={es} />
             </li>
           ))}
         </ul>
