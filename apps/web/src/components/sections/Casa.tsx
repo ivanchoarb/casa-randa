@@ -83,13 +83,6 @@ export function Casa() {
         </div>
 
         <div className="mt-16 sm:mt-20">
-          <h3 className="text-2xl font-semibold tracking-[-0.02em]">{es ? "Áreas de la casa" : "Around the house"}</h3>
-          <RevelarFoto>
-            <Carrusel fotos={AREAS} es={es} etiqueta="Áreas" />
-          </RevelarFoto>
-        </div>
-
-        <div className="mt-20">
           <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.5rem,1.5rem+4vw,4.5rem)] leading-[1.02]">
             {es ? "Nuestras habitaciones" : "Our bedrooms"}
           </h2>
@@ -104,6 +97,13 @@ export function Casa() {
             className="mt-6 hidden md:flex"
             items={HABITACIONES.map((f) => ({ src: `/images/casa/${f.src}.jpg`, alt: es ? f.altEs : f.altEn, caption: es ? f.es : f.en }))}
           />
+        </div>
+
+        <div className="mt-20">
+          <h3 className="text-2xl font-semibold tracking-[-0.02em]">{es ? "Áreas de la casa" : "Around the house"}</h3>
+          <RevelarFoto>
+            <Carrusel fotos={AREAS} es={es} etiqueta="Áreas" />
+          </RevelarFoto>
         </div>
       </div>
     </section>
