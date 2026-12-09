@@ -1,6 +1,6 @@
 /** Duraciones, curvas y resortes compartidos por los componentes con movimiento. */
 export const motionTokens = {
-  blur: { subtle: 4 },
+  blur: { subtle: 4, soft: 6 },
   duration: { instant: 0.1, fast: 0.15, standard: 0.25 },
   ease: {
     standard: [0.77, 0, 0.175, 1],

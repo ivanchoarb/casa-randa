@@ -6,6 +6,7 @@ import { Hero } from "@/components/sections/Hero";
 import { Calificacion } from "@/components/sections/Calificacion";
 import { Casa } from "@/components/sections/Casa";
 import { Barrio } from "@/components/sections/Barrio";
+import { QuoteCalculator } from "@/components/sections/QuoteCalculator";
 
 /**
  * The homepage's body, shared by `/` (Spanish, default) and `/en` (English)
@@ -25,6 +26,7 @@ export function HomeContent() {
         <Calificacion />
         <Casa />
         <Barrio />
+        <QuoteCalculator />
       </main>
 
       <SiteFooter />

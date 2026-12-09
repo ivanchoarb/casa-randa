@@ -1,32 +1,34 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { VS } from "@casa-randa/data";
 import { trackEvento } from "@/lib/analytics";
 import { MIN_NIGHTS, RATE, computeQuote, type CancellationPolicy, type PaymentPlan } from "@casa-randa/pricing";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { useBooking } from "@/lib/booking/BookingProvider";
 import { PaxSelect } from "@/components/ui/PaxSelect";
-import { openDatePickerOnClick, openDatePickerOnKey, tryOpenPicker } from "@/lib/dom/openDatePicker";
-import { MagneticLink } from "@/components/ui/MagneticLink";
-import { Reveal } from "@/components/ui/Reveal";
+import { DatePicker } from "@/components/ui/DatePicker";
 
 const fieldLabel = "text-xs tracking-wide text-[var(--ink-2)]";
 const fieldInput =
-  "rounded-[1px] border border-[var(--ink)]/25 bg-[var(--ground)] px-3 py-2 text-sm text-[var(--ink)] transition-[border-color,box-shadow] duration-200 outline-none focus:border-[var(--caoba)] focus:ring-2 focus:ring-[var(--caoba)]/20";
+  "rounded-lg border border-[var(--ink)]/25 bg-[var(--ground)] px-3 py-2 text-sm text-[var(--ink)] transition-[border-color,box-shadow] duration-200 outline-none focus:border-[var(--caoba)] focus:ring-2 focus:ring-[var(--caoba)]/20";
 
 export function QuoteCalculator() {
   const { lang, t, money } = useLanguage();
   const { checkIn, checkOut, pax, cancellation, plan, setCheckIn, setCheckOut, setPax, setCancellation, setPlan } =
     useBooking();
-  const salidaRef = useRef<HTMLInputElement>(null);
-
-  // Al elegir Entrada, Salida ya se corrió sola (ver BookingProvider) —
-  // solo falta abrir su calendario, una vez React pinte el nuevo valor.
-  function onEntradaChange(value: string) {
-    setCheckIn(value);
-    requestAnimationFrame(() => tryOpenPicker(salidaRef.current));
-  }
+  // Las fechas viajan como "AAAA-MM-DD" (BookingProvider); el selector usa Date.
+  const toDate = (iso: string) => (iso ? new Date(`${iso}T00:00:00`) : undefined);
+  const toIso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const hoy = new Date(new Date().setHours(0, 0, 0, 0));
+  const entradaDate = toDate(checkIn);
+  const salidaMin = new Date((entradaDate ?? hoy).getTime());
+  salidaMin.setDate(salidaMin.getDate() + MIN_NIGHTS);
+  const localeFecha = lang === "es" ? "es" : "en-US";
+  const textoFecha =
+    lang === "es"
+      ? { prev: "Mes anterior", next: "Mes siguiente", today: "Hoy", clear: "Borrar", selected: "Elegida:", choose: "Elija un día", calendar: "calendario" }
+      : undefined;
 
   // 2026-09-30: revertido temporalmente a la tarifa fija RATE — el cambio
   // a tarifa real de PriceLabs (import de "@/lib/tarifaDirecta" y el campo
@@ -164,56 +166,46 @@ export function QuoteCalculator() {
   }
 
   return (
-    <div className="bg-[var(--ground)]">
+    <section id="reserva" aria-labelledby="la-reserva" className="bg-[var(--ground)]">
       <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
-        <Reveal className="grid gap-8 lg:grid-cols-12">
-          <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.25rem,1.4rem+3.6vw,4.25rem)] leading-[1.04] tracking-[-0.01em] lg:col-span-7">
-            {lang === "es" ? "Reserva directa" : "Book direct"}
+        <div className="grid gap-8 lg:grid-cols-12">
+          <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.5rem,1.5rem+4vw,4.5rem)] leading-[1.02] lg:col-span-7">
+            <span id="la-reserva">{lang === "es" ? "La reserva" : "Booking"}</span>
           </h2>
           <p className="max-w-[46ch] text-lg leading-relaxed text-[var(--ink-2)] lg:col-span-5 lg:pt-3">
             {lang === "es"
               ? "El mismo calendario de Airbnb y Vrbo, la misma casa, los mismos anfitriones. Reservar directo es lo que permite sostener la tarifa sin la comisión de la plataforma, partir el pago y responderle nosotros mismos."
               : "Same calendar as Airbnb and Vrbo, same house, same hosts. Booking direct is what lets us hold a rate without the platform's cut, split the payment, and answer you ourselves."}
           </p>
-        </Reveal>
+        </div>
 
         <div className="mt-9 grid gap-10 lg:grid-cols-[1fr_26rem] lg:items-start lg:gap-14">
-          <Reveal delayMs={100}>
+          <div>
             {/* Solo lo que hace falta para cotizar, como en Airbnb/Booking:
                 fechas + huéspedes. Cancelación y plan de pago se mudaron al
                 lado de "Su cotización" — son ajustes al precio, no criterios
                 de búsqueda, y así se ven junto al total que cambian. */}
-            <div className="grid grid-cols-3 gap-4">
-              <div className="flex flex-col gap-1">
-                <label htmlFor="q-in" className={fieldLabel}>
-                  {lang === "es" ? "Entrada" : "Check-in"}
-                </label>
-                <input
-                  id="q-in"
-                  type="date"
-                  value={checkIn}
-                  onChange={(e) => onEntradaChange(e.target.value)}
-                  onClick={openDatePickerOnClick}
-                  onKeyDown={openDatePickerOnKey}
-                  className={`${fieldInput} cursor-pointer`}
-                />
-              </div>
-              <div className="flex flex-col gap-1">
-                <label htmlFor="q-out" className={fieldLabel}>
-                  {lang === "es" ? "Salida" : "Check-out"}
-                </label>
-                <input
-                  id="q-out"
-                  ref={salidaRef}
-                  type="date"
-                  value={checkOut}
-                  onChange={(e) => setCheckOut(e.target.value)}
-                  onClick={openDatePickerOnClick}
-                  onKeyDown={openDatePickerOnKey}
-                  className={`${fieldInput} cursor-pointer`}
-                />
-              </div>
-              <div className="flex flex-col gap-1">
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+              <DatePicker
+                label={lang === "es" ? "Entrada" : "Check-in"}
+                value={entradaDate}
+                onChange={(d) => d && setCheckIn(toIso(d))}
+                minDate={hoy}
+                locale={localeFecha}
+                text={textoFecha}
+                placeholder={lang === "es" ? "Elegir fecha" : "Pick a date"}
+              />
+              <DatePicker
+                label={lang === "es" ? "Salida" : "Check-out"}
+                value={toDate(checkOut)}
+                onChange={(d) => d && setCheckOut(toIso(d))}
+                minDate={salidaMin}
+                locale={localeFecha}
+                text={textoFecha}
+                align="end"
+                placeholder={lang === "es" ? "Elegir fecha" : "Pick a date"}
+              />
+              <div className="col-span-2 flex flex-col gap-1 sm:col-span-1">
                 <label htmlFor="q-pax" className={fieldLabel}>
                   {lang === "es" ? "Huéspedes" : "Guests"}
                 </label>
@@ -227,7 +219,7 @@ export function QuoteCalculator() {
                 defecto, con el propio <details> nativo del navegador. */}
             <details className="mt-9 border-t border-[var(--ink)]/10 pt-5 text-sm [&_summary::-webkit-details-marker]:hidden">
               <summary className="cursor-pointer font-[family-name:var(--font-display)] font-semibold text-[var(--caoba)] select-none">
-                {lang === "es" ? "¿Por qué reservar directo? →" : "Why book direct? →"}
+                {lang === "es" ? "¿Por qué reservar directo?" : "Why book direct?"}
               </summary>
               <table className="mt-5 w-full table-fixed border-collapse text-left">
                 <thead>
@@ -265,14 +257,9 @@ export function QuoteCalculator() {
                 </tbody>
               </table>
             </details>
-          </Reveal>
+          </div>
 
-          <Reveal
-            scale
-            delayMs={150}
-            className="border border-[var(--ink)]/20 bg-[var(--panel)] px-6 py-6 text-[var(--ink)]"
-          >
-          <aside>
+          <aside className="rounded-2xl bg-[var(--panel)] px-6 py-6 text-[var(--ink)]">
             <h3 className="font-[family-name:var(--font-display)] text-lg font-semibold text-[var(--ink)]">
               {lang === "es" ? "Su cotización" : "Your quote"}
             </h3>
@@ -363,7 +350,7 @@ export function QuoteCalculator() {
                     <button
                       type="button"
                       onClick={() => void aplicarCodigo(codigoTexto, true)}
-                      className="rounded-[1px] border border-[var(--ink)]/40 px-4 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--ink)]/5"
+                      className="rounded-lg border border-[var(--ink)]/40 px-4 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--ink)]/5"
                     >
                       {lang === "es" ? "Aplicar" : "Apply"}
                     </button>
@@ -389,13 +376,13 @@ export function QuoteCalculator() {
             )}
 
             {enviado ? (
-              <p className="mt-5 rounded-[1px] border border-[var(--salvia)]/50 bg-[var(--salvia)]/10 px-4 py-3 text-sm text-[var(--ink)]">
+              <p className="mt-5 rounded-lg border border-[var(--salvia)]/50 bg-[var(--salvia)]/10 px-4 py-3 text-sm text-[var(--ink)]">
                 {lang === "es"
                   ? "Recibimos su solicitud. Le responderemos desde booking@randahome.com en las próximas horas."
                   : "We received your request. We'll reply from booking@randahome.com within a few hours."}
               </p>
             ) : ocupado ? (
-              <p className="mt-5 rounded-[1px] border border-[var(--caoba)]/40 bg-[var(--caoba)]/10 px-4 py-3 text-sm text-[var(--ink)]">
+              <p className="mt-5 rounded-lg border border-[var(--caoba)]/40 bg-[var(--caoba)]/10 px-4 py-3 text-sm text-[var(--ink)]">
                 {lang === "es"
                   ? "Esas fechas ya no están disponibles — parte de su estadía se cruza con una reserva existente. Elija otras fechas."
                   : "Those dates aren't available anymore — part of the stay overlaps an existing booking. Pick different dates."}
@@ -497,7 +484,7 @@ export function QuoteCalculator() {
                 <button
                   type="submit"
                   disabled={enviando}
-                  className="mt-1 inline-flex w-full items-center justify-center rounded-[1px] bg-[var(--caoba)] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#6a261c] disabled:opacity-60"
+                  className="mt-1 inline-flex w-full items-center justify-center rounded-lg bg-[var(--caoba)] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#6a261c] disabled:opacity-60"
                 >
                   {enviando
                     ? lang === "es"
@@ -509,22 +496,18 @@ export function QuoteCalculator() {
                 </button>
               </form>
             ) : (
-              <MagneticLink
-                href="#"
-                onClick={(e) => {
-                  e.preventDefault();
-                  setMostrarFormulario(true);
-                }}
-                aria-disabled={!quote}
-                className={`mt-5 inline-flex w-full items-center justify-center rounded-[1px] bg-[var(--caoba)] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#6a261c] ${!quote ? "pointer-events-none opacity-50" : ""}`}
+              <button
+                type="button"
+                onClick={() => setMostrarFormulario(true)}
+                disabled={!quote}
+                className="mt-5 inline-flex w-full items-center justify-center rounded-lg bg-[var(--caoba)] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#6a261c] disabled:pointer-events-none disabled:opacity-50"
               >
                 {lang === "es" ? "Solicitar estas fechas" : "Request these dates"}
-              </MagneticLink>
+              </button>
             )}
           </aside>
-          </Reveal>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
