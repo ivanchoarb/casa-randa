@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useRef } from "react";
-import { ROOMS } from "@casa-randa/data";
 import { RevelarFoto } from "@/components/ui/Revelar";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 
@@ -29,12 +28,6 @@ const HABITACIONES: Foto[] = [
   { src: "habitacion-individuales-4", es: "Habitación con camas individuales y cabecera de madera", en: "Bedroom with twin beds and a wood headboard", altEs: "Habitación con dos camas individuales, cabecera de madera y piso de caoba", altEn: "Bedroom with two twin beds, a wood headboard and mahogany floors" },
   { src: "habitacion-individuales-5", es: "Habitación luminosa con ventanales y TV", en: "Bright bedroom with tall windows and a TV", altEs: "Habitación con camas individuales, ventanales y televisor", altEn: "Bedroom with twin beds, tall windows and a TV" },
 ];
-
-function camas(room: (typeof ROOMS)[number], es: boolean) {
-  return room.beds
-    .map(([tipo, n]) => (tipo === "king" ? (es ? "Cama king" : "King bed") : es ? `${n} camas individuales` : `${n} twin beds`))
-    .join(", ");
-}
 
 function Carrusel({ fotos, es, etiqueta }: { fotos: Foto[]; es: boolean; etiqueta: string }) {
   const ul = useRef<HTMLUListElement>(null);
@@ -109,24 +102,9 @@ export function Casa() {
           </RevelarFoto>
         </div>
 
-        <div className="mt-20 grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-4">
-            <h3 className="text-2xl font-semibold tracking-[-0.02em]">{es ? "Una con cama king, cinco con camas individuales" : "One king room, five with twin beds"}</h3>
-            <ul className="mt-6 divide-y divide-[var(--ink)]/12 border-y border-[var(--ink)]/12">
-              {ROOMS.map((r) => (
-                <li key={r.n} className="flex items-baseline justify-between gap-4 py-3.5">
-                  <span>
-                    <span className="font-semibold">{es ? `Habitación ${r.n}` : `Room ${r.n}`}</span>
-                    <span className="mt-0.5 block text-sm text-[var(--ink-2)]">{camas(r, es)}</span>
-                  </span>
-                  <span className="shrink-0 text-sm text-[var(--ink-2)]">{es ? `${r.sleeps} personas` : `${r.sleeps} guests`}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="min-w-0 lg:col-span-8">
-            <Carrusel fotos={HABITACIONES} es={es} etiqueta="Habitaciones" />
-          </div>
+        <div className="mt-20">
+          <h3 className="text-2xl font-semibold tracking-[-0.02em]">{es ? "Una con cama king, cinco con camas individuales" : "One king room, five with twin beds"}</h3>
+          <Carrusel fotos={HABITACIONES} es={es} etiqueta="Habitaciones" />
         </div>
       </div>
     </section>
