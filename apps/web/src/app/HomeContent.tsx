@@ -5,6 +5,7 @@ import { BookingProvider } from "@/lib/booking/BookingProvider";
 import { Hero } from "@/components/sections/Hero";
 import { Calificacion } from "@/components/sections/Calificacion";
 import { Casa } from "@/components/sections/Casa";
+import { Barrio } from "@/components/sections/Barrio";
 
 /**
  * The homepage's body, shared by `/` (Spanish, default) and `/en` (English)
@@ -23,6 +24,7 @@ export function HomeContent() {
         <Hero />
         <Calificacion />
         <Casa />
+        <Barrio />
       </main>
 
       <SiteFooter />
