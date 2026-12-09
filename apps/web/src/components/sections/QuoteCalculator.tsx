@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { VS } from "@casa-randa/data";
 import { trackEvento } from "@/lib/analytics";
 import { MIN_NIGHTS, RATE, computeQuote, type CancellationPolicy, type PaymentPlan } from "@casa-randa/pricing";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { useBooking } from "@/lib/booking/BookingProvider";
 import { PaxSelect } from "@/components/ui/PaxSelect";
-import { openDatePickerOnClick, openDatePickerOnKey, tryOpenPicker } from "@/lib/dom/openDatePicker";
+import { DatePicker } from "@/components/ui/DatePicker";
 
 const fieldLabel = "text-xs tracking-wide text-[var(--ink-2)]";
 const fieldInput =
@@ -17,14 +17,18 @@ export function QuoteCalculator() {
   const { lang, t, money } = useLanguage();
   const { checkIn, checkOut, pax, cancellation, plan, setCheckIn, setCheckOut, setPax, setCancellation, setPlan } =
     useBooking();
-  const salidaRef = useRef<HTMLInputElement>(null);
-
-  // Al elegir Entrada, Salida ya se corrió sola (ver BookingProvider) —
-  // solo falta abrir su calendario, una vez React pinte el nuevo valor.
-  function onEntradaChange(value: string) {
-    setCheckIn(value);
-    requestAnimationFrame(() => tryOpenPicker(salidaRef.current));
-  }
+  // Las fechas viajan como "AAAA-MM-DD" (BookingProvider); el selector usa Date.
+  const toDate = (iso: string) => (iso ? new Date(`${iso}T00:00:00`) : undefined);
+  const toIso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const hoy = new Date(new Date().setHours(0, 0, 0, 0));
+  const entradaDate = toDate(checkIn);
+  const salidaMin = new Date((entradaDate ?? hoy).getTime());
+  salidaMin.setDate(salidaMin.getDate() + MIN_NIGHTS);
+  const localeFecha = lang === "es" ? "es" : "en-US";
+  const textoFecha =
+    lang === "es"
+      ? { prev: "Mes anterior", next: "Mes siguiente", today: "Hoy", clear: "Borrar", selected: "Elegida:", choose: "Elija un día", calendar: "calendario" }
+      : undefined;
 
   // 2026-09-30: revertido temporalmente a la tarifa fija RATE — el cambio
   // a tarifa real de PriceLabs (import de "@/lib/tarifaDirecta" y el campo
@@ -181,37 +185,27 @@ export function QuoteCalculator() {
                 fechas + huéspedes. Cancelación y plan de pago se mudaron al
                 lado de "Su cotización" — son ajustes al precio, no criterios
                 de búsqueda, y así se ven junto al total que cambian. */}
-            <div className="grid grid-cols-3 gap-4">
-              <div className="flex flex-col gap-1">
-                <label htmlFor="q-in" className={fieldLabel}>
-                  {lang === "es" ? "Entrada" : "Check-in"}
-                </label>
-                <input
-                  id="q-in"
-                  type="date"
-                  value={checkIn}
-                  onChange={(e) => onEntradaChange(e.target.value)}
-                  onClick={openDatePickerOnClick}
-                  onKeyDown={openDatePickerOnKey}
-                  className={`${fieldInput} cursor-pointer`}
-                />
-              </div>
-              <div className="flex flex-col gap-1">
-                <label htmlFor="q-out" className={fieldLabel}>
-                  {lang === "es" ? "Salida" : "Check-out"}
-                </label>
-                <input
-                  id="q-out"
-                  ref={salidaRef}
-                  type="date"
-                  value={checkOut}
-                  onChange={(e) => setCheckOut(e.target.value)}
-                  onClick={openDatePickerOnClick}
-                  onKeyDown={openDatePickerOnKey}
-                  className={`${fieldInput} cursor-pointer`}
-                />
-              </div>
-              <div className="flex flex-col gap-1">
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+              <DatePicker
+                label={lang === "es" ? "Entrada" : "Check-in"}
+                value={entradaDate}
+                onChange={(d) => d && setCheckIn(toIso(d))}
+                minDate={hoy}
+                locale={localeFecha}
+                text={textoFecha}
+                placeholder={lang === "es" ? "Elegir fecha" : "Pick a date"}
+              />
+              <DatePicker
+                label={lang === "es" ? "Salida" : "Check-out"}
+                value={toDate(checkOut)}
+                onChange={(d) => d && setCheckOut(toIso(d))}
+                minDate={salidaMin}
+                locale={localeFecha}
+                text={textoFecha}
+                align="end"
+                placeholder={lang === "es" ? "Elegir fecha" : "Pick a date"}
+              />
+              <div className="col-span-2 flex flex-col gap-1 sm:col-span-1">
                 <label htmlFor="q-pax" className={fieldLabel}>
                   {lang === "es" ? "Huéspedes" : "Guests"}
                 </label>
