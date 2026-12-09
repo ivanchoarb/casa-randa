@@ -1,8 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
-import { ScrollArea } from "@/components/ui/ScrollArea";
+import { Carousel } from "@/components/ui/Carousel";
 import { RevelarFoto } from "@/components/ui/Revelar";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 
@@ -31,53 +30,29 @@ const HABITACIONES: Foto[] = [
 ];
 
 function Carrusel({ fotos, es, etiqueta }: { fotos: Foto[]; es: boolean; etiqueta: string }) {
-  const vista = useRef<HTMLDivElement>(null);
-  const mover = (dir: 1 | -1) => vista.current?.scrollBy({ left: dir * vista.current.clientWidth * 0.8, behavior: "smooth" });
   return (
-    <div>
-      <div className="hidden justify-end gap-2 md:flex">
-        {([-1, 1] as const).map((dir) => (
-          <button
-            key={dir}
-            type="button"
-            onClick={() => mover(dir)}
-            aria-label={dir < 0 ? (es ? `${etiqueta}: anteriores` : `${etiqueta}: previous`) : (es ? `${etiqueta}: siguientes` : `${etiqueta}: next`)}
-            className="flex size-10 items-center justify-center rounded-full border border-[var(--ink)]/15 text-lg transition-transform duration-150 hover:bg-[var(--panel)] active:scale-95"
-          >
-            {dir < 0 ? "‹" : "›"}
-          </button>
-        ))}
-      </div>
-      <ScrollArea
-        orientation="horizontal"
-        snap="x mandatory"
-        wheelToHorizontal={false}
-        label={etiqueta}
-        viewportRef={vista}
-        className="-mx-6 mt-4 md:mx-0"
-        viewportClassName="flex scroll-smooth scroll-pl-6 gap-5 px-6 pb-4 md:scroll-pl-0 md:px-0"
-      >
-        <ul role="list" className="contents">
-        {fotos.map((f, i) => (
-          <li key={f.src} className="w-[84%] shrink-0 snap-start sm:w-[58%] lg:w-[40%]">
-            <figure>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[var(--ink)]/8">
-                <Image
-                  src={`/images/casa/${f.src}.jpg`}
-                  alt={es ? f.altEs : f.altEn}
-                  fill
-                  sizes="(max-width: 640px) 84vw, (max-width: 1024px) 58vw, 480px"
-                  className="object-cover"
-                  priority={i === 0 && etiqueta === "Áreas"}
-                />
-              </div>
-              <figcaption className="mt-3 text-sm text-[var(--ink-2)]">{es ? f.es : f.en}</figcaption>
-            </figure>
-          </li>
-        ))}
-        </ul>
-      </ScrollArea>
-    </div>
+    <Carousel
+      label={etiqueta}
+      slideSize="min(84cqw, 520px)"
+      slideLabel={(i, n) => (es ? `${i + 1} de ${n}` : `${i + 1} of ${n}`)}
+      className="mt-4"
+    >
+      {fotos.map((f, i) => (
+        <figure key={f.src}>
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[var(--ink)]/8">
+            <Image
+              src={`/images/casa/${f.src}.jpg`}
+              alt={es ? f.altEs : f.altEn}
+              fill
+              sizes="(max-width: 640px) 84vw, 520px"
+              className="object-cover"
+              priority={i === 0 && etiqueta === "Áreas"}
+            />
+          </div>
+          <figcaption className="mt-3 text-sm text-[var(--ink-2)]">{es ? f.es : f.en}</figcaption>
+        </figure>
+      ))}
+    </Carousel>
   );
 }
 
