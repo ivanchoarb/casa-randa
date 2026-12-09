@@ -29,6 +29,9 @@
   box-shadow: 0 16px 40px color-mix(in srgb, var(--ink) 14%, transparent);
   transform-origin: top left;
 }
+.popover[data-side="top"] { top: auto; bottom: calc(100% + .5rem); }
+.popover[data-side="top"][data-align="start"] { transform-origin: bottom left; }
+.popover[data-side="top"][data-align="end"] { transform-origin: bottom right; }
 .popover[data-align="start"] { left: 0; }
 .popover[data-align="end"] { right: 0; transform-origin: top right; }
 .footer { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: .5rem; padding-top: .5rem; border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); font-size: .8125rem; }

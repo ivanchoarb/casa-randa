@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { HeroReserva } from "@/components/sections/HeroReserva";
 
 // How many viewport-heights of scroll the hero video's scrub takes.
 // Longer = more scroll per frame of video, i.e. a slower, more deliberate scrub.
@@ -153,6 +154,7 @@ export function Hero() {
           <p className="mt-2 text-sm font-semibold tracking-wide text-[var(--lamp-fill)]">
             {proof}
           </p>
+          <HeroReserva />
         </div>
       </div>
     </section>

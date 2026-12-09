@@ -8,6 +8,7 @@ import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { useBooking } from "@/lib/booking/BookingProvider";
 import { PaxSelect } from "@/components/ui/PaxSelect";
 import { DatePicker } from "@/components/ui/DatePicker";
+import { hoy, toDate, toIso } from "@/lib/booking/fechas";
 
 const fieldLabel = "text-xs tracking-wide text-[var(--ink-2)]";
 const fieldInput =
@@ -17,12 +18,8 @@ export function QuoteCalculator() {
   const { lang, t, money } = useLanguage();
   const { checkIn, checkOut, pax, cancellation, plan, setCheckIn, setCheckOut, setPax, setCancellation, setPlan } =
     useBooking();
-  // Las fechas viajan como "AAAA-MM-DD" (BookingProvider); el selector usa Date.
-  const toDate = (iso: string) => (iso ? new Date(`${iso}T00:00:00`) : undefined);
-  const toIso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  const hoy = new Date(new Date().setHours(0, 0, 0, 0));
   const entradaDate = toDate(checkIn);
-  const salidaMin = new Date((entradaDate ?? hoy).getTime());
+  const salidaMin = new Date((entradaDate ?? hoy()).getTime());
   salidaMin.setDate(salidaMin.getDate() + MIN_NIGHTS);
   const localeFecha = lang === "es" ? "es" : "en-US";
   const textoFecha =
@@ -190,7 +187,7 @@ export function QuoteCalculator() {
                 label={lang === "es" ? "Entrada" : "Check-in"}
                 value={entradaDate}
                 onChange={(d) => d && setCheckIn(toIso(d))}
-                minDate={hoy}
+                minDate={hoy()}
                 locale={localeFecha}
                 text={textoFecha}
                 placeholder={lang === "es" ? "Elegir fecha" : "Pick a date"}

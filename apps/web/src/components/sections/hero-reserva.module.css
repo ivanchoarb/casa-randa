@@ -1,0 +1,55 @@
+/* Vidrio líquido: panel translúcido que desenfoca y satura el video de atrás. */
+.glass {
+  position: relative;
+  background: rgb(255 255 255 / 0.07);
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  backdrop-filter: blur(14px) saturate(170%);
+  border: 1px solid rgb(255 255 255 / 0.2);
+  /* Cantos especulares: luz que entra por arriba-izquierda y sale por abajo-derecha. */
+  box-shadow:
+    inset 1.5px 1.5px 1px -0.5px rgb(255 255 255 / 0.7),
+    inset -1.5px -1.5px 1px -0.5px rgb(255 255 255 / 0.4),
+    inset 0 0 18px rgb(255 255 255 / 0.1),
+    0 14px 40px rgb(0 0 0 / 0.3);
+  color: #fff;
+}
+/* Chromium: la refracción real sustituye al desenfoque grueso, el fondo se ve deformado en los bordes. */
+.glass[data-refracta] {
+  -webkit-backdrop-filter: url(#vidrio-liquido) blur(1.5px) saturate(160%) brightness(1.06);
+  backdrop-filter: url(#vidrio-liquido) blur(1.5px) saturate(160%) brightness(1.06);
+}
+/* Brillo difuso en la esquina superior, como luz sobre el cristal. */
+.glass::before {
+  content: "";
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(120% 90% at 0% 0%, rgb(255 255 255 / 0.2), transparent 55%);
+}
+.glass label { color: rgb(255 255 255 / 0.85); }
+.glass button[aria-haspopup],
+.glass select {
+  background: rgb(255 255 255 / 0.14);
+  border-color: rgb(255 255 255 / 0.3);
+  color: #fff;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.glass button[aria-haspopup] svg { color: rgb(255 255 255 / 0.85); }
+.glass select option { color: #1b1b1b; }
+.glass button[aria-haspopup]:focus-visible,
+.glass button[aria-haspopup][aria-expanded="true"],
+.glass select:focus {
+  border-color: rgb(255 255 255 / 0.8);
+  box-shadow: 0 0 0 2px rgb(255 255 255 / 0.25);
+}
+/* Sin soporte de blur, un fondo oscuro mantiene el texto legible. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: rgb(20 24 22 / 0.78); }
+}
+.glass button[aria-haspopup] [class*="placeholder"] { color: rgb(255 255 255 / 0.78); }
+.glass [role="dialog"] {
+  background: rgb(255 255 255 / 0.82);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border-color: rgb(255 255 255 / 0.6);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8), 0 16px 40px rgb(0 0 0 / 0.3);
+}
