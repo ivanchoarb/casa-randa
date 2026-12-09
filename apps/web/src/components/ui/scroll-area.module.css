@@ -1,0 +1,57 @@
+/* Contenedor con scroll nativo y barras finas superpuestas (ver ScrollArea.tsx). */
+.root { position: relative; min-width: 0; }
+
+.viewport {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  max-height: inherit;
+}
+.viewport::-webkit-scrollbar { display: none; }
+.root[data-orientation="horizontal"] .viewport { overflow-y: hidden; }
+.root[data-orientation="vertical"] .viewport { overflow-x: hidden; }
+.viewport:focus-visible { outline: 2px solid var(--caoba); outline-offset: 2px; }
+
+/* Desvanecido en los bordes con contenido más allá, proporcional a lo que falta. */
+.viewport[data-fade="vertical"] {
+  mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-top, 0px), #000 calc(100% - var(--fade-bottom, 0px)), transparent 100%);
+}
+.viewport[data-fade="horizontal"] {
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-left, 0px), #000 calc(100% - var(--fade-right, 0px)), transparent 100%);
+}
+.viewport[data-fade="both"] {
+  mask-image:
+    linear-gradient(to bottom, transparent 0, #000 var(--fade-top, 0px), #000 calc(100% - var(--fade-bottom, 0px)), transparent 100%),
+    linear-gradient(to right, transparent 0, #000 var(--fade-left, 0px), #000 calc(100% - var(--fade-right, 0px)), transparent 100%);
+  mask-composite: intersect;
+}
+
+/* Barras: aparecen al desplazar o al pasar el cursor, y se desvanecen en reposo. */
+.track {
+  position: absolute;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+.track[data-hidden] { display: none; }
+.track[data-axis="y"] { top: 2px; right: 2px; bottom: 2px; width: 8px; }
+.track[data-axis="x"] { left: 2px; right: 2px; bottom: 2px; height: 8px; }
+.root[data-scrolling] .track,
+.root:hover .track,
+.root[data-dragging] .track,
+.root[data-scrollbars="always"][data-overflow] .track { opacity: 1; }
+
+.thumb {
+  position: absolute;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 38%, transparent);
+  touch-action: none;
+  transition: background-color 150ms ease-out;
+}
+.thumb:hover, .root[data-dragging] .thumb { background: color-mix(in srgb, var(--ink) 60%, transparent); }
+.track[data-axis="y"] .thumb { left: 0; right: 0; top: 0; }
+.track[data-axis="x"] .thumb { top: 0; bottom: 0; left: 0; }
+
+/* En pantallas táctiles el scroll ya da su propia señal: sin barras. */
+@media (hover: none) { .track { display: none; } }
+@media (prefers-reduced-motion: reduce) { .track, .thumb { transition: none; } }
