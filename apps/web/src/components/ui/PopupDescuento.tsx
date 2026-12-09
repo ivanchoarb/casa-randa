@@ -3,11 +3,14 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { FiltroVidrio, useRefracta } from "@/components/ui/LiquidGlass";
+import glass from "@/components/ui/liquid-glass.module.css";
+import styles from "./popup-descuento.module.css";
 
 const CLAVE_LOCALSTORAGE = "cr_popup_descuento_visto";
 const RETRASO_MS = 6000;
 
-const fieldLabel = "text-xs tracking-wide text-[var(--on-dark-2)]";
+const fieldLabel = "text-xs tracking-wide";
 const fieldInput =
   "rounded-[1px] border border-[var(--on-dark-2)]/30 bg-[var(--ground)] px-3 py-2 text-sm text-[var(--ink)] transition-[border-color,box-shadow] duration-200 outline-none focus:border-[var(--lamp-fill)] focus:ring-2 focus:ring-[var(--lamp-fill)]/30";
 
@@ -96,6 +99,8 @@ export function PopupDescuento() {
     }
   }
 
+  const refracta = useRefracta();
+
   if (!visible) return null;
 
   return (
@@ -103,11 +108,13 @@ export function PopupDescuento() {
       role="dialog"
       aria-modal="true"
       aria-label={lang === "es" ? "Suscríbete y recibe 5% de descuento" : "Subscribe and get 5% off"}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--ink)]/60 px-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--night)]/55 px-4"
       onClick={recordarYCerrar}
     >
+      {refracta && <FiltroVidrio />}
       <div
-        className="relative w-full max-w-md border-t-4 border-[var(--lamp-fill)] bg-[var(--night)] px-7 py-8 text-[var(--on-dark)] shadow-[0_18px_40px_-28px_rgba(20,33,26,0.55)]"
+        data-refracta={refracta || undefined}
+        className={`${glass.vidrio} ${styles.panel} relative w-full max-w-md px-7 py-8 text-[var(--on-dark)]`}
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -136,7 +143,7 @@ export function PopupDescuento() {
             <button
               type="button"
               onClick={recordarYCerrar}
-              className="mt-6 w-full rounded-[1px] bg-[var(--lamp-fill)] px-5 py-2.5 text-sm font-semibold text-[#20140a] transition-colors hover:bg-[var(--lamp-fill-hover)]"
+              className="mt-6 w-full rounded-lg bg-[var(--lamp-fill)] px-5 py-2.5 text-sm font-semibold text-[#20140a] transition-colors hover:bg-[var(--lamp-fill-hover)]"
             >
               {lang === "es" ? "Cerrar" : "Close"}
             </button>
@@ -243,7 +250,7 @@ export function PopupDescuento() {
               <button
                 type="submit"
                 disabled={enviando}
-                className="mt-1 inline-flex w-full items-center justify-center rounded-[1px] bg-[var(--lamp-fill)] px-5 py-2.5 text-sm font-semibold text-[#20140a] transition-colors hover:bg-[var(--lamp-fill-hover)] disabled:opacity-60"
+                className="mt-1 inline-flex w-full items-center justify-center rounded-lg bg-[var(--lamp-fill)] px-5 py-2.5 text-sm font-semibold text-[#20140a] transition-colors hover:bg-[var(--lamp-fill-hover)] disabled:opacity-60"
               >
                 {enviando
                   ? lang === "es"

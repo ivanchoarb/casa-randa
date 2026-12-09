@@ -1,0 +1,26 @@
+/* Liquid glass compartido (barra del Hero, popup). Usar con <FiltroVidrio/> y data-refracta. */
+.vidrio {
+  position: relative;
+  background: rgb(255 255 255 / 0.07);
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  backdrop-filter: blur(14px) saturate(170%);
+  border: 1px solid rgb(255 255 255 / 0.2);
+  /* Cantos especulares: luz que entra por arriba-izquierda y sale por abajo-derecha. */
+  box-shadow:
+    inset 1.5px 1.5px 1px -0.5px rgb(255 255 255 / 0.7),
+    inset -1.5px -1.5px 1px -0.5px rgb(255 255 255 / 0.4),
+    inset 0 0 18px rgb(255 255 255 / 0.1),
+    0 14px 40px rgb(0 0 0 / 0.3);
+  color: #fff;
+}
+/* Chromium: la refracción real sustituye al desenfoque grueso, el fondo se ve deformado en los bordes. */
+.vidrio[data-refracta] {
+  -webkit-backdrop-filter: url(#vidrio-liquido) blur(1.5px) saturate(160%) brightness(1.06);
+  backdrop-filter: url(#vidrio-liquido) blur(1.5px) saturate(160%) brightness(1.06);
+}
+/* Brillo difuso en la esquina superior, como luz sobre el cristal. */
+.vidrio::before {
+  content: "";
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(120% 90% at 0% 0%, rgb(255 255 255 / 0.2), transparent 55%);
+}

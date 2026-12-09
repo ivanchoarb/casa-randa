@@ -1,0 +1,19 @@
+/* Tinte oscuro bajo el vidrio: el fondo de la página es claro y el texto es blanco. */
+.panel { background: rgb(14 22 18 / 0.58); border-radius: 1.5rem; }
+.panel input:not([type="checkbox"]) {
+  background: rgb(255 255 255 / 0.14);
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 0.5rem;
+  color: #fff;
+}
+.panel input::placeholder { color: rgb(255 255 255 / 0.6); }
+.panel input:not([type="checkbox"]):focus {
+  border-color: rgb(255 255 255 / 0.8);
+  box-shadow: 0 0 0 2px rgb(255 255 255 / 0.25);
+}
+.panel label { color: rgb(255 255 255 / 0.85); }
+.panel button[type="submit"] { border-radius: 0.5rem; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .panel { background: rgb(20 24 22 / 0.92); }
+}
+.panel p, .panel label { color: rgb(255 255 255 / 0.88); }
