@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useRef } from "react";
+import { ScrollArea } from "@/components/ui/ScrollArea";
 import { RevelarFoto } from "@/components/ui/Revelar";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 
@@ -30,8 +31,8 @@ const HABITACIONES: Foto[] = [
 ];
 
 function Carrusel({ fotos, es, etiqueta }: { fotos: Foto[]; es: boolean; etiqueta: string }) {
-  const ul = useRef<HTMLUListElement>(null);
-  const mover = (dir: 1 | -1) => ul.current?.scrollBy({ left: dir * ul.current.clientWidth * 0.8, behavior: "smooth" });
+  const vista = useRef<HTMLDivElement>(null);
+  const mover = (dir: 1 | -1) => vista.current?.scrollBy({ left: dir * vista.current.clientWidth * 0.8, behavior: "smooth" });
   return (
     <div>
       <div className="hidden justify-end gap-2 md:flex">
@@ -47,7 +48,16 @@ function Carrusel({ fotos, es, etiqueta }: { fotos: Foto[]; es: boolean; etiquet
           </button>
         ))}
       </div>
-      <ul ref={ul} className="-mx-6 mt-4 flex scroll-pl-6 snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth overscroll-x-contain px-6 pb-4 [scrollbar-width:none] md:mx-0 md:scroll-pl-0 md:px-0">
+      <ScrollArea
+        orientation="horizontal"
+        snap="x mandatory"
+        wheelToHorizontal={false}
+        label={etiqueta}
+        viewportRef={vista}
+        className="-mx-6 mt-4 md:mx-0"
+        viewportClassName="flex scroll-smooth scroll-pl-6 gap-5 px-6 pb-4 md:scroll-pl-0 md:px-0"
+      >
+        <ul role="list" className="contents">
         {fotos.map((f, i) => (
           <li key={f.src} className="w-[84%] shrink-0 snap-start sm:w-[58%] lg:w-[40%]">
             <figure>
@@ -65,7 +75,8 @@ function Carrusel({ fotos, es, etiqueta }: { fotos: Foto[]; es: boolean; etiquet
             </figure>
           </li>
         ))}
-      </ul>
+        </ul>
+      </ScrollArea>
     </div>
   );
 }
