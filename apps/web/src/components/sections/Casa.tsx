@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { Carousel } from "@/components/ui/Carousel";
+import ImageGallery from "@/components/ui/image-gallery";
 import { RevelarFoto } from "@/components/ui/Revelar";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 
@@ -90,7 +91,14 @@ export function Casa() {
 
         <div className="mt-20">
           <h3 className="text-2xl font-semibold tracking-[-0.02em]">{es ? "Una con cama king, cinco con camas individuales" : "One king room, five with twin beds"}</h3>
-          <Carrusel fotos={HABITACIONES} es={es} etiqueta="Habitaciones" />
+          <div className="md:hidden">
+            <Carrusel fotos={HABITACIONES} es={es} etiqueta="Habitaciones" />
+          </div>
+          <ImageGallery
+            label="Habitaciones"
+            className="mt-6 hidden md:flex"
+            items={HABITACIONES.map((f) => ({ src: `/images/casa/${f.src}.jpg`, alt: es ? f.altEs : f.altEn, caption: es ? f.es : f.en }))}
+          />
         </div>
       </div>
     </section>
