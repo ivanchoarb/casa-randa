@@ -90,7 +90,12 @@ export function Casa() {
         </div>
 
         <div className="mt-20">
-          <h3 className="text-2xl font-semibold tracking-[-0.02em]">{es ? "Una con cama king, cinco con camas individuales" : "One king room, five with twin beds"}</h3>
+          <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.5rem,1.5rem+4vw,4.5rem)] leading-[1.02]">
+            {es ? "Nuestras habitaciones" : "Our bedrooms"}
+          </h2>
+          <p className="mt-3 text-lg text-[var(--ink-2)]">
+            {es ? "Una con cama king, cinco con camas individuales." : "One king room, five with twin beds."}
+          </p>
           <div className="md:hidden">
             <Carrusel fotos={HABITACIONES} es={es} etiqueta="Habitaciones" />
           </div>
