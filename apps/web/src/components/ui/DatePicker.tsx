@@ -37,6 +37,8 @@ export interface DatePickerProps extends Omit<ButtonHTMLAttributes<HTMLButtonEle
   text?: Partial<DatePickerText>;
   /** Alinea el calendario con el borde izquierdo o derecho del campo. */
   align?: "start" | "end";
+  /** Abre el calendario hacia abajo o hacia arriba del campo. */
+  side?: "bottom" | "top";
 }
 
 const monthStart = (date: Date) => new Date(date.getFullYear(), date.getMonth(), 1);
@@ -57,8 +59,9 @@ const statusRise: Variants = {
   exit: { opacity: 0, y: "-0.3em", filter: `blur(${blur.subtle}px)`, transition: { duration: motionTokens.duration.fast, ease: ease.standard } },
 };
 
-export function DatePicker({ label, value, onChange, description, placeholder = "Select a date", minDate, maxDate, disabledDates, locale = "en-US", format = { month: "short", day: "numeric", year: "numeric" }, showToday, text, align = "start", id, className, disabled, ...buttonProps }: DatePickerProps) {
+export function DatePicker({ label, value, onChange, description, placeholder = "Select a date", minDate, maxDate, disabledDates, locale = "en-US", format = { month: "short", day: "numeric", year: "numeric" }, showToday, text, align = "start", side = "bottom", id, className, disabled, ...buttonProps }: DatePickerProps) {
   const t = { ...DEFAULT_TEXT, ...text };
+  const flip = side === "top" ? -1 : 1;
   const generatedId = useId();
   const controlId = id ?? generatedId;
   const hintId = description ? `${controlId}-description` : undefined;
@@ -133,10 +136,10 @@ export function DatePicker({ label, value, onChange, description, placeholder = 
         <ChevronDown className={styles.chevron} size={16} strokeWidth={1.75} aria-hidden="true" />
       </button>
       <AnimatePresence>
-        {open && <motion.div ref={popoverRef} className={styles.popover} data-align={align} role="dialog" aria-label={`${label} ${t.calendar}`} onKeyDown={(event) => { if (event.key === "Escape") { event.stopPropagation(); close(); } }}
-          initial={reduce ? { opacity: 0 } : { opacity: 0, y: -8, scale: .95 }}
+        {open && <motion.div ref={popoverRef} className={styles.popover} data-align={align} data-side={side} role="dialog" aria-label={`${label} ${t.calendar}`} onKeyDown={(event) => { if (event.key === "Escape") { event.stopPropagation(); close(); } }}
+          initial={reduce ? { opacity: 0 } : { opacity: 0, y: -8 * flip, scale: .95 }}
           animate={{ opacity: 1, y: 0, scale: 1, transition: reduce ? instant : { ...spring.snappy, opacity: { duration: duration.fast, ease: ease.enter } } }}
-          exit={{ opacity: 0, ...(reduce ? {} : { y: -6, scale: .97 }), transition: { duration: motionTokens.duration.fast, ease: ease.standard } }}>
+          exit={{ opacity: 0, ...(reduce ? {} : { y: -6 * flip, scale: .97 }), transition: { duration: motionTokens.duration.fast, ease: ease.standard } }}>
           <Calendar value={value} onChange={selectDate} month={month} onMonthChange={setMonth} minDate={minDate} maxDate={maxDate} disabledDates={disabledDates} locale={locale} showToday={showToday} text={t} />
           <div className={styles.footer}><button type="button" onClick={() => selectDate(undefined)} disabled={!value}>{t.clear}</button><span className={styles.status}><AnimatePresence initial={false}><motion.span key={time ?? "none"} variants={reduce ? valueFade : statusRise} initial="enter" animate="center" exit="exit">{value ? `${t.selected} ${formatter.format(value)}` : t.choose}</motion.span></AnimatePresence></span></div>
         </motion.div>}
