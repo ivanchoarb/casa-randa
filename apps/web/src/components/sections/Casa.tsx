@@ -64,7 +64,24 @@ export function Casa() {
   return (
     <section id="casa" aria-labelledby="la-casa" className="bg-[var(--ground)]">
       <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
-        <div className="grid gap-8 lg:grid-cols-12">
+        <div>
+          <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.5rem,1.5rem+4vw,4.5rem)] leading-[1.02]">
+            {es ? "Nuestras habitaciones" : "Our bedrooms"}
+          </h2>
+          <p className="mt-3 text-lg text-[var(--ink-2)]">
+            {es ? "Una con cama king, cinco con camas individuales." : "One king room, five with twin beds."}
+          </p>
+          <div className="md:hidden">
+            <Carrusel fotos={HABITACIONES} es={es} etiqueta="Habitaciones" />
+          </div>
+          <ImageGallery
+            label="Habitaciones"
+            className="mt-6 hidden md:flex"
+            items={HABITACIONES.map((f) => ({ src: `/images/casa/${f.src}.jpg`, alt: es ? f.altEs : f.altEn, caption: es ? f.es : f.en }))}
+          />
+        </div>
+
+        <div className="mt-20 grid gap-8 lg:grid-cols-12">
           <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.5rem,1.5rem+4vw,4.5rem)] leading-[1.02] lg:col-span-6">
             <span id="la-casa">{es ? "La casa" : "The house"}</span>
           </h2>
@@ -82,24 +99,7 @@ export function Casa() {
           </div>
         </div>
 
-        <div className="mt-16 sm:mt-20">
-          <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.5rem,1.5rem+4vw,4.5rem)] leading-[1.02]">
-            {es ? "Nuestras habitaciones" : "Our bedrooms"}
-          </h2>
-          <p className="mt-3 text-lg text-[var(--ink-2)]">
-            {es ? "Una con cama king, cinco con camas individuales." : "One king room, five with twin beds."}
-          </p>
-          <div className="md:hidden">
-            <Carrusel fotos={HABITACIONES} es={es} etiqueta="Habitaciones" />
-          </div>
-          <ImageGallery
-            label="Habitaciones"
-            className="mt-6 hidden md:flex"
-            items={HABITACIONES.map((f) => ({ src: `/images/casa/${f.src}.jpg`, alt: es ? f.altEs : f.altEn, caption: es ? f.es : f.en }))}
-          />
-        </div>
-
-        <div className="mt-20">
+        <div className="mt-12">
           <h3 className="text-2xl font-semibold tracking-[-0.02em]">{es ? "Áreas de la casa" : "Around the house"}</h3>
           <RevelarFoto>
             <Carrusel fotos={AREAS} es={es} etiqueta="Áreas" />
