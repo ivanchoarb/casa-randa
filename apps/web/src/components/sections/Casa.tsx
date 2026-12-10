@@ -63,7 +63,7 @@ export function Casa() {
 
   return (
     <section id="casa" aria-labelledby="la-casa" className="bg-[var(--ground)]">
-      <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-6 py-12 sm:py-16">
         <div>
           <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.5rem,1.5rem+4vw,4.5rem)] leading-[1.02]">
             {es ? "Nuestras habitaciones" : "Our bedrooms"}
@@ -81,7 +81,7 @@ export function Casa() {
           />
         </div>
 
-        <div className="mt-20 grid gap-8 lg:grid-cols-12">
+        <div className="mt-12 grid gap-8 lg:grid-cols-12">
           <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.5rem,1.5rem+4vw,4.5rem)] leading-[1.02] lg:col-span-6">
             <span id="la-casa">{es ? "La casa" : "The house"}</span>
           </h2>
@@ -99,7 +99,7 @@ export function Casa() {
           </div>
         </div>
 
-        <div className="mt-12">
+        <div className="mt-10">
           <h3 className="text-2xl font-semibold tracking-[-0.02em]">{es ? "Áreas de la casa" : "Around the house"}</h3>
           <RevelarFoto>
             <Carrusel fotos={AREAS} es={es} etiqueta="Áreas" />
