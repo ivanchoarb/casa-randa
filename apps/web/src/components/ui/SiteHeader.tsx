@@ -94,10 +94,12 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-3 md:gap-4 md:px-6 md:py-4">
         <a
           href={homeHref("#top")}
-          className="font-[family-name:var(--font-display)] text-xl leading-none whitespace-nowrap"
+          className="relative font-[family-name:var(--font-display)] text-lg leading-none tracking-[0.14em] whitespace-nowrap uppercase"
         >
           Casa Randa
-          <span className="ml-2 hidden font-[family-name:var(--font-body)] text-sm text-[var(--on-dark-2)] md:inline">Diablo Heights</span>
+          <span aria-hidden="true" className="absolute -bottom-2 left-0 h-px w-8 bg-[var(--oro-claro)]" />
+          <span className="sr-only"> Diablo Heights</span>
+          <span aria-hidden="true" className="ml-2 hidden tracking-normal normal-case font-[family-name:var(--font-body)] text-sm text-[var(--on-dark-2)] md:inline">Diablo Heights</span>
         </a>
 
         <nav className="ml-auto hidden gap-6 text-sm font-medium whitespace-nowrap xl:flex">

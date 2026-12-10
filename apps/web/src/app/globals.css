@@ -160,26 +160,32 @@ html.lenis.lenis-stopped {
      los marcos de las ventanas (fondo blanco puro, a pedido de Iván: el
      blanco grisáceo anterior se veía generado), el verde salvia del revestimiento de
      madera, la caoba de los portones y el ámbar de las luces de noche. */
-  --ground: #ffffff;
-  --panel: #f5f5f5;
-  --ink: #1b221d;
-  --ink-2: #55605a;
-  --caoba: #7c2e22;
-  --salvia: #5e7355;
-  --salvia-oscuro: #3c4e36;
-  --lamp-fill: #d9a441;
-  --lamp-fill-hover: #e8bd65;
-  --night: #111a14;
-  --night-2: #1a271e;
+  /* Manual de marca (dic 2026): azules del agua del Canal, blanco como base
+     y dorado solo en acentos. Los nombres de las variables se conservan para
+     no tocar los componentes; cambian los valores. */
+  --ground: #ffffff;               /* Blanco: fondo principal */
+  --panel: #f3f4f3;                /* Gris suave: fondos secundarios */
+  --ink: #082d48;                  /* Azul profundo: identidad y títulos */
+  --ink-2: #3e6178;                /* Azul canal oscurecido para texto secundario (contraste >6:1) */
+  --caoba: #082d48;                /* Acción principal: azul profundo */
+  --salvia: #456f86;               /* Azul canal: ondas y detalles */
+  --salvia-oscuro: #2f566c;
+  --lamp-fill: #a48132;            /* Dorado: acentos puntuales */
+  --lamp-fill-hover: #b8923c;
+  --oro-claro: #cdae62;            /* Dorado legible sobre fondos oscuros */
+  --alerta: #a3322a;               /* Errores: el manual no define uno */
+  --night: #082d48;
+  --night-2: #0d3a5c;
 
   /* Texto sobre superficies oscuras (hero, barra de disponibilidad,
      reseñas, pie): se quedan oscuras en ambos temas, así que estos no
      cambian con el modo oscuro. */
-  --on-dark: #eceee6;
-  --on-dark-2: #aeb9a8;
+  --on-dark: #f3f6f7;
+  --on-dark-2: #b9cbd6;
 
-  --font-display: var(--font-figtree);
-  --font-body: var(--font-figtree);
+  /* Serif de contraste moderado para titulares y nombre; sans sencilla para lectura. */
+  --font-display: var(--font-baskerville);
+  --font-body: var(--font-source-sans);
 }
 
 @theme inline {
@@ -191,6 +197,8 @@ html.lenis.lenis-stopped {
   --color-salvia-oscuro: var(--salvia-oscuro);
   --color-lamp-fill: var(--lamp-fill);
   --color-lamp-fill-hover: var(--lamp-fill-hover);
+  --color-oro-claro: var(--oro-claro);
+  --color-alerta: var(--alerta);
   --color-night: var(--night);
   --color-night-2: var(--night-2);
   --color-on-dark: var(--on-dark);
@@ -206,11 +214,12 @@ html.lenis.lenis-stopped {
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --ground: #111a14;
-    --panel: #1a271e;
-    --ink: #eceee6;
-    --ink-2: #a3ae9d;
-    --caoba: #e0917c;
+    --ground: #061f33;
+    --panel: #0b2c47;
+    --ink: #eef3f6;
+    --ink-2: #a9bfcc;
+    --caoba: #8fb8cf;
+    --alerta: #f0a39c;
   }
 }
 

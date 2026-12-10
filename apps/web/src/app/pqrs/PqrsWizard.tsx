@@ -253,7 +253,7 @@ export function PqrsWizard() {
                 <input id="pqrs-sitio-web" name="sitio_web" value={sitioWeb} onChange={(e) => setSitioWeb(e.target.value)} className="sr-only" tabIndex={-1} aria-hidden="true" autoComplete="off" />
               </div>
               <p className="text-sm text-[var(--ink-2)]">{lang === "es" ? "Te responderemos al correo que indicaste." : "We will reply to the email address you provided."}</p>
-              {errorEnvio && <p role="alert" className="text-sm text-[var(--caoba)]">{errorEnvio}</p>}
+              {errorEnvio && <p role="alert" className="text-sm text-[var(--alerta)]">{errorEnvio}</p>}
               <BotonContinuar lang={lang} disabled={enviando || !aceptaTratamientoDatos} texto={enviando ? (lang === "es" ? "Enviando…" : "Sending…") : (lang === "es" ? "Enviar solicitud" : "Submit request")} />
             </form>
           )}

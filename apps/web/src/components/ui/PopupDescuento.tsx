@@ -245,7 +245,7 @@ export function PopupDescuento() {
                   : "I allow Casa Randa to send me emails with offers and updates."}
               </label>
 
-              {error && <p className="text-xs text-[var(--caoba)]">{error}</p>}
+              {error && <p className="text-xs text-[var(--alerta)]">{error}</p>}
 
               <button
                 type="submit"
