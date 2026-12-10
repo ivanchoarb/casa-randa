@@ -221,7 +221,7 @@ export function Calificacion() {
 
   return (
     <section aria-labelledby="calificacion" className="bg-[var(--ground)]">
-      <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-6 py-12 sm:py-16">
         <div className="text-center">
           <div className="flex items-center justify-center gap-3 sm:gap-6">
             <Laurel />
@@ -240,7 +240,7 @@ export function Calificacion() {
           </p>
         </div>
 
-        <div className="-mx-6 mt-16 flex scroll-pl-6 snap-x snap-mandatory gap-0 overflow-x-auto scroll-smooth overscroll-x-contain border-t border-[var(--ink)]/12 px-6 pt-10 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-7 lg:overflow-visible lg:border-t-0 lg:px-0 lg:pt-0">
+        <div className="-mx-6 mt-10 flex scroll-pl-6 snap-x snap-mandatory gap-0 overflow-x-auto scroll-smooth overscroll-x-contain border-t border-[var(--ink)]/12 px-6 pt-10 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-7 lg:overflow-visible lg:border-t-0 lg:px-0 lg:pt-0">
           <div className="w-[56%] shrink-0 snap-start pr-6 sm:w-[34%] lg:w-auto">
             <p className="font-semibold">{es ? "Valoración general" : "Overall rating"}</p>
             <ul className="mt-4 space-y-1.5" aria-label={es ? "Reseñas por estrellas" : "Reviews by stars"}>
@@ -266,7 +266,7 @@ export function Calificacion() {
           {es ? "Puntajes por categoría sobre 10 (Airbnb sobre 5 × 2, Vrbo sobre 10)." : "Category scores out of 10 (Airbnb out of 5 × 2, Vrbo out of 10)."}
         </p>
 
-        <div className="mt-20">
+        <div className="mt-12">
           <h3 className="font-[family-name:var(--font-display)] text-3xl">{es ? "Dicho por los huéspedes" : "Said by guests"}</h3>
           <ul className="-mx-6 mt-6 flex scroll-pl-6 snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth overscroll-x-contain px-6 pb-6 [scrollbar-width:none]">
             {TEMAS.map((t) => (

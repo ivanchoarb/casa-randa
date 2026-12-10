@@ -164,7 +164,7 @@ export function QuoteCalculator() {
 
   return (
     <section id="reserva" aria-labelledby="la-reserva" className="bg-[var(--ground)]">
-      <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-6 py-12 sm:py-16">
         <div className="grid gap-8 lg:grid-cols-12">
           <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.5rem,1.5rem+4vw,4.5rem)] leading-[1.02] lg:col-span-7">
             <span id="la-reserva">{lang === "es" ? "La reserva" : "Booking"}</span>

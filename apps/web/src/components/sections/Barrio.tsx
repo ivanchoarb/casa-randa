@@ -23,7 +23,7 @@ export function Barrio() {
 
   return (
     <section id="barrio" aria-labelledby="el-barrio" className="bg-[var(--panel)]">
-      <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-6 py-12 sm:py-16">
         <div className="grid gap-8 lg:grid-cols-12">
           <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.5rem,1.5rem+4vw,4.5rem)] leading-[1.02] lg:col-span-6">
             <span id="el-barrio">{es ? "El barrio" : "The neighborhood"}</span>
@@ -35,7 +35,7 @@ export function Barrio() {
           </p>
         </div>
 
-        <div className="mt-16 grid gap-12 sm:mt-20 lg:grid-cols-12 lg:gap-16">
+        <div className="mt-10 grid gap-10 sm:mt-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <h3 className="text-2xl font-semibold tracking-[-0.02em]">{es ? "A cuánto queda" : "How far things are"}</h3>
             <ul className="mt-6 divide-y divide-[var(--ink)]/12 border-y border-[var(--ink)]/12">
@@ -71,7 +71,7 @@ export function Barrio() {
           </RevelarFoto>
         </div>
 
-        <div className="mt-20 sm:mt-28">
+        <div className="mt-12 sm:mt-16">
           <h3 className="text-2xl font-semibold tracking-[-0.02em]">
             {es ? "De la Zona del Canal a un barrio de la ciudad" : "From the Canal Zone to a city neighborhood"}
           </h3>
