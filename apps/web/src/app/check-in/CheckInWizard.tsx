@@ -226,7 +226,7 @@ export function CheckInWizard() {
                 placeholder={lang === "es" ? "Ej. A1B2C3" : "e.g. A1B2C3"}
                 className={`${inputClass} text-center text-2xl font-semibold tracking-[0.3em] uppercase`}
               />
-              {errorCodigo && <p className="text-sm text-[var(--caoba)]">{errorCodigo}</p>}
+              {errorCodigo && <p className="text-sm text-[var(--alerta)]">{errorCodigo}</p>}
               <BotonContinuar disabled={validandoCodigo} texto={validandoCodigo ? (lang === "es" ? "Validando…" : "Validating…") : undefined} lang={lang} />
             </form>
           )}
@@ -423,7 +423,7 @@ export function CheckInWizard() {
                   ? "Autorizo a Casa Randa a usar mis datos de contacto para remarketing (ofertas y promociones futuras)."
                   : "I authorize Casa Randa to use my contact details for remarketing (future offers and promotions)."}
               </label>
-              {errorEnvio && <p className="text-sm text-[var(--caoba)]">{errorEnvio}</p>}
+              {errorEnvio && <p className="text-sm text-[var(--alerta)]">{errorEnvio}</p>}
               <BotonContinuar
                 disabled={enviando || !aceptaTerminos || !aceptaRemarketing}
                 texto={enviando ? (lang === "es" ? "Enviando…" : "Sending…") : lang === "es" ? "Enviar registro" : "Submit registration"}

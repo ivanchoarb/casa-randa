@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Figtree } from "next/font/google";
+import { Libre_Baskerville, Source_Sans_3 } from "next/font/google";
 import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
 import { SmoothScrollProvider } from "@/lib/scroll/SmoothScrollProvider";
 import { PopupDescuento } from "@/components/ui/PopupDescuento";
@@ -7,13 +7,18 @@ import { Analytics } from "@/components/ui/Analytics";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import "./globals.css";
 
-// 2026-12-06, rediseño (Ivan: "se ve muy IA"): Figtree (parecida a la Airbnb
-// Cereal, que es propietaria) para todo, titulares incluidos. Antes: Bodoni
-// Moda + Hanken Grotesk. Todo el
-// sitio lee los tokens --font-display/--font-body (globals.css), nunca
-// estas variables directamente.
-const figtree = Figtree({
-  variable: "--font-figtree",
+// Manual de marca (dic 2026): serif de contraste moderado para titulares y
+// nombre (Libre Baskerville, candidata del manual) y sans legible para
+// lectura y controles (Source Sans 3). El sitio lee los tokens
+// --font-display/--font-body (globals.css), nunca estas variables directamente.
+const baskerville = Libre_Baskerville({
+  variable: "--font-baskerville",
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  display: "swap",
+});
+const sourceSans = Source_Sans_3({
+  variable: "--font-source-sans",
   subsets: ["latin"],
   display: "swap",
 });
@@ -56,7 +61,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${figtree.variable} h-full antialiased`}>
+    <html lang="es" className={`${baskerville.variable} ${sourceSans.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <SmoothScrollProvider>
           <LanguageProvider>
