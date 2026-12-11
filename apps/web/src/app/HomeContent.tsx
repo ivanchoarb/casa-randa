@@ -7,6 +7,8 @@ import { Calificacion } from "@/components/sections/Calificacion";
 import { Casa } from "@/components/sections/Casa";
 import { Barrio } from "@/components/sections/Barrio";
 import { QuoteCalculator } from "@/components/sections/QuoteCalculator";
+import { Extras } from "@/components/sections/Extras";
+import { obtenerProductosDisponibles } from "@/lib/tienda";
 
 /**
  * The homepage's body, shared by `/` (Spanish, default) and `/en` (English)
@@ -14,7 +16,10 @@ import { QuoteCalculator } from "@/components/sections/QuoteCalculator";
  * section picks the right copy. Kept out of `page.tsx` so both routes can
  * render it with their own (language-specific) `metadata` export.
  */
-export function HomeContent() {
+export async function HomeContent() {
+  // Vitrina de la tienda: los más económicos, como antes.
+  const productos = await obtenerProductosDisponibles({ limite: 8, orden: "precio" });
+
   return (
     <BookingProvider>
       <JsonLd />
@@ -27,6 +32,7 @@ export function HomeContent() {
         <Casa />
         <Barrio />
         <QuoteCalculator />
+        <Extras productos={productos} />
       </main>
 
       <SiteFooter />

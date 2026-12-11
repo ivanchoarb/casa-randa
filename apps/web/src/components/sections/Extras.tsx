@@ -1,102 +1,71 @@
 "use client";
 
-import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ScrollArea } from "@/components/ui/ScrollArea";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
-import { Reveal } from "@/components/ui/Reveal";
 import type { Producto } from "@/lib/tienda";
+
+const boton =
+  "inline-flex items-center justify-center rounded-lg border border-[var(--ink)] px-5 py-3 text-sm font-semibold transition-[background-color,color,transform] duration-150 hover:bg-[var(--ink)] hover:text-[var(--ground)] active:scale-[0.98]";
 
 export function Extras({ productos }: { productos: Producto[] }) {
   const { lang, money } = useLanguage();
-  const carruselRef = useRef<HTMLDivElement>(null);
-
-  function desplazar(direccion: 1 | -1) {
-    const el = carruselRef.current;
-    if (!el) return;
-    el.scrollBy({ left: direccion * (el.clientWidth * 0.8), behavior: "smooth" });
-  }
+  const es = lang === "es";
 
   return (
-    <div className="border-t border-[var(--ink)]/12 bg-[var(--panel)]">
-      <div className="mx-auto max-w-6xl px-6 py-24 sm:py-28">
-        <div className="grid items-center gap-6 sm:grid-cols-[1fr_auto] sm:gap-10">
-          <Reveal>
-            <h2 className="font-[family-name:var(--font-display)] text-[clamp(1.875rem,1.2rem+2.6vw,3rem)] leading-[1.08]">
-              {lang === "es" ? "Llegue a una casa ya surtida" : "Arrive to a house already stocked"}
-            </h2>
-            <p className="mt-4 max-w-[52ch] text-lg leading-relaxed text-[var(--ink-2)]">
-              {lang === "es"
-                ? "Elija el vino, el café y el desayuno antes de viajar — estarán en la cocina al llegar. La guía de Panamá va incluida con la reserva."
-                : "Pick the wine, coffee and breakfast before you travel — they'll be waiting in the kitchen. Our Panama guide comes with the booking."}
+    <section id="extras" aria-labelledby="los-extras" className="bg-[var(--panel)]">
+      <div className="mx-auto max-w-6xl px-6 py-12 sm:py-16">
+        <div className="grid gap-8 lg:grid-cols-12">
+          <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.5rem,1.5rem+4vw,4.5rem)] leading-[1.02] lg:col-span-6">
+            <span id="los-extras">Extras</span>
+          </h2>
+          <div className="max-w-[46ch] text-lg leading-relaxed text-[var(--ink-2)] lg:col-span-6 lg:pt-3">
+            <p>
+              {es
+                ? "Elija el vino, el café y el desayuno antes de viajar: estarán en la cocina al llegar. La guía de Panamá va incluida con la reserva."
+                : "Pick the wine, coffee and breakfast before you travel: they'll be waiting in the kitchen. Our Panama guide comes with the booking."}
             </p>
-          </Reveal>
-          <Reveal delayMs={120} className="flex flex-wrap gap-3">
-            <Link
-              href="/tienda"
-              className="btn-sweep inline-flex items-center justify-center rounded-[1px] border border-[var(--ink)] px-5 py-3 text-sm font-semibold"
-            >
-              {lang === "es" ? "Ver la tienda" : "Open the shop"}
-            </Link>
-            <Link
-              href="/que-hacer-en-panama"
-              className="btn-sweep inline-flex items-center justify-center rounded-[1px] border border-[var(--ink)] px-5 py-3 text-sm font-semibold"
-            >
-              {lang === "es" ? "Ver la guía de Panamá" : "Open the Panama guide"}
-            </Link>
-          </Reveal>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/tienda" className={boton}>
+                {es ? "Ver la tienda" : "Open the shop"}
+              </Link>
+              <Link href="/que-hacer-en-panama" className={boton}>
+                {es ? "Ver la guía de Panamá" : "Open the Panama guide"}
+              </Link>
+            </div>
+          </div>
         </div>
 
         {productos.length > 0 && (
-          <Reveal delayMs={180} className="relative mt-10">
-            <div
-              ref={carruselRef}
-              className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            >
-              {productos.map((p) => (
-                <Link
-                  key={p.id}
-                  href="/tienda"
-                  className="group w-44 shrink-0 snap-start sm:w-52"
-                >
-                  <div className="relative aspect-square w-full overflow-hidden bg-white">
-                    {p.imagen_url && (
-                      <Image src={p.imagen_url} alt={p.nombre} fill sizes="208px" className="object-contain p-3" />
-                    )}
-                  </div>
-                  <div className="p-3">
-                    <p className="line-clamp-2 min-h-[2.5rem] text-sm font-semibold">
-                      {p.nombre}
-                    </p>
-                    <p className="mt-1 text-sm text-[var(--caoba)]">{money(p.precio)}</p>
-                  </div>
-                </Link>
-              ))}
-            </div>
-
-            {productos.length > 2 && (
-              <div className="mt-4 flex justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => desplazar(-1)}
-                  aria-label={lang === "es" ? "Ver anteriores" : "See previous"}
-                  className="flex h-9 w-9 items-center justify-center border border-[var(--ink)]/25 font-[family-name:var(--font-display)] transition-colors hover:border-[var(--caoba)]"
-                >
-                  ‹
-                </button>
-                <button
-                  type="button"
-                  onClick={() => desplazar(1)}
-                  aria-label={lang === "es" ? "Ver siguientes" : "See next"}
-                  className="flex h-9 w-9 items-center justify-center border border-[var(--ink)]/25 font-[family-name:var(--font-display)] transition-colors hover:border-[var(--caoba)]"
-                >
-                  ›
-                </button>
-              </div>
-            )}
-          </Reveal>
+          <ScrollArea
+            orientation="horizontal"
+            snap="x mandatory"
+            label={es ? "Productos de la tienda" : "Shop products"}
+            className="mt-10"
+            viewportClassName="flex gap-4 pb-3"
+          >
+            {productos.map((p, i) => (
+              <Link key={p.id} href="/tienda" className="block w-44 shrink-0 snap-start sm:w-52">
+                <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-white">
+                  {p.imagen_url && (
+                    <Image
+                      src={p.imagen_url}
+                      alt={p.nombre}
+                      fill
+                      sizes="208px"
+                      loading={i < 4 ? "eager" : "lazy"}
+                      className="object-contain p-4"
+                    />
+                  )}
+                </div>
+                <p className="mt-3 line-clamp-2 min-h-[2.5rem] text-sm font-semibold">{p.nombre}</p>
+                <p className="mt-1 text-sm text-[var(--ink-2)]">{money(p.precio)}</p>
+              </Link>
+            ))}
+          </ScrollArea>
         )}
       </div>
-    </div>
+    </section>
   );
 }
