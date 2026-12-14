@@ -279,7 +279,7 @@ function GrupoReserva({
             {reserva?.canal}
             {reserva?.codigo_externo ? ` · ${reserva.codigo_externo}` : ""} · {reserva?.entrada} →{" "}
             {reserva?.salida}
-            {cancelada && <span className="ml-1 font-semibold text-caoba normal-case">· Cancelada</span>}
+            {cancelada && <span className="ml-1 font-semibold text-alerta normal-case">· Cancelada</span>}
           </p>
         </div>
         <span className="text-sm font-medium tabular-nums text-ink-2">

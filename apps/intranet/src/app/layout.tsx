@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
-import { Figtree } from "next/font/google";
+import { Libre_Baskerville, Source_Sans_3 } from "next/font/google";
 import { Suspense } from "react";
 import { Providers } from "./providers";
 import "./globals.css";
 
-// 2026-09-29: Archivo -> Inter, same swap as apps/web's body font.
-// 2026-09-30, at Ivan's request ("usa sans-serif como Open Sans, Roboto o
-// Lato en párrafos, botones y menús" — he picked Lato after a live
-// comparison): Inter -> Lato. See globals.css for the wdth-axis note
-// (neither Inter nor Lato has a width axis, unlike Archivo).
-// 2026-12-06, Ivan: misma tipografía que la web pública (Figtree).
-const figtree = Figtree({
-  variable: "--font-figtree",
+// Manual de marca (dic 2026): serif para titulares (Libre Baskerville) y sans
+// legible para todo lo demás (Source Sans 3), como apps/web.
+const baskerville = Libre_Baskerville({
+  variable: "--font-baskerville",
+  subsets: ["latin"],
+  weight: ["400", "700"],
+});
+const sourceSans = Source_Sans_3({
+  variable: "--font-source-sans",
   subsets: ["latin"],
 });
 
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${figtree.variable} h-full antialiased`}>
+    <html lang="es" className={`${baskerville.variable} ${sourceSans.variable} h-full antialiased`}>
       <body className="min-h-full">
         {/*
           @refinedev/nextjs-router's RouteChangeHandler calls useSearchParams()

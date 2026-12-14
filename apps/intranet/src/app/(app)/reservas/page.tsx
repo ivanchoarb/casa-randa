@@ -504,7 +504,7 @@ export default function ReservasPage() {
           ))}
         </div>
       )}
-      {errorExportar && <p role="alert" className="mt-2 text-caoba">{errorExportar}</p>}
+      {errorExportar && <p role="alert" className="mt-2 text-alerta">{errorExportar}</p>}
       {can("solicitudes") && <section className="mt-6">
         <h2 className="text-lg font-semibold">
           Solicitudes desde la página{" "}

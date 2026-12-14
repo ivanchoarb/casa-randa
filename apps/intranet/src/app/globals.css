@@ -1,25 +1,27 @@
 @import "tailwindcss";
 
 /*
- * Mismos tokens que apps/web (ver su globals.css) — la paleta de la
- * casa — pero la intranet es de un solo tipo de letra: es una
- * herramienta de trabajo ("modo Operar"), no una página de marketing,
- * así que no hay Source Serif aquí, solo Archivo para todo.
+ * Manual de marca (dic 2026), igual que apps/web: azules del agua del Canal,
+ * dorado solo en acentos, serif para titulares y sans para lectura. La
+ * intranet es una herramienta de trabajo, así que el serif se limita a los
+ * títulos (h1/h2); tablas, formularios y menús van en sans.
  */
 :root {
-  --ground: #e3e8da;
-  --panel: #eff2e8;
-  --panel-2: #e2e7d8;
-  --ink: #18291d;
-  --ink-2: #4a5a4f;
-  --line: #c9d2bd;
-  --caoba: #74302a;
-  --lamp: #a5751f;
-  --lamp-bg: #f4e7cc;
+  --ground: #f3f4f3;
+  --panel: #ffffff;
+  --panel-2: #e8ecee;
+  --ink: #082d48;
+  --ink-2: #3e6178;
+  --line: #d1dae0;
+  --caoba: #082d48; /* acción principal (nombre conservado para no tocar 26 pantallas) */
+  --lamp: #a48132;
+  --lamp-bg: #f1e8d0;
   --good: #3f7a4c;
-  --good-bg: #dce9dd;
+  --good-bg: #dcebe0;
+  --alerta: #a3322a; /* errores y cancelaciones */
 
-  --font-display: var(--font-figtree);
+  --font-display: var(--font-baskerville);
+  --font-body: var(--font-source-sans);
 }
 
 @theme inline {
@@ -30,33 +32,36 @@
   --color-ink-2: var(--ink-2);
   --color-line: var(--line);
   --color-caoba: var(--caoba);
+  --color-alerta: var(--alerta);
   --color-lamp: var(--lamp);
   --color-lamp-bg: var(--lamp-bg);
   --color-good: var(--good);
   --color-good-bg: var(--good-bg);
-  --font-sans: var(--font-display);
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-display);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --ground: #131f18;
-    --panel: #1b2c21;
-    --panel-2: #213228;
-    --ink: #e3e8da;
-    --ink-2: #9fb0a4;
-    --line: #33452f;
-    --caoba: #d5806b;
-    --lamp: #e7be6a;
-    --lamp-bg: #3a3120;
+    --ground: #061f33;
+    --panel: #0b2c47;
+    --panel-2: #10385a;
+    --ink: #eef3f6;
+    --ink-2: #a9bfcc;
+    --line: #1f4565;
+    --caoba: #8fb8cf;
+    --lamp: #d4b36a;
+    --lamp-bg: #3a3320;
     --good: #7fb389;
-    --good-bg: #213c29;
+    --good-bg: #1c3a2c;
+    --alerta: #f0a39c;
   }
 }
 
 body {
   background: var(--ground);
   color: var(--ink);
-  font-family: var(--font-display), system-ui, sans-serif;
+  font-family: var(--font-body), system-ui, sans-serif;
 }
 
 /*
@@ -70,7 +75,9 @@ body {
  * y los números tabulares.
  */
 h1,
+h2,
 .disp {
+  font-family: var(--font-display), Georgia, serif;
   font-weight: 700;
   letter-spacing: -0.01em;
 }

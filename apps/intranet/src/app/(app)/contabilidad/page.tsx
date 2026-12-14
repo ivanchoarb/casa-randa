@@ -198,7 +198,7 @@ function ResumenFinanciero({ reservas, gastos }: { reservas: Reserva[]; gastos: 
               {formatoGenerando === "pdf" ? "Generando…" : "Descargar informe contable (PDF)"}
             </button>
           </div>
-          {errorInforme && <p className="mt-1 text-sm text-caoba">{errorInforme}</p>}
+          {errorInforme && <p className="mt-1 text-sm text-alerta">{errorInforme}</p>}
         </div>
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -437,7 +437,7 @@ function ImportarCSV({ onImportado }: { onImportado: () => void }) {
         </button>
       </div>
 
-      {error && <p className="mt-3 text-sm text-caoba">{error}</p>}
+      {error && <p className="mt-3 text-sm text-alerta">{error}</p>}
 
       {resultado && (
         <div className="mt-3 text-sm">
@@ -560,7 +560,7 @@ function Gastos() {
         </p>
       )}
 
-      {error && <p className="mt-4 text-sm text-caoba">{error}</p>}
+      {error && <p className="mt-4 text-sm text-alerta">{error}</p>}
 
       {!tableQuery.isLoading && result.data.length > 0 && (
         <div className="mt-4 overflow-x-auto rounded-xl border border-line bg-panel">

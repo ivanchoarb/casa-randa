@@ -112,7 +112,7 @@ function CheckinCard({ c }: { c: CheckinHuesped }) {
             ) : (
               <p className="text-xs text-ink-2">No subió foto de identificación.</p>
             )}
-            {errorFoto && <p className="mt-2 text-xs text-caoba">{errorFoto}</p>}
+            {errorFoto && <p className="mt-2 text-xs text-alerta">{errorFoto}</p>}
           </div>
         </div>
       )}
