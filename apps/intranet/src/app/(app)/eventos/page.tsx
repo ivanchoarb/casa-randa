@@ -215,7 +215,7 @@ function FormularioEvento({
         </select>
       </label>
 
-      {error && <p role="alert" className="text-sm text-caoba sm:col-span-2">{error}</p>}
+      {error && <p role="alert" className="text-sm text-alerta sm:col-span-2">{error}</p>}
       <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
         <button type="button" onClick={() => void guardar()} disabled={guardando} className="rounded-md bg-caoba px-4 py-2 text-sm font-semibold text-panel disabled:opacity-50">
           {guardando ? "Guardando…" : textoBoton}
@@ -293,7 +293,7 @@ function EventoItem({ evento, noticias, onDuplicar }: { evento: Evento; noticias
           </button>
         </div>
       </div>
-      {error && <p role="alert" className="mt-3 text-sm text-caoba">{error}</p>}
+      {error && <p role="alert" className="mt-3 text-sm text-alerta">{error}</p>}
 
       {editando && (
         <div className="mt-4 border-t border-line pt-4">

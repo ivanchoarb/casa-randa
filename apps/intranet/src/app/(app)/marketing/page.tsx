@@ -215,7 +215,7 @@ function ImportarContactos({ onImportado }: { onImportado: () => void }) {
         </button>
       </div>
 
-      {error && <p className="mt-3 text-sm text-caoba">{error}</p>}
+      {error && <p className="mt-3 text-sm text-alerta">{error}</p>}
 
       {resultado && (
         <div className="mt-3 text-sm">

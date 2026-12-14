@@ -170,7 +170,7 @@ export default function TiendaPage() {
             />
           </label>
         </div>
-        {error && <p className="mt-3 text-sm text-caoba">{error}</p>}
+        {error && <p className="mt-3 text-sm text-alerta">{error}</p>}
         <button
           type="button"
           onClick={() => void agregar()}
@@ -342,7 +342,7 @@ function ProductoItem({ producto, categoriasExistentes }: { producto: Producto; 
             />
           </label>
 
-          {error && <p className="text-sm text-caoba sm:col-span-2">{error}</p>}
+          {error && <p className="text-sm text-alerta sm:col-span-2">{error}</p>}
 
           <div className="flex gap-2 sm:col-span-2">
             <button

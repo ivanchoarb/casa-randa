@@ -540,7 +540,7 @@ export default function CotizacionesPage() {
               </button>
             </div>
             {mensajeCorreo && <p className="text-xs text-good">{mensajeCorreo}</p>}
-            {errorCorreo && <p className="text-xs text-caoba">{errorCorreo}</p>}
+            {errorCorreo && <p className="text-xs text-alerta">{errorCorreo}</p>}
 
             <div className="flex flex-wrap items-end gap-2">
               <label className="min-w-[10rem] flex-1 text-xs text-ink-2">

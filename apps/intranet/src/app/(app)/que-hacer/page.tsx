@@ -284,7 +284,7 @@ function FormularioLugar({
         />
       </div>
 
-      {error && <p className="text-sm text-caoba sm:col-span-2">{error}</p>}
+      {error && <p className="text-sm text-alerta sm:col-span-2">{error}</p>}
       <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
         <button
           type="button"
@@ -373,7 +373,7 @@ function LugarItem({ lugar }: { lugar: Lugar }) {
           Ver en el sitio ↗
         </a>
       </div>
-      {errorEliminar && <p className="mt-3 text-sm text-caoba">{errorEliminar}</p>}
+      {errorEliminar && <p className="mt-3 text-sm text-alerta">{errorEliminar}</p>}
 
       {editando && (
         <div className="mt-4 border-t border-line pt-4">

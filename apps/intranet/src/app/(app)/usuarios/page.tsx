@@ -41,7 +41,7 @@ function CambiarContrasena() {
         </fieldset>
         <div className="sm:col-span-2">
           {notice && <p role="status" className="mb-2 text-sm text-good">{notice}</p>}
-          {error && <p role="alert" className="mb-2 text-sm text-caoba">{error}</p>}
+          {error && <p role="alert" className="mb-2 text-sm text-alerta">{error}</p>}
           <button type="submit" disabled={busy} className={button}>{busy ? "Guardando…" : "Guardar contraseña"}</button>
         </div>
       </form>
@@ -99,7 +99,7 @@ export default function UsuariosPage() {
       <p className="mt-2 text-sm text-ink-2">{esAdmin ? "Gestiona cuentas y asigna los roles de Dueño, Administrador, Host y Empleado." : "Consulta tu perfil. La gestión de usuarios está reservada a administradores."}</p>
       <CambiarContrasena />
       {notice && <p role="status" className="mt-4 text-good">{notice}</p>}
-      {error && <p role="alert" className="mt-4 text-caoba">{error}</p>}
+      {error && <p role="alert" className="mt-4 text-alerta">{error}</p>}
       {esAdmin && editing && (
         <form onSubmit={guardar} className="mt-6 space-y-4 rounded-xl border border-line bg-panel p-5">
           <h2 className="font-semibold">{editing === "nuevo" ? "Crear usuario" : "Editar usuario"}</h2>
