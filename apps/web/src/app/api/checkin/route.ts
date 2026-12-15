@@ -45,7 +45,7 @@ export async function POST(req: Request) {
 
   const { data: reserva, error: errorReserva } = await db
     .from("reservas")
-    .select("id, huesped_nombre")
+    .select("id, huesped_nombre, entrada, salida")
     .or(filtroCodigoReserva(codigo))
     .in("estado", ["confirmada", "completada"])
     .maybeSingle();
@@ -75,6 +75,26 @@ export async function POST(req: Request) {
     acepta_remarketing: true,
   });
   if (errorInsert) return fail("No se pudo guardar el registro.", 500);
+
+  // Al huésped que autorizó remarketing se le agrega a la lista de Marketing.
+  // No pisa un contacto existente (así nunca se reactiva a quien ya se dio de
+  // baja), y un fallo aquí no debe perder el check-in ya guardado.
+  const emailContacto = email.toLowerCase();
+  const { data: contactoExistente } = await db.from("contactos_marketing").select("id").eq("email", emailContacto).maybeSingle();
+  if (!contactoExistente) {
+    await db.from("contactos_marketing").insert({
+      nombre,
+      apellido,
+      email: emailContacto,
+      telefono,
+      pais: paisOrigen,
+      fuente: "formulario_web",
+      consentimiento: true,
+      notas: "Registrado en el check-in.",
+      entrada: reserva.entrada,
+      salida: reserva.salida,
+    });
+  }
 
   if (transporteDisponible()) {
     try {
