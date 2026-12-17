@@ -101,11 +101,6 @@ export function Casa() {
               </div>
             ))}
           </dl>
-          <p className="mt-6 max-w-[60ch] text-sm text-[var(--ink-2)]">
-            {es
-              ? "El huésped 15 y el 16 usan camas adicionales, con un cargo de 40 USD por persona y noche."
-              : "Guests 15 and 16 use extra beds, at $40 per person per night."}
-          </p>
         </div>
 
         <div className="mt-10">
