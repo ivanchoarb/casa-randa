@@ -90,17 +90,6 @@ export function Casa() {
               ? "La casa entera es de su grupo: nadie más se hospeda aquí."
               : "The whole house is your group's: no other guests stay here."}
           </p>
-          <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-[var(--ink)]/15 pt-6 sm:grid-cols-4">
-            {(es
-              ? [["6", "habitaciones"], ["6", "baños privados"], ["14", "duermen cómodos"], ["16", "huéspedes como máximo"]]
-              : [["6", "bedrooms"], ["6", "private bathrooms"], ["14", "sleep comfortably"], ["16", "guests at most"]]
-            ).map(([n, t]) => (
-              <div key={t}>
-                <dt className="font-[family-name:var(--font-display)] text-4xl leading-none text-[var(--ink)] tabular-nums">{n}</dt>
-                <dd className="mt-2 text-sm text-[var(--ink-2)]">{t}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
 
         <div className="mt-10">
