@@ -81,22 +81,31 @@ export function Casa() {
           />
         </div>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-12">
-          <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.5rem,1.5rem+4vw,4.5rem)] leading-[1.02] lg:col-span-6">
+        <div className="mt-14">
+          <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.5rem,1.5rem+4vw,4.5rem)] leading-[1.02]">
             <span id="la-casa">{es ? "La casa" : "The house"}</span>
           </h2>
-          <div className="max-w-[46ch] space-y-3 text-lg leading-relaxed text-[var(--ink-2)] lg:col-span-6 lg:pt-3">
-            <p>
-              {es
-                ? "Seis habitaciones, cada una con su baño privado. La casa entera es de su grupo: nadie más se hospeda aquí."
-                : "Six bedrooms, each with its own private bathroom. The whole house is your group's: no other guests stay here."}
-            </p>
-            <p className="text-base">
-              {es
-                ? "Catorce duermen cómodos. El huésped 15 y el 16 usan camas adicionales, con un cargo de 40 USD por persona y noche."
-                : "Fourteen sleep comfortably. Guests 15 and 16 use extra beds, at $40 per person per night."}
-            </p>
-          </div>
+          <p className="mt-3 max-w-[60ch] text-lg leading-relaxed text-[var(--ink-2)]">
+            {es
+              ? "La casa entera es de su grupo: nadie más se hospeda aquí."
+              : "The whole house is your group's: no other guests stay here."}
+          </p>
+          <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-[var(--ink)]/15 pt-6 sm:grid-cols-4">
+            {(es
+              ? [["6", "habitaciones"], ["6", "baños privados"], ["14", "duermen cómodos"], ["16", "huéspedes como máximo"]]
+              : [["6", "bedrooms"], ["6", "private bathrooms"], ["14", "sleep comfortably"], ["16", "guests at most"]]
+            ).map(([n, t]) => (
+              <div key={t}>
+                <dt className="font-[family-name:var(--font-display)] text-4xl leading-none text-[var(--ink)] tabular-nums">{n}</dt>
+                <dd className="mt-2 text-sm text-[var(--ink-2)]">{t}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-6 max-w-[60ch] text-sm text-[var(--ink-2)]">
+            {es
+              ? "El huésped 15 y el 16 usan camas adicionales, con un cargo de 40 USD por persona y noche."
+              : "Guests 15 and 16 use extra beds, at $40 per person per night."}
+          </p>
         </div>
 
         <div className="mt-10">
